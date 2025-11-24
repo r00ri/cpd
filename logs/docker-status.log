@@ -1,0 +1,10 @@
+ ● docker.service - Docker Application Container Engine
+     Loaded: loaded (/usr/lib/systemd/system/docker.service; disabled; preset: disabled)
+     Active: active (running) since Sat 2025-11-22 00:21:32 +07; 6s ago
+TriggeredBy: ● docker.socket
+       Docs: https://docs.docker.com
+   Main PID: 196 (dockerd)
+      Tasks: 12
+     Memory: 110.8M
+     CGroup: /system.slice/docker.service
+             └─196 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock

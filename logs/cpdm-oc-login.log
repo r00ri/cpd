@@ -1,0 +1,17 @@
+[INFO] 2025-11-22T02:31:48.004953Z Checking architecture: amd64
+[INFO] 2025-11-22T02:31:48.005099Z Checking podman or docker
+[INFO] 2025-11-22T02:31:48.226492Z Dockerexe: docker
+[INFO] 2025-11-22T02:31:48.226608Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T02:31:48.415456Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T02:31:48.488297Z Processing subcommand login-to-ocp
+KUBECONFIG is /opt/ansible/.kubeconfig
+WARNING: Using insecure TLS client config. Setting this option is not supported!
+
+Logged into "xxxxxxx" as "kube:admin" using the token provided.
+
+You have access to 75 projects, the list has been suppressed. You can list all projects with 'oc projects'
+
+Using project "default".
+Using project "default" on server "xxxxxxx".
+[SUCCESS] 2025-11-22T02:31:55.289128Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T02:31:55.289845Z The login-to-ocp command ran successfully.

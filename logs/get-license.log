@@ -1,0 +1,14 @@
+
+[INFO] 2025-11-22T12:46:53.350296Z Checking architecture: amd64
+[INFO] 2025-11-22T12:46:53.350337Z Checking podman or docker
+[INFO] 2025-11-22T12:46:53.497425Z Dockerexe: docker
+[INFO] 2025-11-22T12:46:53.497460Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T12:46:53.539587Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T12:46:53.554928Z Processing subcommand get-license
+[INFO] 2025-11-22T12:46:53.554981Z Run command: docker exec -it olm-utils-play-v3 get-license --release=5.2.2 --license-type=EE
+
+==========================================================================================================================
+View the Cloud Pak for Data EE license for the 5.2.2 release by opening the following URL in your web browser: https://ibm.biz/Bdn2ev
+==========================================================================================================================
+[SUCCESS] 2025-11-22T12:46:53.667908Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T12:46:53.667983Z The get-license command ran successfully.

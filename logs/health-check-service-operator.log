@@ -1,0 +1,81 @@
+INFO[0000] health                                        event=Information info="Creating directory /mnt/cpd/cpd-cli-workspace/Health/Operators/csv" trace=5a4f75fa-5ece-42fb-91ca-41c581fbd976
+[INFO] 2025-11-22T13:54:19.538392Z Creating directory /mnt/cpd/cpd-cli-workspace/Health/Operators/csv
+
+
+############################################################################
+
+                             OPERATOR RESOURCES
+
+############################################################################
+
+
+
+
+Health Check Report
+
+
+Pod Healthcheck
+Checks if all relevant pods are up and running
+[SUCCESS...]
+
+
+Pod Usage Healthcheck
+Checks if pod resource usage is within CPU and memory limits
+[SUCCESS...]
+
+
+Cluster Service Versions Healthcheck
+Checks if cluster service versions have succeeded
+[SUCCESS...]
+
+
+Catalog Source Healthcheck
+Checks if catalog sources are ready
+[SUCCESS...]
+
+
+Install Plan Healthcheck
+Checks if approval policies of the install plans are automatic
+[SUCCESS...]
+
+
+Subscriptions Healthcheck
+Checks if subscriptions have an installed CSV
+[SUCCESS...]
+
+
+Persistent Volume Claim Healthcheck
+Checks if PVCs are bound
+[SKIP...]
+
+
+Deployment Healthcheck
+Checks if deployments have the desired replicas running
+[SUCCESS...]
+
+
+Namespace Scopes Healthcheck
+Checks if namespace scopes of namespace members are validated
+[SUCCESS...]
+
+
+Stateful Set Healthcheck
+Checks if stateful sets have the desired replicas running
+[SKIP...]
+
+
+Common Services Healthcheck
+Checks if the commonservice custom resource has succeeded
+[SUCCESS...]
+
+
+Custom Resource Healthcheck
+Checks if custom resources have succeeded
+[SKIP...]
+
+
+Operand Requests Healthcheck
+Checks if the operand requests are running
+[SUCCESS...]
+
+Operators healthcheck info gathered successfully!

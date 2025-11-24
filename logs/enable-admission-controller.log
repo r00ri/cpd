@@ -1,0 +1,261 @@
+[INFO] 2025-11-22T14:37:12.330346Z Checking architecture: amd64
+[INFO] 2025-11-22T14:37:12.330481Z Checking podman or docker
+[INFO] 2025-11-22T14:37:12.555798Z Dockerexe: docker
+[INFO] 2025-11-22T14:37:12.555977Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T14:37:12.662444Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T14:37:12.697131Z Processing subcommand enable-cpd-config-ac
+[INFO] 2025-11-22T14:37:12.697243Z Run command: docker exec -it olm-utils-play-v3 enable-cpd-config-ac --cpd_instance_ns=cpd-services
+
+PLAY [localhost] ***************************************************************
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  07:37:18 +0000 (0:00:00.041)       0:00:00.042 *****
+included: utils for localhost
+
+TASK [utils : Get default variables defined in global.yml] *********************
+Saturday 22 November 2025  07:37:18 +0000 (0:00:00.069)       0:00:00.111 *****
+ok: [localhost]
+
+TASK [utils : Get component metadata defined in enable-cpd-config-ac-07:37:12.yaml] ***
+Saturday 22 November 2025  07:37:18 +0000 (0:00:00.131)       0:00:00.242 *****
+ok: [localhost]
+
+TASK [utils : show parsed components list, it should not include cpfs, scheduler, ibm-cert-manager, ibm-licensing, ibm_events_operator, ibm_swhcc] ***
+Saturday 22 November 2025  07:37:18 +0000 (0:00:00.352)       0:00:00.594 *****
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  07:37:18 +0000 (0:00:00.075)       0:00:00.670 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:19 +0000 (0:00:00.041)       0:00:00.711 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:19 +0000 (0:00:00.041)       0:00:00.753 *****
+skipping: [localhost]
+
+TASK [utils : check openshift cluster status] **********************************
+Saturday 22 November 2025  07:37:19 +0000 (0:00:00.039)       0:00:00.793 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_cluster_healthy.yml for localhost
+
+TASK [utils : checking ocp cluster connection status] **************************
+Saturday 22 November 2025  07:37:19 +0000 (0:00:00.041)       0:00:00.834 *****
+changed: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  07:37:22 +0000 (0:00:03.026)       0:00:03.861 *****
+skipping: [localhost]
+
+TASK [utils : get cluster arch] ************************************************
+Saturday 22 November 2025  07:37:22 +0000 (0:00:00.622)       0:00:04.483 *****
+[WARNING]: conditional statements should not include jinja2 templating
+delimiters such as {{ }} or {% %}. Found: {{ (kube_arch.stdout |
+from_json)['serverVersion'] is defined }}
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:25 +0000 (0:00:02.658)       0:00:07.142 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:25 +0000 (0:00:00.053)       0:00:07.196 *****
+ok: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Saturday 22 November 2025  07:37:25 +0000 (0:00:00.051)       0:00:07.247 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  07:37:25 +0000 (0:00:00.053)       0:00:07.301 *****
+skipping: [localhost]
+
+TASK [utils : Print trace information] *****************************************
+Saturday 22 November 2025  07:37:25 +0000 (0:00:00.027)       0:00:07.328 *****
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview sh script] *****************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:01.602)       0:00:08.931 *****
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview yaml file] *****************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.034)       0:00:08.966 *****
+skipping: [localhost]
+
+TASK [utils : Check status of namespace] ***************************************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.032)       0:00:08.998 *****
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.034)       0:00:09.033 *****
+skipping: [localhost]
+
+TASK [utils : Create cpd operator namespace if not present] ********************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.042)       0:00:09.076 *****
+skipping: [localhost]
+
+TASK [utils : Create operator group for  namespace] ****************************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.037)       0:00:09.113 *****
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.033)       0:00:09.147 *****
+included: utils for localhost
+
+TASK [utils : Set admission controller target namespace to enable] *************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.093)       0:00:09.241 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/cpd_ac_enabled_namespaces.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.037)       0:00:09.278 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.037)       0:00:09.316 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.033)       0:00:09.350 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.037)       0:00:09.388 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:27 +0000 (0:00:00.026)       0:00:09.415 *****
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  07:37:28 +0000 (0:00:00.518)       0:00:09.933 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:28 +0000 (0:00:00.030)       0:00:09.964 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:28 +0000 (0:00:00.032)       0:00:09.996 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:28 +0000 (0:00:00.036)       0:00:10.033 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:28 +0000 (0:00:00.039)       0:00:10.072 *****
+ok: [localhost]
+
+TASK [utils : Get tethered namespaces from zen service cr] *********************
+Saturday 22 November 2025  07:37:28 +0000 (0:00:00.044)       0:00:10.116 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:55 +0000 (0:00:26.930)       0:00:37.047 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:55 +0000 (0:00:00.475)       0:00:37.523 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:55 +0000 (0:00:00.042)       0:00:37.565 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:37:55 +0000 (0:00:00.040)       0:00:37.605 *****
+ok: [localhost]
+
+TASK [utils : Write namespace information to configmap] ************************
+Saturday 22 November 2025  07:37:55 +0000 (0:00:00.042)       0:00:37.648 *****
+changed: [localhost]
+
+TASK [utils : Check/Create namespace ['cpd-services']] *************************
+Saturday 22 November 2025  07:37:58 +0000 (0:00:02.609)       0:00:40.257 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_and_create_namespace.yml for localhost => (item=cpd-services)
+
+TASK [utils : Check existence of namespace cpd-services] ***********************
+Saturday 22 November 2025  07:37:58 +0000 (0:00:00.145)       0:00:40.403 *****
+ok: [localhost]
+
+TASK [utils : Create admission controller install namespace if not present cpd-services] ***
+Saturday 22 November 2025  07:38:00 +0000 (0:00:01.978)       0:00:42.382 *****
+skipping: [localhost]
+
+TASK [utils : Enable cpd config admission controller for namespaces: ['cpd-services']] ***
+Saturday 22 November 2025  07:38:01 +0000 (0:00:00.485)       0:00:42.867 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/enable_cpd_config_ac_task.yml for localhost => (item=cpd-services)
+
+TASK [utils : Check/Create namespace cpd-services] *****************************
+Saturday 22 November 2025  07:38:01 +0000 (0:00:00.102)       0:00:42.969 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_and_create_namespace.yml for localhost
+
+TASK [utils : Check existence of namespace cpd-services] ***********************
+Saturday 22 November 2025  07:38:01 +0000 (0:00:00.041)       0:00:43.010 *****
+ok: [localhost]
+
+TASK [utils : Create admission controller install namespace if not present cpd-services] ***
+Saturday 22 November 2025  07:38:03 +0000 (0:00:02.037)       0:00:45.048 *****
+skipping: [localhost]
+
+TASK [utils : Initialize the label to be used for tagging a namespace for cpd config admission controller] ***
+Saturday 22 November 2025  07:38:03 +0000 (0:00:00.476)       0:00:45.525 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:38:03 +0000 (0:00:00.042)       0:00:45.568 *****
+ok: [localhost]
+
+TASK [utils : Preview of applying cpd config admission controller rbac] ********
+Saturday 22 November 2025  07:38:04 +0000 (0:00:00.348)       0:00:45.916 *****
+skipping: [localhost]
+
+TASK [utils : Preview of labeling cpd config admission controller managed namespace] ***
+Saturday 22 November 2025  07:38:04 +0000 (0:00:00.025)       0:00:45.941 *****
+skipping: [localhost]
+
+TASK [utils : Apply cpd config admission controller RBAC] **********************
+Saturday 22 November 2025  07:38:04 +0000 (0:00:00.024)       0:00:45.966 *****
+changed: [localhost]
+
+TASK [utils : Add cpd config admission controller feature label for the input CPD namespace] ***
+Saturday 22 November 2025  07:38:08 +0000 (0:00:03.788)       0:00:49.754 *****
+changed: [localhost]
+
+TASK [utils : Enable cpd config admission controller image pull for namespaces: ['cpd-services']] ***
+Saturday 22 November 2025  07:38:10 +0000 (0:00:02.071)       0:00:51.826 *****
+skipping: [localhost] => (item=cpd-services)
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  07:38:10 +0000 (0:00:00.050)       0:00:51.876 *****
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=26   changed=5    unreachable=0    failed=0    skipped=29   rescued=0    ignored=0
+
+Saturday 22 November 2025  07:38:10 +0000 (0:00:00.033)       0:00:51.910 *****
+===============================================================================
+utils : Get tethered namespaces from zen service cr -------------------- 26.93s
+utils : Apply cpd config admission controller RBAC ---------------------- 3.79s
+utils : checking ocp cluster connection status -------------------------- 3.03s
+utils : get cluster arch ------------------------------------------------ 2.66s
+utils : Write namespace information to configmap ------------------------ 2.61s
+utils : Add cpd config admission controller feature label for the input CPD namespace --- 2.07s
+utils : Check existence of namespace cpd-services ----------------------- 2.04s
+utils : Check existence of namespace cpd-services ----------------------- 1.98s
+utils : Print trace information ----------------------------------------- 1.60s
+utils : fail ------------------------------------------------------------ 0.62s
+utils : set_fact -------------------------------------------------------- 0.52s
+utils : Create admission controller install namespace if not present cpd-services --- 0.49s
+utils : Create admission controller install namespace if not present cpd-services --- 0.48s
+utils : set_fact -------------------------------------------------------- 0.48s
+utils : Get component metadata defined in enable-cpd-config-ac-07:37:12.yaml --- 0.35s
+utils : set_fact -------------------------------------------------------- 0.35s
+utils : Check/Create namespace ['cpd-services'] ------------------------- 0.15s
+utils : Get default variables defined in global.yml --------------------- 0.13s
+utils : Enable cpd config admission controller for namespaces: ['cpd-services'] --- 0.10s
+include_role : utils ---------------------------------------------------- 0.09s
+[SUCCESS] 2025-11-22T14:38:10.425295Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T14:38:10.425369Z The enable-cpd-config-ac command ran successfully.

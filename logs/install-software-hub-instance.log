@@ -1,0 +1,3141 @@
+[INFO] 2025-11-22T12:49:45.436498Z Checking architecture: amd64
+[INFO] 2025-11-22T12:49:45.436634Z Checking podman or docker
+[INFO] 2025-11-22T12:49:45.518726Z Dockerexe: docker
+[INFO] 2025-11-22T12:49:45.518802Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T12:49:45.592329Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T12:49:45.618597Z Processing subcommand setup-instance
+[INFO] 2025-11-22T12:49:45.619018Z Run command: docker exec -it olm-utils-play-v3 setup-instance --release=5.2.2 --license_acceptance=true --cpd_operator_ns=cpd-operators --cpd_instance_ns=cpd-services --block_storage_class=ocs-storagecluster-ceph-rbd --file_storage_class=ocs-storagecluster-cephfs --run_storage_tests=true
+
+[INFO] The --run_storage_tests option was specified.
+The specified storage classes will be tested for performance and functionality.
+
+[INFO] Creating the ibm-entitlement-key secret in the cpd-services project.
+secret/ibm-entitlement-key created
+
+No commonservice resources were found. This command will install the required components.
+
+PLAY [localhost] ***************************************************************
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  05:50:22 +0000 (0:00:00.039)       0:00:00.039 *****
+included: utils for localhost
+
+TASK [utils : Get default variables defined in global.yml] *********************
+Saturday 22 November 2025  05:50:22 +0000 (0:00:00.079)       0:00:00.118 *****
+ok: [localhost]
+
+TASK [utils : Get component metadata defined in setup-instance-05:49:45.yaml] ***
+Saturday 22 November 2025  05:50:22 +0000 (0:00:00.149)       0:00:00.268 *****
+ok: [localhost]
+
+TASK [utils : show parsed components list, it should not include cpfs, scheduler, ibm-cert-manager, ibm-licensing, ibm_events_operator, ibm_swhcc] ***
+Saturday 22 November 2025  05:50:22 +0000 (0:00:00.390)       0:00:00.659 *****
+ok: [localhost] => {
+    "components": [
+        "cpd_platform",
+        "zen"
+    ]
+}
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:50:22 +0000 (0:00:00.071)       0:00:00.730 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=zen)
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:50:23 +0000 (0:00:00.897)       0:00:01.628 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:50:23 +0000 (0:00:00.048)       0:00:01.677 *****
+skipping: [localhost]
+
+TASK [utils : check openshift cluster status] **********************************
+Saturday 22 November 2025  05:50:23 +0000 (0:00:00.038)       0:00:01.715 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_cluster_healthy.yml for localhost
+
+TASK [utils : checking ocp cluster connection status] **************************
+Saturday 22 November 2025  05:50:23 +0000 (0:00:00.034)       0:00:01.749 *****
+changed: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:50:25 +0000 (0:00:01.761)       0:00:03.511 *****
+skipping: [localhost]
+
+TASK [utils : get cluster arch] ************************************************
+Saturday 22 November 2025  05:50:26 +0000 (0:00:00.525)       0:00:04.036 *****
+[WARNING]: conditional statements should not include jinja2 templating
+delimiters such as {{ }} or {% %}. Found: {{ (kube_arch.stdout |
+from_json)['serverVersion'] is defined }}
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:50:28 +0000 (0:00:02.732)       0:00:06.769 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:50:29 +0000 (0:00:00.040)       0:00:06.809 *****
+ok: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Saturday 22 November 2025  05:50:29 +0000 (0:00:00.061)       0:00:06.871 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_comp_supported.yml for localhost => (item=cpd_platform)
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_comp_supported.yml for localhost => (item=zen)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:50:29 +0000 (0:00:00.069)       0:00:06.941 *****
+ok: [localhost]
+
+TASK [utils : fail if component is not supported on current architecture] ******
+Saturday 22 November 2025  05:50:29 +0000 (0:00:00.642)       0:00:07.584 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:50:30 +0000 (0:00:00.630)       0:00:08.215 *****
+ok: [localhost]
+
+TASK [utils : fail if component is not supported on current architecture] ******
+Saturday 22 November 2025  05:50:31 +0000 (0:00:00.648)       0:00:08.863 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:50:31 +0000 (0:00:00.587)       0:00:09.451 *****
+skipping: [localhost]
+
+TASK [utils : Print trace information] *****************************************
+Saturday 22 November 2025  05:50:31 +0000 (0:00:00.031)       0:00:09.483 *****
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview sh script] *****************
+Saturday 22 November 2025  05:50:33 +0000 (0:00:01.754)       0:00:11.238 *****
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview yaml file] *****************
+Saturday 22 November 2025  05:50:33 +0000 (0:00:00.036)       0:00:11.274 *****
+skipping: [localhost]
+
+TASK [utils : Check status of namespace cpd-operators] *************************
+Saturday 22 November 2025  05:50:33 +0000 (0:00:00.046)       0:00:11.321 *****
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:50:33 +0000 (0:00:00.036)       0:00:11.358 *****
+skipping: [localhost]
+
+TASK [utils : Create cpd operator namespace if not present cpd-operators] ******
+Saturday 22 November 2025  05:50:33 +0000 (0:00:00.044)       0:00:11.403 *****
+skipping: [localhost]
+
+TASK [utils : Create operator group for cpd-operators namespace] ***************
+Saturday 22 November 2025  05:50:33 +0000 (0:00:00.042)       0:00:11.446 *****
+skipping: [localhost]
+
+TASK [check if namespaces exist] ***********************************************
+Saturday 22 November 2025  05:50:33 +0000 (0:00:00.039)       0:00:11.486 *****
+[WARNING]: Found variable using reserved name: namespace
+included: utils for localhost => (item=cpd-services)
+included: utils for localhost => (item=cpd-operators)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:50:33 +0000 (0:00:00.075)       0:00:11.562 *****
+skipping: [localhost]
+
+TASK [utils : print preview of checking access for namespace cpd-services] *****
+Saturday 22 November 2025  05:50:33 +0000 (0:00:00.036)       0:00:11.599 *****
+skipping: [localhost]
+
+TASK [utils : Check status of namespace cpd-services] **************************
+Saturday 22 November 2025  05:50:33 +0000 (0:00:00.034)       0:00:11.633 *****
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:50:36 +0000 (0:00:02.217)       0:00:13.851 *****
+skipping: [localhost]
+
+TASK [utils : Create namespace 'cpd-services' if not present] ******************
+Saturday 22 November 2025  05:50:36 +0000 (0:00:00.498)       0:00:14.349 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:50:37 +0000 (0:00:00.531)       0:00:14.881 *****
+skipping: [localhost]
+
+TASK [utils : print preview of checking access for namespace cpd-operators] ****
+Saturday 22 November 2025  05:50:37 +0000 (0:00:00.052)       0:00:14.933 *****
+skipping: [localhost]
+
+TASK [utils : Check status of namespace cpd-operators] *************************
+Saturday 22 November 2025  05:50:37 +0000 (0:00:00.050)       0:00:14.983 *****
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:50:39 +0000 (0:00:02.154)       0:00:17.138 *****
+skipping: [localhost]
+
+TASK [utils : Create namespace 'cpd-operators' if not present] *****************
+Saturday 22 November 2025  05:50:39 +0000 (0:00:00.460)       0:00:17.599 *****
+skipping: [localhost]
+
+TASK [pre-check for setup topology] ********************************************
+Saturday 22 November 2025  05:50:40 +0000 (0:00:00.476)       0:00:18.075 *****
+included: utils for localhost
+
+TASK [utils : get commonservice CR in namespace cpd-operators] *****************
+Saturday 22 November 2025  05:50:40 +0000 (0:00:00.106)       0:00:18.181 *****
+ok: [localhost]
+
+TASK [utils : get the operatorNamespace and serviceNamespace variable from commonservice CR] ***
+Saturday 22 November 2025  05:50:44 +0000 (0:00:04.389)       0:00:22.571 *****
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:50:45 +0000 (0:00:00.515)       0:00:23.086 *****
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:50:45 +0000 (0:00:00.547)       0:00:23.633 *****
+skipping: [localhost]
+
+TASK [check rolebinding in namespaces] *****************************************
+Saturday 22 November 2025  05:50:46 +0000 (0:00:00.499)       0:00:24.132 *****
+included: utils for localhost => (item=cpd-services)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:50:46 +0000 (0:00:00.118)       0:00:24.251 *****
+skipping: [localhost]
+
+TASK [utils : print preview] ***************************************************
+Saturday 22 November 2025  05:50:46 +0000 (0:00:00.027)       0:00:24.278 *****
+skipping: [localhost]
+
+TASK [utils : Check status of rolebinding for namespace cpd-services] **********
+Saturday 22 November 2025  05:50:46 +0000 (0:00:00.028)       0:00:24.307 *****
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:50:49 +0000 (0:00:02.561)       0:00:26.868 *****
+skipping: [localhost]
+
+TASK [utils : Fail if current rolebinding has different cpd_operator_ns.] ******
+Saturday 22 November 2025  05:50:49 +0000 (0:00:00.439)       0:00:27.308 *****
+skipping: [localhost]
+
+TASK [utils : Apply role for namespace cpd-services] ***************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.512)       0:00:27.820 *****
+skipping: [localhost]
+
+TASK [utils : Apply rolebinding for namespace cpd-services] ********************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.026)       0:00:27.847 *****
+skipping: [localhost]
+
+TASK [Check storage class when upgrade] ****************************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.047)       0:00:27.895 *****
+included: storage-performance for localhost
+
+TASK [storage-performance : When upgrade, get storage class used in existing CR instances] ***
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.109)       0:00:28.005 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.033)       0:00:28.038 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if cannot find CR or the exiting components used multiple storage classes] ***
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.036)       0:00:28.075 *****
+skipping: [localhost]
+
+TASK [storage-performance : check storage vendor] ******************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.041)       0:00:28.117 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if storage vendor is different] **********
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.033)       0:00:28.150 *****
+skipping: [localhost]
+
+TASK [storage-performance : check block storage class] *************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.035)       0:00:28.185 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if block storage class is different] *****
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.046)       0:00:28.232 *****
+skipping: [localhost]
+
+TASK [storage-performance : check file storage class] **************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.047)       0:00:28.279 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if file storage class is different] ******
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.052)       0:00:28.332 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.033)       0:00:28.365 *****
+skipping: [localhost]
+
+TASK [storage-performance : debug] *********************************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.031)       0:00:28.397 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.031)       0:00:28.429 *****
+skipping: [localhost]
+
+TASK [storage-performance : debug] *********************************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.032)       0:00:28.461 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.035)       0:00:28.497 *****
+skipping: [localhost]
+
+TASK [storage-performance : debug] *********************************************
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.039)       0:00:28.536 *****
+skipping: [localhost]
+
+TASK [Set default block sc and file sc for storage_vendor equal to pwx] ********
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.034)       0:00:28.571 *****
+skipping: [localhost]
+
+TASK [run storage performance tests against the storage class specified] *******
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.036)       0:00:28.607 *****
+included: storage-performance for localhost
+
+TASK [storage-performance : Add status to configmap if tests will be skipped] ***
+Saturday 22 November 2025  05:50:50 +0000 (0:00:00.163)       0:00:28.770 *****
+skipping: [localhost]
+
+TASK [storage-performance : Show skip status] **********************************
+Saturday 22 November 2025  05:50:51 +0000 (0:00:00.035)       0:00:28.806 *****
+skipping: [localhost]
+
+TASK [storage-performance : Checking storage performance image] ****************
+Saturday 22 November 2025  05:50:51 +0000 (0:00:00.032)       0:00:28.838 *****
+ok: [localhost] => {
+    "msg": "The 'icr.io/cpopen/cpd/k8s-storage-perf:5.2.2' image is used to check the performance of your storage."
+}
+
+TASK [storage-performance : Check configmap for recent test results] ***********
+Saturday 22 November 2025  05:50:51 +0000 (0:00:00.609)       0:00:29.448 *****
+changed: [localhost]
+
+TASK [storage-performance : Show recent test result] ***************************
+Saturday 22 November 2025  05:50:53 +0000 (0:00:01.605)       0:00:31.053 *****
+ok: [localhost] => {
+    "msg": [
+        "The storage tests for Version {args.release} will run.",
+        "No storage test results were found.",
+        ""
+    ]
+}
+
+TASK [storage-performance : Create storage-performance directory] **************
+Saturday 22 November 2025  05:50:53 +0000 (0:00:00.058)       0:00:31.111 *****
+changed: [localhost]
+
+TASK [storage-performance : Create pod_logs directory] *************************
+Saturday 22 November 2025  05:50:54 +0000 (0:00:01.000)       0:00:32.112 *****
+changed: [localhost]
+
+TASK [storage-performance : Find pod log files from prior runs] ****************
+Saturday 22 November 2025  05:50:55 +0000 (0:00:00.940)       0:00:33.053 *****
+ok: [localhost]
+
+TASK [storage-performance : Remove pod log files from prior runs] **************
+Saturday 22 November 2025  05:50:56 +0000 (0:00:00.982)       0:00:34.036 *****
+skipping: [localhost]
+
+TASK [storage-performance : Pre-cleanup, delete resources left from prior runs] ***
+Saturday 22 November 2025  05:50:56 +0000 (0:00:00.061)       0:00:34.098 *****
+changed: [localhost]
+
+TASK [storage-performance : Setup PVCs for storage tests] **********************
+Saturday 22 November 2025  05:51:09 +0000 (0:00:13.257)       0:00:47.355 *****
+changed: [localhost]
+
+TASK [storage-performance : Wait for the PVC to be ready] **********************
+Saturday 22 November 2025  05:51:13 +0000 (0:00:04.262)       0:00:51.618 *****
+Pausing for 60 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [storage-performance : Get cluster name from oc config] *******************
+Saturday 22 November 2025  05:52:14 +0000 (0:01:00.548)       0:01:52.166 *****
+changed: [localhost]
+
+TASK [storage-performance : Set cluster name for use in result.csv] ************
+Saturday 22 November 2025  05:52:14 +0000 (0:00:00.599)       0:01:52.766 *****
+ok: [localhost]
+
+TASK [storage-performance : Run sysbench random write RWO test] ****************
+Saturday 22 November 2025  05:52:15 +0000 (0:00:00.047)       0:01:52.814 *****
+changed: [localhost]
+
+TASK [storage-performance : Get logs of the sysbench random write pod for RWO] ***
+Saturday 22 November 2025  05:53:17 +0000 (0:01:02.815)       0:02:55.630 *****
+ok: [localhost]
+
+TASK [storage-performance : Save random write Log to local file] ***************
+Saturday 22 November 2025  05:53:21 +0000 (0:00:03.428)       0:02:59.059 *****
+changed: [localhost]
+
+TASK [storage-performance : Run sysbench sequential write rwo test] ************
+Saturday 22 November 2025  05:53:22 +0000 (0:00:01.559)       0:03:00.618 *****
+changed: [localhost]
+
+TASK [storage-performance : Get logs of the sysbench sequential write pod for RWO] ***
+Saturday 22 November 2025  05:54:25 +0000 (0:01:02.572)       0:04:03.190 *****
+ok: [localhost]
+
+TASK [storage-performance : Save sequential write Log to local file] ***********
+Saturday 22 November 2025  05:54:28 +0000 (0:00:03.269)       0:04:06.460 *****
+changed: [localhost]
+
+TASK [storage-performance : Run sysbench random write RWX test] ****************
+Saturday 22 November 2025  05:54:29 +0000 (0:00:00.497)       0:04:06.957 *****
+changed: [localhost]
+
+TASK [storage-performance : Get logs of the sysbench random write pod for RWX] ***
+Saturday 22 November 2025  05:55:15 +0000 (0:00:45.882)       0:04:52.839 *****
+ok: [localhost]
+
+TASK [storage-performance : Save random write Log to local file] ***************
+Saturday 22 November 2025  05:55:18 +0000 (0:00:03.018)       0:04:55.857 *****
+changed: [localhost]
+
+TASK [storage-performance : Run sysbench sequential write rwx test] ************
+Saturday 22 November 2025  05:55:19 +0000 (0:00:01.073)       0:04:56.931 *****
+changed: [localhost]
+
+TASK [storage-performance : Get logs of the sysbench sequential write pod for RWX] ***
+Saturday 22 November 2025  05:56:17 +0000 (0:00:58.697)       0:05:55.629 *****
+ok: [localhost]
+
+TASK [storage-performance : Save sequential write Log to local file] ***********
+Saturday 22 November 2025  05:56:20 +0000 (0:00:02.664)       0:05:58.294 *****
+changed: [localhost]
+
+TASK [storage-performance : Clean up test resources] ***************************
+Saturday 22 November 2025  05:56:21 +0000 (0:00:01.091)       0:05:59.385 *****
+changed: [localhost]
+
+TASK [storage-performance : Parse storage-performace logs] *********************
+Saturday 22 November 2025  05:56:45 +0000 (0:00:23.610)       0:06:22.996 *****
+changed: [localhost]
+
+TASK [storage-performance : Show test results] *********************************
+Saturday 22 November 2025  05:56:45 +0000 (0:00:00.683)       0:06:23.680 *****
+ok: [localhost] => {
+    "msg": [
+        "PASS",
+        [
+            "test: seqwr_1g_2, status: PASS, write speed  803.5 MiB/s | recommended 128 | minimum 128",
+            "test: rndwr_4k_8, status: PASS, write speed   13.5 MiB/s | recommended 11  | minimum 2  ",
+            "test: seqwr_1g_2, status: PASS, write speed  767.8 MiB/s | recommended 128 | minimum 128",
+            "test: rndwr_4k_8, status: PASS, write speed   12.6 MiB/s | recommended 11  | minimum 2  "
+        ]
+    ]
+}
+
+TASK [storage-performance : Add result to configmap] ***************************
+Saturday 22 November 2025  05:56:46 +0000 (0:00:00.500)       0:06:24.181 *****
+changed: [localhost]
+
+TASK [storage-performance : Set storage-performace test status] ****************
+Saturday 22 November 2025  05:56:49 +0000 (0:00:03.254)       0:06:27.436 *****
+ok: [localhost] => {
+    "msg": "result = PASS"
+}
+
+TASK [Download cases] **********************************************************
+Saturday 22 November 2025  05:56:50 +0000 (0:00:00.543)       0:06:27.979 *****
+included: utils for localhost => (item=cpfs)
+included: utils for localhost => (item=cpd_platform)
+included: utils for localhost => (item=zen)
+
+TASK [utils : Create offline directory for cpfs if it does not exist] **********
+Saturday 22 November 2025  05:56:50 +0000 (0:00:00.176)       0:06:28.155 *****
+ok: [localhost]
+
+TASK [utils : initialize variables] ********************************************
+Saturday 22 November 2025  05:56:51 +0000 (0:00:00.748)       0:06:28.903 *****
+ok: [localhost]
+
+TASK [utils : fail if case_repository_locations is not defined] ****************
+Saturday 22 November 2025  05:56:51 +0000 (0:00:00.739)       0:06:29.643 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:56:51 +0000 (0:00:00.049)       0:06:29.692 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:56:51 +0000 (0:00:00.056)       0:06:29.748 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:56:52 +0000 (0:00:00.041)       0:06:29.790 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:56:52 +0000 (0:00:00.044)       0:06:29.836 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:56:52 +0000 (0:00:00.025)       0:06:29.862 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:56:52 +0000 (0:00:00.032)       0:06:29.894 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:56:52 +0000 (0:00:00.710)       0:06:30.605 *****
+ok: [localhost]
+
+TASK [utils : check if case package: ibm-cp-common-services 4.15.0 was already downloaded and processed] ***
+Saturday 22 November 2025  05:56:53 +0000 (0:00:01.164)       0:06:31.770 *****
+[WARNING]: Skipped '/tmp/work/offline/5.2.2/.ibm-pak/data/cases/ibm-cp-common-
+services/4.15.0' path due to this access issue: '/tmp/work/offline/5.2.2/.ibm-
+pak/data/cases/ibm-cp-common-services/4.15.0' is not a directory
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:56:54 +0000 (0:00:00.395)       0:06:32.166 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:56:54 +0000 (0:00:00.064)       0:06:32.230 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:56:54 +0000 (0:00:00.061)       0:06:32.292 *****
+ok: [localhost]
+
+TASK [utils : Configure case source] *******************************************
+Saturday 22 November 2025  05:56:55 +0000 (0:00:00.505)       0:06:32.798 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:56:55 +0000 (0:00:00.065)       0:06:32.864 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:56:55 +0000 (0:00:00.040)       0:06:32.905 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:56:55 +0000 (0:00:00.042)       0:06:32.947 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:56:55 +0000 (0:00:00.041)       0:06:32.989 *****
+skipping: [localhost]
+
+TASK [utils : The following command tells the ibm-pak command which repository to download the CASE packages from. If you run the command manually, wait for command to return one of the following messages before proceeding: * existing repository case_source updated * new repository case_source created] ***
+Saturday 22 November 2025  05:56:55 +0000 (0:00:00.045)       0:06:33.034 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:56:56 +0000 (0:00:01.150)       0:06:34.185 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:56:56 +0000 (0:00:00.062)       0:06:34.248 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:56:56 +0000 (0:00:00.065)       0:06:34.314 *****
+skipping: [localhost]
+
+TASK [utils : Download case package if not already present if not preview] *****
+Saturday 22 November 2025  05:56:56 +0000 (0:00:00.052)       0:06:34.367 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:56:56 +0000 (0:00:00.034)       0:06:34.401 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:56:56 +0000 (0:00:00.031)       0:06:34.433 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:56:56 +0000 (0:00:00.031)       0:06:34.465 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:56:56 +0000 (0:00:00.027)       0:06:34.492 *****
+skipping: [localhost]
+
+TASK [utils : The following command will download the following CASE package: ibm-cp-common-services 4.15.0. If you download the CASE package manually, wait for the download to complete before proceeding.] ***
+Saturday 22 November 2025  05:56:56 +0000 (0:00:00.126)       0:06:34.618 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:15 +0000 (0:00:18.175)       0:06:52.794 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:15 +0000 (0:00:00.045)       0:06:52.840 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:57:15 +0000 (0:00:00.076)       0:06:52.916 *****
+skipping: [localhost]
+
+TASK [utils : Case download print preview] *************************************
+Saturday 22 November 2025  05:57:15 +0000 (0:00:00.067)       0:06:52.983 *****
+skipping: [localhost]
+
+TASK [utils : stat] ************************************************************
+Saturday 22 November 2025  05:57:15 +0000 (0:00:00.061)       0:06:53.045 *****
+ok: [localhost]
+
+TASK [utils : Rename the case version folder] **********************************
+Saturday 22 November 2025  05:57:15 +0000 (0:00:00.329)       0:06:53.374 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:57:15 +0000 (0:00:00.064)       0:06:53.439 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:57:15 +0000 (0:00:00.040)       0:06:53.480 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:57:15 +0000 (0:00:00.041)       0:06:53.522 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:57:15 +0000 (0:00:00.044)       0:06:53.566 *****
+skipping: [localhost]
+
+TASK [utils : The following command will move the CASE package to the appropriate directory on the client workstation.] ***
+Saturday 22 November 2025  05:57:15 +0000 (0:00:00.053)       0:06:53.619 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:16 +0000 (0:00:00.597)       0:06:54.217 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:16 +0000 (0:00:00.062)       0:06:54.279 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:57:16 +0000 (0:00:00.057)       0:06:54.337 *****
+skipping: [localhost]
+
+TASK [utils : find] ************************************************************
+Saturday 22 November 2025  05:57:16 +0000 (0:00:00.047)       0:06:54.384 *****
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:57:17 +0000 (0:00:00.685)       0:06:55.070 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:17 +0000 (0:00:00.047)       0:06:55.117 *****
+ok: [localhost]
+
+TASK [utils : Fix in case package : shell script permissions] ******************
+Saturday 22 November 2025  05:57:17 +0000 (0:00:00.259)       0:06:55.376 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:57:17 +0000 (0:00:00.060)       0:06:55.436 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:57:17 +0000 (0:00:00.044)       0:06:55.481 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:57:17 +0000 (0:00:00.041)       0:06:55.522 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:57:17 +0000 (0:00:00.033)       0:06:55.556 *****
+skipping: [localhost]
+
+TASK [utils : The following command recursively sets the permissions on the files in the CASE package to 755] ***
+Saturday 22 November 2025  05:57:17 +0000 (0:00:00.051)       0:06:55.608 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:18 +0000 (0:00:00.676)       0:06:56.284 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:18 +0000 (0:00:00.042)       0:06:56.326 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:57:18 +0000 (0:00:00.039)       0:06:56.366 *****
+skipping: [localhost]
+
+TASK [utils : Create offline directory for cpd_platform if it does not exist] ***
+Saturday 22 November 2025  05:57:18 +0000 (0:00:00.039)       0:06:56.405 *****
+ok: [localhost]
+
+TASK [utils : initialize variables] ********************************************
+Saturday 22 November 2025  05:57:18 +0000 (0:00:00.346)       0:06:56.751 *****
+ok: [localhost]
+
+TASK [utils : fail if case_repository_locations is not defined] ****************
+Saturday 22 November 2025  05:57:19 +0000 (0:00:00.246)       0:06:56.998 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:19 +0000 (0:00:00.053)       0:06:57.052 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:19 +0000 (0:00:00.046)       0:06:57.099 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:19 +0000 (0:00:00.035)       0:06:57.134 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:19 +0000 (0:00:00.038)       0:06:57.173 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:19 +0000 (0:00:00.033)       0:06:57.206 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:19 +0000 (0:00:00.028)       0:06:57.235 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:19 +0000 (0:00:00.134)       0:06:57.369 *****
+ok: [localhost]
+
+TASK [utils : check if case package: ibm-cp-datacore 5.2.2 was already downloaded and processed] ***
+Saturday 22 November 2025  05:57:19 +0000 (0:00:00.265)       0:06:57.635 *****
+[WARNING]: Skipped '/tmp/work/offline/5.2.2/.ibm-pak/data/cases/ibm-cp-
+datacore/5.2.2' path due to this access issue: '/tmp/work/offline/5.2.2/.ibm-
+pak/data/cases/ibm-cp-datacore/5.2.2' is not a directory
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:57:20 +0000 (0:00:00.537)       0:06:58.172 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:20 +0000 (0:00:00.038)       0:06:58.210 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:20 +0000 (0:00:00.076)       0:06:58.287 *****
+ok: [localhost]
+
+TASK [utils : Configure case source] *******************************************
+Saturday 22 November 2025  05:57:20 +0000 (0:00:00.329)       0:06:58.617 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:57:20 +0000 (0:00:00.049)       0:06:58.666 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:57:20 +0000 (0:00:00.041)       0:06:58.707 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:57:20 +0000 (0:00:00.041)       0:06:58.749 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:57:21 +0000 (0:00:00.045)       0:06:58.794 *****
+skipping: [localhost]
+
+TASK [utils : The following command tells the ibm-pak command which repository to download the CASE packages from. If you run the command manually, wait for command to return one of the following messages before proceeding: * existing repository case_source updated * new repository case_source created] ***
+Saturday 22 November 2025  05:57:21 +0000 (0:00:00.051)       0:06:58.846 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:21 +0000 (0:00:00.565)       0:06:59.412 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:21 +0000 (0:00:00.058)       0:06:59.470 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:57:21 +0000 (0:00:00.049)       0:06:59.519 *****
+skipping: [localhost]
+
+TASK [utils : Download case package if not already present if not preview] *****
+Saturday 22 November 2025  05:57:21 +0000 (0:00:00.044)       0:06:59.564 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:57:21 +0000 (0:00:00.063)       0:06:59.627 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:57:21 +0000 (0:00:00.043)       0:06:59.671 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:57:21 +0000 (0:00:00.052)       0:06:59.724 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:57:22 +0000 (0:00:00.059)       0:06:59.783 *****
+skipping: [localhost]
+
+TASK [utils : The following command will download the following CASE package: ibm-cp-datacore 5.2.2. If you download the CASE package manually, wait for the download to complete before proceeding.] ***
+Saturday 22 November 2025  05:57:22 +0000 (0:00:00.235)       0:07:00.019 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:46 +0000 (0:00:24.258)       0:07:24.278 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:46 +0000 (0:00:00.059)       0:07:24.337 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:57:46 +0000 (0:00:00.049)       0:07:24.387 *****
+skipping: [localhost]
+
+TASK [utils : Case download print preview] *************************************
+Saturday 22 November 2025  05:57:46 +0000 (0:00:00.053)       0:07:24.441 *****
+skipping: [localhost]
+
+TASK [utils : stat] ************************************************************
+Saturday 22 November 2025  05:57:46 +0000 (0:00:00.149)       0:07:24.590 *****
+ok: [localhost]
+
+TASK [utils : Rename the case version folder] **********************************
+Saturday 22 November 2025  05:57:47 +0000 (0:00:00.364)       0:07:24.955 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:57:47 +0000 (0:00:00.091)       0:07:25.047 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:57:47 +0000 (0:00:00.063)       0:07:25.111 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:57:47 +0000 (0:00:00.043)       0:07:25.155 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:57:47 +0000 (0:00:00.050)       0:07:25.209 *****
+skipping: [localhost]
+
+TASK [utils : The following command will move the CASE package to the appropriate directory on the client workstation.] ***
+Saturday 22 November 2025  05:57:47 +0000 (0:00:00.066)       0:07:25.276 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:49 +0000 (0:00:01.530)       0:07:26.806 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:49 +0000 (0:00:00.045)       0:07:26.851 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:57:49 +0000 (0:00:00.055)       0:07:26.907 *****
+skipping: [localhost]
+
+TASK [utils : find] ************************************************************
+Saturday 22 November 2025  05:57:49 +0000 (0:00:00.054)       0:07:26.961 *****
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:57:49 +0000 (0:00:00.643)       0:07:27.605 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:49 +0000 (0:00:00.044)       0:07:27.649 *****
+ok: [localhost]
+
+TASK [utils : Fix in case package : shell script permissions] ******************
+Saturday 22 November 2025  05:57:50 +0000 (0:00:00.260)       0:07:27.910 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:57:50 +0000 (0:00:00.059)       0:07:27.970 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:57:50 +0000 (0:00:00.040)       0:07:28.010 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:57:50 +0000 (0:00:00.037)       0:07:28.048 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:57:50 +0000 (0:00:00.038)       0:07:28.087 *****
+skipping: [localhost]
+
+TASK [utils : The following command recursively sets the permissions on the files in the CASE package to 755] ***
+Saturday 22 November 2025  05:57:50 +0000 (0:00:00.042)       0:07:28.130 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:51 +0000 (0:00:01.176)       0:07:29.306 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:51 +0000 (0:00:00.069)       0:07:29.375 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:57:51 +0000 (0:00:00.050)       0:07:29.426 *****
+skipping: [localhost]
+
+TASK [utils : Create offline directory for zen if it does not exist] ***********
+Saturday 22 November 2025  05:57:51 +0000 (0:00:00.049)       0:07:29.475 *****
+ok: [localhost]
+
+TASK [utils : initialize variables] ********************************************
+Saturday 22 November 2025  05:57:51 +0000 (0:00:00.219)       0:07:29.695 *****
+ok: [localhost]
+
+TASK [utils : fail if case_repository_locations is not defined] ****************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.140)       0:07:29.835 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.022)       0:07:29.858 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.025)       0:07:29.883 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.016)       0:07:29.900 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.016)       0:07:29.917 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.017)       0:07:29.934 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.015)       0:07:29.950 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.075)       0:07:30.026 *****
+ok: [localhost]
+
+TASK [utils : check if case package: ibm-zen 6.2.2 was already downloaded and processed] ***
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.120)       0:07:30.147 *****
+[WARNING]: Skipped '/tmp/work/offline/5.2.2/.ibm-pak/data/cases/ibm-zen/6.2.2'
+path due to this access issue: '/tmp/work/offline/5.2.2/.ibm-
+pak/data/cases/ibm-zen/6.2.2' is not a directory
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.278)       0:07:30.425 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.027)       0:07:30.452 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.040)       0:07:30.493 *****
+ok: [localhost]
+
+TASK [utils : Configure case source] *******************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.177)       0:07:30.670 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.051)       0:07:30.722 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:57:52 +0000 (0:00:00.043)       0:07:30.765 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:57:53 +0000 (0:00:00.031)       0:07:30.796 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:57:53 +0000 (0:00:00.025)       0:07:30.822 *****
+skipping: [localhost]
+
+TASK [utils : The following command tells the ibm-pak command which repository to download the CASE packages from. If you run the command manually, wait for command to return one of the following messages before proceeding: * existing repository case_source updated * new repository case_source created] ***
+Saturday 22 November 2025  05:57:53 +0000 (0:00:00.030)       0:07:30.853 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:53 +0000 (0:00:00.375)       0:07:31.229 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:57:53 +0000 (0:00:00.064)       0:07:31.293 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:57:53 +0000 (0:00:00.043)       0:07:31.337 *****
+skipping: [localhost]
+
+TASK [utils : Download case package if not already present if not preview] *****
+Saturday 22 November 2025  05:57:53 +0000 (0:00:00.056)       0:07:31.394 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:57:53 +0000 (0:00:00.052)       0:07:31.446 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:57:53 +0000 (0:00:00.042)       0:07:31.488 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:57:53 +0000 (0:00:00.042)       0:07:31.531 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:57:53 +0000 (0:00:00.040)       0:07:31.572 *****
+skipping: [localhost]
+
+TASK [utils : The following command will download the following CASE package: ibm-zen 6.2.2. If you download the CASE package manually, wait for the download to complete before proceeding.] ***
+Saturday 22 November 2025  05:57:54 +0000 (0:00:00.322)       0:07:31.894 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:58:00 +0000 (0:00:06.841)       0:07:38.735 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:58:01 +0000 (0:00:00.102)       0:07:38.838 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:58:01 +0000 (0:00:00.054)       0:07:38.892 *****
+skipping: [localhost]
+
+TASK [utils : Case download print preview] *************************************
+Saturday 22 November 2025  05:58:01 +0000 (0:00:00.057)       0:07:38.949 *****
+skipping: [localhost]
+
+TASK [utils : stat] ************************************************************
+Saturday 22 November 2025  05:58:01 +0000 (0:00:00.049)       0:07:38.998 *****
+ok: [localhost]
+
+TASK [utils : Rename the case version folder] **********************************
+Saturday 22 November 2025  05:58:01 +0000 (0:00:00.348)       0:07:39.347 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:58:01 +0000 (0:00:00.069)       0:07:39.417 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:58:01 +0000 (0:00:00.052)       0:07:39.469 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:58:01 +0000 (0:00:00.050)       0:07:39.519 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:58:01 +0000 (0:00:00.049)       0:07:39.568 *****
+skipping: [localhost]
+
+TASK [utils : The following command will move the CASE package to the appropriate directory on the client workstation.] ***
+Saturday 22 November 2025  05:58:01 +0000 (0:00:00.054)       0:07:39.623 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:58:02 +0000 (0:00:00.605)       0:07:40.228 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:58:02 +0000 (0:00:00.070)       0:07:40.298 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:58:02 +0000 (0:00:00.050)       0:07:40.349 *****
+skipping: [localhost]
+
+TASK [utils : find] ************************************************************
+Saturday 22 November 2025  05:58:02 +0000 (0:00:00.049)       0:07:40.399 *****
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.588)       0:07:40.987 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.020)       0:07:41.008 *****
+ok: [localhost]
+
+TASK [utils : Fix in case package : shell script permissions] ******************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.131)       0:07:41.139 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.037)       0:07:41.177 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.026)       0:07:41.204 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.021)       0:07:41.226 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.018)       0:07:41.245 *****
+skipping: [localhost]
+
+TASK [utils : The following command recursively sets the permissions on the files in the CASE package to 755] ***
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.023)       0:07:41.268 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.259)       0:07:41.527 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.026)       0:07:41.554 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.024)       0:07:41.578 *****
+skipping: [localhost]
+
+TASK [Install catalog sources] *************************************************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.029)       0:07:41.608 *****
+included: utils for localhost => (item=cpfs)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:58:03 +0000 (0:00:00.074)       0:07:41.683 *****
+ok: [localhost]
+
+TASK [utils : find] ************************************************************
+Saturday 22 November 2025  05:58:04 +0000 (0:00:00.221)       0:07:41.904 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:58:04 +0000 (0:00:00.393)       0:07:42.297 *****
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:58:04 +0000 (0:00:00.134)       0:07:42.432 *****
+skipping: [localhost]
+
+TASK [utils : generate catalog using ibm-pak] **********************************
+Saturday 22 November 2025  05:58:04 +0000 (0:00:00.017)       0:07:42.449 *****
+changed: [localhost]
+
+TASK [utils : consolidate catalog sources created by ibm-pak] ******************
+Saturday 22 November 2025  05:58:05 +0000 (0:00:00.481)       0:07:42.931 *****
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:58:05 +0000 (0:00:00.421)       0:07:43.352 *****
+ok: [localhost]
+
+TASK [utils : read in "ibm-cp-common-services/inventory/ibmCommonServiceOperatorSetup/files/op-olm/catalog_source.yaml"] ***
+Saturday 22 November 2025  05:58:05 +0000 (0:00:00.233)       0:07:43.586 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:58:05 +0000 (0:00:00.127)       0:07:43.713 *****
+skipping: [localhost]
+
+TASK [utils : Yaml for Catalog Source : opencloud-operators] *******************
+Saturday 22 November 2025  05:58:06 +0000 (0:00:00.241)       0:07:43.954 *****
+skipping: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Saturday 22 November 2025  05:58:06 +0000 (0:00:00.052)       0:07:44.007 *****
+skipping: [localhost]
+
+TASK [utils : install-catalog action] ******************************************
+Saturday 22 November 2025  05:58:06 +0000 (0:00:00.057)       0:07:44.065 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  05:58:06 +0000 (0:00:00.039)       0:07:44.104 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  05:58:06 +0000 (0:00:00.036)       0:07:44.140 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  05:58:06 +0000 (0:00:00.039)       0:07:44.179 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  05:58:06 +0000 (0:00:00.038)       0:07:44.218 *****
+skipping: [localhost]
+
+TASK [utils : The following command installs or updates the opencloud-operators catalog source. If you run the command manually, wait for the catalog pod to be ready before proceeding.] ***
+Saturday 22 November 2025  05:58:06 +0000 (0:00:00.139)       0:07:44.358 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:58:14 +0000 (0:00:07.498)       0:07:51.856 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  05:58:14 +0000 (0:00:00.045)       0:07:51.902 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  05:58:14 +0000 (0:00:00.046)       0:07:51.949 *****
+skipping: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Saturday 22 November 2025  05:58:14 +0000 (0:00:00.038)       0:07:51.987 *****
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [check catalog sources] ***************************************************
+Saturday 22 November 2025  05:58:15 +0000 (0:00:01.035)       0:07:53.023 *****
+included: utils for localhost => (item=cpfs)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  05:58:15 +0000 (0:00:00.213)       0:07:53.236 *****
+skipping: [localhost]
+
+TASK [utils : print preview check catalog cmd] *********************************
+Saturday 22 November 2025  05:58:15 +0000 (0:00:00.041)       0:07:53.278 *****
+skipping: [localhost]
+
+TASK [utils : Confirm existence of Catalog Source object "opencloud-operators" in namespace "cpd-operators"] ***
+Saturday 22 November 2025  05:58:15 +0000 (0:00:00.156)       0:07:53.434 *****
+Not ready yet - Retrying: Confirm existence of Catalog Source object "opencloud-operators" in namespace "cpd-operators" (30 Retries left)
+ok: [localhost]
+
+TASK [utils : Confirm the expect channel v4.15 is found in the packagemanifest ibm-common-service-operator] ***
+Saturday 22 November 2025  05:59:20 +0000 (0:01:04.462)       0:08:57.896 *****
+[INFO] Looking for channel v4.15 in the ibm-common-service-operator package manifest in the cpd-operators project (namespace).
+[INFO] The following channels are listed in the ibm-common-service-operator package manifest:
+- v3
+- v3.20
+- v3.21
+- v3.22
+- v3.23
+- v4.0
+- v4.1
+- v4.10
+- v4.11
+- v4.12
+- v4.13
+- v4.14
+- v4.15
+[INFO] 12 attempts remaining. The interval between attempts is 10 seconds.
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  05:59:59 +0000 (0:00:39.688)       0:09:37.585 *****
+skipping: [localhost]
+
+TASK [utils : setting custom cat src image for "ibm-cp-common-services" if applicable] ***
+Saturday 22 November 2025  06:00:00 +0000 (0:00:00.404)       0:09:37.989 *****
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  06:00:00 +0000 (0:00:00.162)       0:09:38.152 *****
+included: utils for localhost
+
+TASK [utils : stat] ************************************************************
+Saturday 22 November 2025  06:00:00 +0000 (0:00:00.190)       0:09:38.343 *****
+ok: [localhost]
+
+TASK [utils : copy the files folder from the build time location to cpfs_scripts directory] ***
+Saturday 22 November 2025  06:00:00 +0000 (0:00:00.276)       0:09:38.619 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:00:00 +0000 (0:00:00.021)       0:09:38.641 *****
+ok: [localhost]
+
+TASK [utils : download case for CPFS: ibm-cp-common-services, 4.15.0] **********
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.172)       0:09:38.813 *****
+skipping: [localhost]
+
+TASK [utils : unzip CPFS case package] *****************************************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.021)       0:09:38.834 *****
+skipping: [localhost]
+
+TASK [utils : create CPFS scripts version directory 4.15.0] ********************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.084)       0:09:38.919 *****
+skipping: [localhost]
+
+TASK [utils : relocate CPFS scripts to version directory] **********************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.020)       0:09:38.940 *****
+skipping: [localhost]
+
+TASK [utils : change CPFS script files mode] ***********************************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.018)       0:09:38.958 *****
+skipping: [localhost]
+
+TASK [utils : remove the unzipped CPFS case directory] *************************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.024)       0:09:38.983 *****
+skipping: [localhost]
+
+TASK [utils : unzip CPFS case package 4.15.0] **********************************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.353)       0:09:39.337 *****
+skipping: [localhost]
+
+TASK [utils : create cpfs scripts version directory 4.15.0] ********************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.202)       0:09:39.539 *****
+skipping: [localhost]
+
+TASK [utils : relocate cpfs scripts to version directory] **********************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.059)       0:09:39.599 *****
+skipping: [localhost]
+
+TASK [utils : remove the unzipped cpfs case directory] *************************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.046)       0:09:39.646 *****
+skipping: [localhost]
+
+TASK [Check storage class when upgrade] ****************************************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.045)       0:09:39.692 *****
+skipping: [localhost]
+
+TASK [Install catalog sources] *************************************************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.040)       0:09:39.733 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=zen)
+skipping: [localhost]
+
+TASK [check catalog sources] ***************************************************
+Saturday 22 November 2025  06:00:01 +0000 (0:00:00.035)       0:09:39.768 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=zen)
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  06:00:02 +0000 (0:00:00.105)       0:09:39.874 *****
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  06:00:02 +0000 (0:00:00.122)       0:09:39.997 *****
+skipping: [localhost]
+
+TASK [Apply cpd-platform CR in] ************************************************
+Saturday 22 November 2025  06:00:02 +0000 (0:00:00.023)       0:09:40.020 *****
+skipping: [localhost]
+
+TASK [Wait for status of 'cpd_platform' CR 'ibmcpd' in namespace cpd-services to become 'Completed'] ***
+Saturday 22 November 2025  06:00:02 +0000 (0:00:00.019)       0:09:40.040 *****
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  06:00:02 +0000 (0:00:00.014)       0:09:40.054 *****
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=137  changed=34   unreachable=0    failed=0    skipped=183  rescued=0    ignored=0
+
+Saturday 22 November 2025  06:00:02 +0000 (0:00:00.013)       0:09:40.068 *****
+===============================================================================
+utils : Confirm existence of Catalog Source object "opencloud-operators" in namespace "cpd-operators" -- 64.46s
+storage-performance : Run sysbench random write RWO test --------------- 62.81s
+storage-performance : Run sysbench sequential write rwo test ----------- 62.57s
+storage-performance : Wait for the PVC to be ready --------------------- 60.55s
+storage-performance : Run sysbench sequential write rwx test ----------- 58.70s
+storage-performance : Run sysbench random write RWX test --------------- 45.88s
+utils : Confirm the expect channel v4.15 is found in the packagemanifest ibm-common-service-operator -- 39.69s
+utils : The following command will download the following CASE package: ibm-cp-datacore 5.2.2. If you download the CASE package manually, wait for the download to complete before proceeding. -- 24.26s
+storage-performance : Clean up test resources -------------------------- 23.61s
+utils : The following command will download the following CASE package: ibm-cp-common-services 4.15.0. If you download the CASE package manually, wait for the download to complete before proceeding. -- 18.18s
+storage-performance : Pre-cleanup, delete resources left from prior runs -- 13.26s
+utils : The following command installs or updates the opencloud-operators catalog source. If you run the command manually, wait for the catalog pod to be ready before proceeding. --- 7.50s
+utils : The following command will download the following CASE package: ibm-zen 6.2.2. If you download the CASE package manually, wait for the download to complete before proceeding. --- 6.84s
+utils : get commonservice CR in namespace cpd-operators ----------------- 4.39s
+storage-performance : Setup PVCs for storage tests ---------------------- 4.26s
+storage-performance : Get logs of the sysbench random write pod for RWO --- 3.43s
+storage-performance : Get logs of the sysbench sequential write pod for RWO --- 3.27s
+storage-performance : Add result to configmap --------------------------- 3.26s
+storage-performance : Get logs of the sysbench random write pod for RWX --- 3.02s
+utils : get cluster arch ------------------------------------------------ 2.73s
+
+[INFO] Invoking the setup_tenant script:
+/mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work/cpfs_scripts/5.2.2/cp3pt0-deployment/setup_tenant.sh -i Automatic -s opencloud-operators -v 1 --license-accept --operator-namespace cpd-operators --services-namespace cpd-services -c v4.15 -n cpd-operators
+
+Log files will be appended to /tmp/work/olm-utils-ansible-log/setup-instance-05:49:45.log
+All arguments passed into the setup_tenant.sh: -i Automatic -s opencloud-operators -v 1 --license-accept --operator-namespace cpd-operators --services-namespace cpd-services -c v4.15 -n cpd-operators
+
+
+# Start to validate the parameters passed into script...
+[✔] oc command available
+[✔] yq command available
+[✔] oc command logged in as kube:admin
+[✔] Channel v4.15 is valid
+error: the server doesn't have a resource type "commonservice"
+[INFO] CommonService CRD does not exist, skipping defaulting from original CommonService CR
+
+[✔] Profile size is not specified. Use default value: starterset
+# Validate CatalogSource for operator ibm-common-service-operator in cpd-operators namespace
+[✔] CatalogSource opencloud-operators from cpd-operators CatalogSourceNamespace is available for ibm-common-service-operator in cpd-operators namespace
+
+# Checking whether Namespace cpd-operators exist...
+[✔] Namespace cpd-operators already exists. Skip creating
+
+# Checking whether Namespace cpd-services exist...
+[✔] Namespace cpd-services already exists. Skip creating
+
+# Checking whether OperatorGroup in cpd-operators exist...
+[INFO] Creating following OperatorGroup:
+
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: common-service
+  namespace: cpd-operators
+spec:
+  targetNamespaces:
+    - cpd-operators
+
+operatorgroup.operators.coreos.com/common-service created
+#  Checking whether Cert Manager exist...
+[✔] Found only one Cert Manager CSV exists in namespace cpd-operators, continue smoke checking
+
+#  Smoke test for Cert Manager existence...
+[DEBUG] Creating Issuer test-issuer in namespace cpd-operators .
+[INFO] Creating following issuer:
+
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: test-issuer
+  namespace: cpd-operators
+spec:
+  selfSigned: {}
+
+issuer.cert-manager.io/test-issuer created
+[DEBUG] Creating Certificate test-certificate in namespace cpd-operators .
+[INFO] Creating following certificate:
+
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: test-certificate
+  namespace: cpd-operators
+spec:
+  commonName: test-certificate
+  issuerRef:
+    kind: Issuer
+    name: test-issuer
+  secretName: test-certificate-secret
+
+certificate.cert-manager.io/test-certificate created
+[INFO] Waiting for Issuer test-issuer in namespace cpd-operators to be Ready
+[✔] Issuer test-issuer in namespace cpd-operators is Ready
+
+[INFO] Waiting for Certificate test-certificate in namespace cpd-operators to be Ready
+[✔] Certificate test-certificate in namespace cpd-operators is Ready
+
+[INFO] Deleting test-issuer Issuer ...
+issuer.cert-manager.io "test-issuer" deleted
+
+[INFO] Deleting test-certificate Certificate ...
+certificate.cert-manager.io "test-certificate" deleted
+
+[INFO] Deleting 4691secret_name Secret ...
+secret "test-certificate-secret" deleted
+
+# Checking whether Namespace Scope operator exist...
+[INFO] Creating following Subscription:
+
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: ibm-namespace-scope-operator
+  namespace: cpd-operators
+spec:
+  channel: v4.3
+  installPlanApproval: Automatic
+  name: ibm-namespace-scope-operator
+  source: opencloud-operators
+  sourceNamespace: cpd-operators
+
+subscription.operators.coreos.com/ibm-namespace-scope-operator created
+[INFO] Waiting for operator ibm-namespace-scope-operator CSV in namespace cpd-operators to be bound to Subscription
+[DEBUG] oc get subscription.operators.coreos.com -l operators.coreos.com/ibm-namespace-scope-operator.cpd-operators='' -n cpd-operators -o jsonpath='{.items[*].status.conditions}' ->
+[{"lastTransitionTime":"2025-11-22T06:01:29Z","message":"all available catalogsources are healthy","reason":"AllCatalogSourcesHealthy","status":"False","type":"CatalogSourcesUnhealthy"},{"reason":"UnpackingInProgress","status":"True","type":"BundleUnpacking"}]
+
+[INFO] RETRYING: Waiting for operator ibm-namespace-scope-operator CSV in namespace cpd-operators to be bound to Subscription (180 left)
+[✔] Operator ibm-namespace-scope-operator CSV in namespace cpd-operators is bound to Subscription
+
+[INFO] Waiting for operator ibm-namespace-scope-operator in namespace cpd-operators to become available
+[✔] Operator ibm-namespace-scope-operator in namespace cpd-operators is available
+
+# Adding the tethered optional namespaces and removing excluded namespaces for a tenant to namespaceMembers...
+[DEBUG] List of namespaces for common-service NSS cpd-services
+[DEBUG] Format of namespaceMembers to be added:
+    - cpd-operators
+    - cpd-services
+
+# Configuring NamespaceScope CR in cpd-operators...
+[INFO] Creating the NamespaceScope object:
+
+apiVersion: operator.ibm.com/v1
+kind: NamespaceScope
+metadata:
+  name: common-service
+  namespace: cpd-operators
+spec:
+  csvInjector:
+    enable: true
+  namespaceMembers:
+    - cpd-operators
+    - cpd-services
+  restartLabels:
+    intent: projected
+
+namespacescope.operator.ibm.com/common-service created
+# Accepting license for namespacescope common-service in namespace cpd-operators...
+[✔] License accepted for namespacescope common-service
+
+# Checking and authorizing NSS to all namespaces in tenant...
+[INFO] Role and RoleBinding nss-managed-role-from-cpd-operators is already existed in cpd-operators, skip creating
+
+[INFO] Role and RoleBinding nss-managed-role-from-cpd-operators is already existed in cpd-services, skip creating
+
+# Installing IBM Foundational services operator into operator namespace cpd-operators...
+# Checking if CommonService CRD exists in the cluster...
+error: the server doesn't have a resource type "commonservice"
+[INFO] CommonService CRD does not exist, installing ibm-common-service-operator first
+
+# Checking whether IBM Common Service operator exist...
+[INFO] Creating following Subscription:
+
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: ibm-common-service-operator
+  namespace: cpd-operators
+spec:
+  channel: v4.15
+  installPlanApproval: Automatic
+  name: ibm-common-service-operator
+  source: opencloud-operators
+  sourceNamespace: cpd-operators
+
+subscription.operators.coreos.com/ibm-common-service-operator created
+No resources found in cpd-services namespace.
+[INFO] Waiting for operator ibm-common-service-operator CSV in namespace cpd-operators to be bound to Subscription
+[DEBUG] oc get subscription.operators.coreos.com -l operators.coreos.com/ibm-common-service-operator.cpd-operators='' -n cpd-operators -o jsonpath='{.items[*].status.conditions}' ->
+[{"lastTransitionTime":"2025-11-22T06:02:27Z","message":"all available catalogsources are healthy","reason":"CatalogSourcesAdded","status":"False","type":"CatalogSourcesUnhealthy"},{"reason":"UnpackingInProgress","status":"True","type":"BundleUnpacking"}]
+
+[INFO] RETRYING: Waiting for operator ibm-common-service-operator CSV in namespace cpd-operators to be bound to Subscription (180 left)
+[✔] Operator ibm-common-service-operator CSV in namespace cpd-operators is bound to Subscription
+
+[INFO] Waiting for operator ibm-common-service-operator CSV to be patched with NamespaceScope ConfigMap
+[✔] operator ibm-common-service-operator CSV is patched with NamespaceScope ConfigMap
+
+[INFO] Waiting for OLM to update Deployment ibm-common-service-operator in namespace cpd-operators with NamespaceScope ConfigMap
+[INFO] RETRYING: Waiting for OLM to update Deployment ibm-common-service-operator in namespace cpd-operators with NamespaceScope ConfigMap (10 left)
+[✔] Deployment ibm-common-service-operator is updated with NamespaceScope ConfigMap
+
+[INFO] Waiting for Deployment ibm-common-service-operator to be ready
+[✔] Deployment ibm-common-service-operator is running
+
+[INFO] Waiting for operator ibm-common-service-operator in namespace cpd-operators to become available
+[✔] Operator ibm-common-service-operator in namespace cpd-operators is available
+
+# Accepting license for commonservice common-service in namespace cpd-operators...
+[✔] License accepted for commonservice common-service
+
+# Configuring CommonService CR in cpd-operators...
+[INFO] Configuring CommonService CR common-service in cpd-operators
+
+apiVersion: operator.ibm.com/v3
+kind: CommonService
+metadata:
+  annotations:
+    version: "-1"
+  labels:
+    foundationservices.cloudpak.ibm.com: commonservice
+  name: common-service
+  namespace: cpd-operators
+spec:
+  license:
+    accept: true
+  operatorNamespace: cpd-operators
+  servicesNamespace: cpd-services
+  size: starterset
+status:
+  conditions:
+    - lastTransitionTime: "2025-11-22T06:03:08Z"
+      lastUpdateTime: "2025-11-22T06:03:08Z"
+      message: reconciling CommonService CR.
+      reason: StartReconciling
+      status: "False"
+      type: Reconciling
+    - lastTransitionTime: "2025-11-22T06:04:30Z"
+      lastUpdateTime: "2025-11-22T06:04:30Z"
+      message: 'initializing/updating: waiting for OperandRegistry and OperandConfig to become ready.'
+      reason: UpdatingResources
+      status: "False"
+      type: Pending
+    - lastTransitionTime: "2025-11-22T06:04:31Z"
+      lastUpdateTime: "2025-11-22T06:04:31Z"
+      message: configuring CommonService CR.
+      reason: Configuring
+      status: "False"
+      type: Reconciling
+    - lastTransitionTime: "2025-11-22T06:03:34Z"
+      lastUpdateTime: "2025-11-22T06:03:34Z"
+      message: 'failed to create cloned CommonService CR in namespace cpd-services: Internal error occurred: failed calling webhook "vcommonservice.kb.io": failed to call webhook: Post "https://ibm-common-service-operator-service.cpd-operators.svc:443/validate-operator-ibm-com-v3-commonservice?timeout=10s": no endpoints available for service "ibm-common-service-operator-service"'
+      reason: ReconcileError
+      status: "True"
+      type: Error
+    - lastTransitionTime: "2025-11-22T06:03:41Z"
+      lastUpdateTime: "2025-11-22T06:03:41Z"
+      message: 'Internal error occurred: failed calling webhook "vcommonservice.kb.io": failed to call webhook: Post "https://ibm-common-service-operator-service.cpd-operators.svc:443/validate-operator-ibm-com-v3-commonservice?timeout=10s": no endpoints available for service "ibm-common-service-operator-service"'
+      reason: ReconcileError
+      status: "True"
+      type: Error
+    - lastTransitionTime: "2025-11-22T06:04:31Z"
+      lastUpdateTime: "2025-11-22T06:04:31Z"
+      message: CommonService CR is ready.
+      reason: ReconcileSucceeded
+      status: "True"
+      type: Ready
+  configStatus:
+    configurable: true
+    operatorDeployed: true
+    operatorNamespace: cpd-operators
+    servicesDeployed: true
+    servicesNamespace: cpd-operators
+    topologyConfigurableCRs:
+      - apiVersion: operator.ibm.com/v3
+        kind: CommonService
+        namespace: cpd-operators
+        objectName: common-service
+  phase: Succeeded
+
+pod/ibm-common-service-operator-dd94ccfd6-q7s88 condition met
+[DEBUG] ibm-common-service-operator pod is ready
+
+[DEBUG] Updating resourceVersion in commonservice.yaml to 754304
+
+Warning: resource commonservices/common-service is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by oc apply. oc apply should only be used on resources created declaratively by either oc create --save-config or oc apply. The missing annotation will be patched automatically.
+commonservice.operator.ibm.com/common-service configured
+[✔] Successfully patched CommonService CR in cpd-operators
+[INFO] Waiting for operator ibm-odlm CSV in namespace cpd-operators to be bound to Subscription
+[✔] Operator ibm-odlm CSV in namespace cpd-operators is bound to Subscription
+
+[INFO] Waiting for operator operand-deployment-lifecycle-manager in namespace cpd-operators to become available
+[✔] Operator operand-deployment-lifecycle-manager in namespace cpd-operators is available
+
+[INFO] Waiting for CommonService CR common-service in cpd-operators to be ready
+[✔] CommonService CR in cpd-operators is in Succeeded Phase
+
+
+The following command adds the specified storage class to the common-service custom resource:
+commonservice.operator.ibm.com/common-service patched
+
+Scaling the cpfs component to small.
+commonservice.operator.ibm.com/common-service patched
+running pre-validation routines (if any) for remove_postgresql_catsrc..
+Sat Nov 22 06:05:45 UTC 2025
+
+PLAY [localhost] ***************************************************************
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  06:05:46 +0000 (0:00:00.023)       0:00:00.023 *****
+included: utils for localhost
+
+TASK [utils : Get default variables defined in global.yml] *********************
+Saturday 22 November 2025  06:05:46 +0000 (0:00:00.064)       0:00:00.088 *****
+ok: [localhost]
+
+TASK [utils : Get component metadata defined in setup-instance-05:49:45.yaml] ***
+Saturday 22 November 2025  06:05:46 +0000 (0:00:00.149)       0:00:00.238 *****
+ok: [localhost]
+
+TASK [utils : show parsed components list, it should not include cpfs, scheduler, ibm-cert-manager, ibm-licensing, ibm_events_operator, ibm_swhcc] ***
+Saturday 22 November 2025  06:05:47 +0000 (0:00:00.318)       0:00:00.557 *****
+ok: [localhost] => {
+    "components": [
+        "cpd_platform",
+        "zen"
+    ]
+}
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  06:05:47 +0000 (0:00:00.065)       0:00:00.622 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=zen)
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:05:48 +0000 (0:00:00.761)       0:00:01.384 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:05:48 +0000 (0:00:00.037)       0:00:01.421 *****
+skipping: [localhost]
+
+TASK [utils : check openshift cluster status] **********************************
+Saturday 22 November 2025  06:05:48 +0000 (0:00:00.033)       0:00:01.454 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_cluster_healthy.yml for localhost
+
+TASK [utils : checking ocp cluster connection status] **************************
+Saturday 22 November 2025  06:05:48 +0000 (0:00:00.042)       0:00:01.497 *****
+changed: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  06:05:49 +0000 (0:00:01.451)       0:00:02.948 *****
+skipping: [localhost]
+
+TASK [utils : get cluster arch] ************************************************
+Saturday 22 November 2025  06:05:50 +0000 (0:00:00.524)       0:00:03.472 *****
+[WARNING]: conditional statements should not include jinja2 templating
+delimiters such as {{ }} or {% %}. Found: {{ (kube_arch.stdout |
+from_json)['serverVersion'] is defined }}
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:05:52 +0000 (0:00:02.272)       0:00:05.744 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:05:52 +0000 (0:00:00.057)       0:00:05.802 *****
+ok: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Saturday 22 November 2025  06:05:52 +0000 (0:00:00.063)       0:00:05.866 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_comp_supported.yml for localhost => (item=cpd_platform)
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_comp_supported.yml for localhost => (item=zen)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:05:52 +0000 (0:00:00.074)       0:00:05.940 *****
+ok: [localhost]
+
+TASK [utils : fail if component is not supported on current architecture] ******
+Saturday 22 November 2025  06:05:53 +0000 (0:00:00.625)       0:00:06.566 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:05:53 +0000 (0:00:00.601)       0:00:07.168 *****
+ok: [localhost]
+
+TASK [utils : fail if component is not supported on current architecture] ******
+Saturday 22 November 2025  06:05:54 +0000 (0:00:00.600)       0:00:07.768 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:05:55 +0000 (0:00:00.598)       0:00:08.367 *****
+skipping: [localhost]
+
+TASK [utils : Print trace information] *****************************************
+Saturday 22 November 2025  06:05:55 +0000 (0:00:00.024)       0:00:08.392 *****
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview sh script] *****************
+Saturday 22 November 2025  06:05:56 +0000 (0:00:01.565)       0:00:09.958 *****
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview yaml file] *****************
+Saturday 22 November 2025  06:05:56 +0000 (0:00:00.028)       0:00:09.986 *****
+skipping: [localhost]
+
+TASK [utils : Check status of namespace cpd-operators] *************************
+Saturday 22 November 2025  06:05:56 +0000 (0:00:00.036)       0:00:10.023 *****
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  06:05:56 +0000 (0:00:00.045)       0:00:10.068 *****
+skipping: [localhost]
+
+TASK [utils : Create cpd operator namespace if not present cpd-operators] ******
+Saturday 22 November 2025  06:05:56 +0000 (0:00:00.042)       0:00:10.110 *****
+skipping: [localhost]
+
+TASK [utils : Create operator group for cpd-operators namespace] ***************
+Saturday 22 November 2025  06:05:56 +0000 (0:00:00.041)       0:00:10.152 *****
+skipping: [localhost]
+
+TASK [check if namespaces exist] ***********************************************
+Saturday 22 November 2025  06:05:56 +0000 (0:00:00.051)       0:00:10.203 *****
+skipping: [localhost] => (item=cpd-services)
+skipping: [localhost] => (item=cpd-operators)
+skipping: [localhost]
+
+TASK [pre-check for setup topology] ********************************************
+Saturday 22 November 2025  06:05:56 +0000 (0:00:00.048)       0:00:10.251 *****
+skipping: [localhost]
+
+TASK [check rolebinding in namespaces] *****************************************
+Saturday 22 November 2025  06:05:56 +0000 (0:00:00.021)       0:00:10.272 *****
+skipping: [localhost] => (item=cpd-services)
+skipping: [localhost]
+
+TASK [Check storage class when upgrade] ****************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.032)       0:00:10.305 *****
+skipping: [localhost]
+
+TASK [Set default block sc and file sc for storage_vendor equal to pwx] ********
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.024)       0:00:10.329 *****
+skipping: [localhost]
+
+TASK [run storage performance tests against the storage class specified] *******
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.024)       0:00:10.353 *****
+skipping: [localhost]
+
+TASK [Download cases] **********************************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.021)       0:00:10.375 *****
+skipping: [localhost] => (item=cpfs)
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=zen)
+skipping: [localhost]
+
+TASK [Install catalog sources] *************************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.042)       0:00:10.418 *****
+skipping: [localhost] => (item=cpfs)
+skipping: [localhost]
+
+TASK [check catalog sources] ***************************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.036)       0:00:10.455 *****
+skipping: [localhost] => (item=cpfs)
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.029)       0:00:10.485 *****
+skipping: [localhost]
+
+TASK [Check storage class when upgrade] ****************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.023)       0:00:10.508 *****
+included: storage-performance for localhost
+
+TASK [storage-performance : When upgrade, get storage class used in existing CR instances] ***
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.047)       0:00:10.555 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.032)       0:00:10.588 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if cannot find CR or the exiting components used multiple storage classes] ***
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.030)       0:00:10.618 *****
+skipping: [localhost]
+
+TASK [storage-performance : check storage vendor] ******************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.035)       0:00:10.654 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if storage vendor is different] **********
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.041)       0:00:10.695 *****
+skipping: [localhost]
+
+TASK [storage-performance : check block storage class] *************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.044)       0:00:10.739 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if block storage class is different] *****
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.032)       0:00:10.772 *****
+skipping: [localhost]
+
+TASK [storage-performance : check file storage class] **************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.030)       0:00:10.802 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if file storage class is different] ******
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.031)       0:00:10.834 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.035)       0:00:10.869 *****
+skipping: [localhost]
+
+TASK [storage-performance : debug] *********************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.031)       0:00:10.900 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.038)       0:00:10.939 *****
+skipping: [localhost]
+
+TASK [storage-performance : debug] *********************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.046)       0:00:10.985 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.031)       0:00:11.017 *****
+skipping: [localhost]
+
+TASK [storage-performance : debug] *********************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.044)       0:00:11.062 *****
+skipping: [localhost]
+
+TASK [Install catalog sources] *************************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.050)       0:00:11.113 *****
+included: utils for localhost => (item=cpd_platform)
+included: utils for localhost => (item=zen)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:05:57 +0000 (0:00:00.086)       0:00:11.199 *****
+ok: [localhost]
+
+TASK [utils : find] ************************************************************
+Saturday 22 November 2025  06:05:58 +0000 (0:00:00.664)       0:00:11.863 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:05:59 +0000 (0:00:00.759)       0:00:12.623 *****
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  06:05:59 +0000 (0:00:00.372)       0:00:12.995 *****
+skipping: [localhost]
+
+TASK [utils : generate catalog using ibm-pak] **********************************
+Saturday 22 November 2025  06:05:59 +0000 (0:00:00.015)       0:00:13.010 *****
+changed: [localhost]
+
+TASK [utils : consolidate catalog sources created by ibm-pak] ******************
+Saturday 22 November 2025  06:06:00 +0000 (0:00:00.815)       0:00:13.825 *****
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:06:01 +0000 (0:00:01.029)       0:00:14.855 *****
+ok: [localhost]
+
+TASK [utils : read in "ibm-cp-datacore/inventory/cpdPlatformOperator/files/deploy/catalog-source.yaml"] ***
+Saturday 22 November 2025  06:06:02 +0000 (0:00:01.200)       0:00:16.055 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:06:02 +0000 (0:00:00.212)       0:00:16.267 *****
+skipping: [localhost]
+
+TASK [utils : Yaml for Catalog Source : cpd-platform] **************************
+Saturday 22 November 2025  06:06:03 +0000 (0:00:00.280)       0:00:16.548 *****
+skipping: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Saturday 22 November 2025  06:06:03 +0000 (0:00:00.043)       0:00:16.591 *****
+skipping: [localhost]
+
+TASK [utils : install-catalog action] ******************************************
+Saturday 22 November 2025  06:06:03 +0000 (0:00:00.056)       0:00:16.647 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  06:06:03 +0000 (0:00:00.088)       0:00:16.736 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  06:06:03 +0000 (0:00:00.051)       0:00:16.787 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  06:06:03 +0000 (0:00:00.056)       0:00:16.843 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  06:06:03 +0000 (0:00:00.044)       0:00:16.887 *****
+skipping: [localhost]
+
+TASK [utils : The following command installs or updates the cpd-platform catalog source. If you run the command manually, wait for the catalog pod to be ready before proceeding.] ***
+Saturday 22 November 2025  06:06:03 +0000 (0:00:00.326)       0:00:17.214 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  06:06:06 +0000 (0:00:02.754)       0:00:19.968 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  06:06:06 +0000 (0:00:00.056)       0:00:20.025 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:06:06 +0000 (0:00:00.046)       0:00:20.071 *****
+skipping: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Saturday 22 November 2025  06:06:06 +0000 (0:00:00.039)       0:00:20.110 *****
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:06:07 +0000 (0:00:01.057)       0:00:21.167 *****
+ok: [localhost]
+
+TASK [utils : find] ************************************************************
+Saturday 22 November 2025  06:06:08 +0000 (0:00:00.439)       0:00:21.607 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:06:08 +0000 (0:00:00.668)       0:00:22.276 *****
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  06:06:09 +0000 (0:00:00.260)       0:00:22.537 *****
+skipping: [localhost]
+
+TASK [utils : generate catalog using ibm-pak] **********************************
+Saturday 22 November 2025  06:06:09 +0000 (0:00:00.047)       0:00:22.584 *****
+changed: [localhost]
+
+TASK [utils : consolidate catalog sources created by ibm-pak] ******************
+Saturday 22 November 2025  06:06:10 +0000 (0:00:00.779)       0:00:23.364 *****
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:06:10 +0000 (0:00:00.438)       0:00:23.802 *****
+ok: [localhost]
+
+TASK [utils : read in "ibm-zen/inventory/zen_deploy/files/deploy/install/catalog-source.yaml"] ***
+Saturday 22 November 2025  06:06:10 +0000 (0:00:00.250)       0:00:24.053 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:06:10 +0000 (0:00:00.148)       0:00:24.201 *****
+skipping: [localhost]
+
+TASK [utils : Yaml for Catalog Source : ibm-zen-operator-catalog] **************
+Saturday 22 November 2025  06:06:11 +0000 (0:00:00.246)       0:00:24.447 *****
+skipping: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Saturday 22 November 2025  06:06:11 +0000 (0:00:00.040)       0:00:24.488 *****
+skipping: [localhost]
+
+TASK [utils : install-catalog action] ******************************************
+Saturday 22 November 2025  06:06:11 +0000 (0:00:00.044)       0:00:24.533 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  06:06:11 +0000 (0:00:00.050)       0:00:24.583 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  06:06:11 +0000 (0:00:00.035)       0:00:24.619 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  06:06:11 +0000 (0:00:00.041)       0:00:24.660 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  06:06:11 +0000 (0:00:00.036)       0:00:24.697 *****
+skipping: [localhost]
+
+TASK [utils : The following command installs or updates the ibm-zen-operator-catalog catalog source. If you run the command manually, wait for the catalog pod to be ready before proceeding.] ***
+Saturday 22 November 2025  06:06:11 +0000 (0:00:00.147)       0:00:24.845 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  06:06:20 +0000 (0:00:08.637)       0:00:33.482 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  06:06:20 +0000 (0:00:00.017)       0:00:33.499 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:06:20 +0000 (0:00:00.016)       0:00:33.515 *****
+skipping: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Saturday 22 November 2025  06:06:20 +0000 (0:00:00.016)       0:00:33.531 *****
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [check catalog sources] ***************************************************
+Saturday 22 November 2025  06:06:21 +0000 (0:00:01.018)       0:00:34.549 *****
+included: utils for localhost => (item=cpd_platform)
+included: utils for localhost => (item=zen)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:06:21 +0000 (0:00:00.053)       0:00:34.603 *****
+skipping: [localhost]
+
+TASK [utils : print preview check catalog cmd] *********************************
+Saturday 22 November 2025  06:06:21 +0000 (0:00:00.018)       0:00:34.621 *****
+skipping: [localhost]
+
+TASK [utils : Confirm existence of Catalog Source object "cpd-platform" in namespace "cpd-operators"] ***
+Saturday 22 November 2025  06:06:21 +0000 (0:00:00.071)       0:00:34.693 *****
+Not ready yet - Retrying: Confirm existence of Catalog Source object "cpd-platform" in namespace "cpd-operators" (30 Retries left)
+ok: [localhost]
+
+TASK [utils : Confirm the expect channel v6.2 is found in the packagemanifest cpd-platform-operator] ***
+Saturday 22 November 2025  06:07:24 +0000 (0:01:03.585)       0:01:38.278 *****
+[INFO] Looking for channel v6.2 in the cpd-platform-operator package manifest in the cpd-operators project (namespace).
+[INFO] The following channels are listed in the cpd-platform-operator package manifest:
+- v5.3
+- v6.2
+[INFO] 12 attempts remaining. The interval between attempts is 10 seconds.
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  06:08:10 +0000 (0:00:45.644)       0:02:23.922 *****
+skipping: [localhost]
+
+TASK [utils : setting custom cat src image for "ibm-cp-datacore" if applicable] ***
+Saturday 22 November 2025  06:08:10 +0000 (0:00:00.269)       0:02:24.191 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:08:11 +0000 (0:00:00.122)       0:02:24.314 *****
+skipping: [localhost]
+
+TASK [utils : print preview check catalog cmd] *********************************
+Saturday 22 November 2025  06:08:11 +0000 (0:00:00.045)       0:02:24.360 *****
+skipping: [localhost]
+
+TASK [utils : Confirm existence of Catalog Source object "ibm-zen-operator-catalog" in namespace "cpd-operators"] ***
+Saturday 22 November 2025  06:08:11 +0000 (0:00:00.148)       0:02:24.509 *****
+ok: [localhost]
+
+TASK [utils : Confirm the expect channel v6.2 is found in the packagemanifest ibm-zen-operator] ***
+Saturday 22 November 2025  06:08:13 +0000 (0:00:02.063)       0:02:26.572 *****
+[INFO] Looking for channel v6.2 in the ibm-zen-operator package manifest in the cpd-operators project (namespace).
+[INFO] The following channels are listed in the ibm-zen-operator package manifest:
+- v6.2
+[INFO] 12 attempts remaining. The interval between attempts is 10 seconds.
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  06:08:51 +0000 (0:00:38.140)       0:03:04.712 *****
+skipping: [localhost]
+
+TASK [utils : setting custom cat src image for "ibm-zen" if applicable] ********
+Saturday 22 November 2025  06:08:51 +0000 (0:00:00.254)       0:03:04.967 *****
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  06:08:51 +0000 (0:00:00.171)       0:03:05.138 *****
+included: utils for localhost
+
+TASK [utils : trigger pre sub patching] ****************************************
+Saturday 22 November 2025  06:08:51 +0000 (0:00:00.125)       0:03:05.263 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  06:08:52 +0000 (0:00:00.046)       0:03:05.309 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  06:08:52 +0000 (0:00:00.022)       0:03:05.332 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  06:08:52 +0000 (0:00:00.042)       0:03:05.375 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  06:08:52 +0000 (0:00:00.045)       0:03:05.420 *****
+skipping: [localhost]
+
+TASK [utils : pre-subscription release patching (if any)] **********************
+Saturday 22 November 2025  06:08:52 +0000 (0:00:00.041)       0:03:05.461 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  06:08:52 +0000 (0:00:00.188)       0:03:05.650 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  06:08:52 +0000 (0:00:00.024)       0:03:05.675 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:08:52 +0000 (0:00:00.024)       0:03:05.699 *****
+skipping: [localhost]
+
+TASK [utils : Get common-service CR] *******************************************
+Saturday 22 November 2025  06:08:52 +0000 (0:00:00.020)       0:03:05.720 *****
+ok: [localhost]
+
+TASK [utils : Set default_operand_registry_ns] *********************************
+Saturday 22 November 2025  06:08:55 +0000 (0:00:02.932)       0:03:08.653 *****
+ok: [localhost]
+
+TASK [utils : pre-subscription check] ******************************************
+Saturday 22 November 2025  06:08:55 +0000 (0:00:00.036)       0:03:08.689 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/pre_subscription.yml for localhost
+
+TASK [utils : scale down the ODLM deployment] **********************************
+Saturday 22 November 2025  06:08:55 +0000 (0:00:00.085)       0:03:08.775 *****
+skipping: [localhost]
+
+TASK [utils : Initialize components_to_skip_apply when called by apply-olm, pre_sub is true] ***
+Saturday 22 November 2025  06:08:55 +0000 (0:00:00.047)       0:03:08.823 *****
+skipping: [localhost]
+
+TASK [utils : cleanup top-level components: delete known existing subscriptions and CSVs if they exist] ***
+Saturday 22 November 2025  06:08:55 +0000 (0:00:00.028)       0:03:08.851 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=zen)
+skipping: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Saturday 22 November 2025  06:08:55 +0000 (0:00:00.029)       0:03:08.881 *****
+skipping: [localhost]
+
+TASK [utils : cleanup dependencies: delete known existing subscriptions and CSVs if they exist] ***
+Saturday 22 November 2025  06:08:55 +0000 (0:00:00.022)       0:03:08.903 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=zen)
+skipping: [localhost]
+
+TASK [utils : double check cleanup: delete known existing subscriptions and CSVs if they exist] ***
+Saturday 22 November 2025  06:08:55 +0000 (0:00:00.030)       0:03:08.934 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=zen)
+skipping: [localhost]
+
+TASK [utils : trigger upgrade pre sub patching] ********************************
+Saturday 22 November 2025  06:08:55 +0000 (0:00:00.032)       0:03:08.966 *****
+skipping: [localhost]
+
+TASK [utils : trigger ODLM operand registry and config, if any] ****************
+Saturday 22 November 2025  06:08:55 +0000 (0:00:00.029)       0:03:08.996 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=zen)
+skipping: [localhost]
+
+TASK [utils : show the final comps_at_correct_version if it is defined] ********
+Saturday 22 November 2025  06:08:55 +0000 (0:00:00.154)       0:03:09.150 *****
+skipping: [localhost]
+
+TASK [utils : apply multiple subscriptions] ************************************
+Saturday 22 November 2025  06:08:55 +0000 (0:00:00.022)       0:03:09.173 *****
+skipping: [localhost] => (item=zen)
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_subscription.yml for localhost => (item=cpd_platform)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:08:56 +0000 (0:00:00.225)       0:03:09.398 *****
+ok: [localhost]
+
+TASK [utils : check for an existing subscription for package cpd-platform-operator] ***
+Saturday 22 November 2025  06:08:56 +0000 (0:00:00.185)       0:03:09.584 *****
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:08:58 +0000 (0:00:02.534)       0:03:12.119 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:08:58 +0000 (0:00:00.167)       0:03:12.286 *****
+skipping: [localhost]
+
+TASK [utils : print preview sub catalog cmd] ***********************************
+Saturday 22 November 2025  06:08:59 +0000 (0:00:00.033)       0:03:12.320 *****
+skipping: [localhost]
+
+TASK [utils : Check Readiness of Catalog Source "cpd-platform" before creating the subscription] ***
+Saturday 22 November 2025  06:08:59 +0000 (0:00:00.081)       0:03:12.401 *****
+ok: [localhost]
+
+TASK [utils : applying operator subscription cpd-operator with cpd-platform] ***
+Saturday 22 November 2025  06:09:01 +0000 (0:00:02.216)       0:03:14.618 *****
+changed: [localhost]
+
+TASK [utils : Pause for sub to bind csv] ***************************************
+Saturday 22 November 2025  06:09:04 +0000 (0:00:03.339)       0:03:17.958 *****
+Pausing for 30 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [utils : clear the var "curr_sub_name"] ***********************************
+Saturday 22 November 2025  06:09:34 +0000 (0:00:30.045)       0:03:48.003 *****
+ok: [localhost]
+
+TASK [utils : waiting for multiple CSVs to be ready] ***************************
+Saturday 22 November 2025  06:09:34 +0000 (0:00:00.044)       0:03:48.048 *****
+skipping: [localhost] => (item=zen)
+included: /opt/ansible/ansible-play/roles/utils/tasks/wait_for_csv.yml for localhost => (item=cpd_platform)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:09:35 +0000 (0:00:00.289)       0:03:48.338 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:09:35 +0000 (0:00:00.019)       0:03:48.357 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:09:35 +0000 (0:00:00.143)       0:03:48.500 *****
+ok: [localhost]
+
+TASK [utils : try to find existing subscription names by package cpd-platform-operator] ***
+Saturday 22 November 2025  06:09:35 +0000 (0:00:00.137)       0:03:48.638 *****
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:09:38 +0000 (0:00:02.855)       0:03:51.493 *****
+ok: [localhost]
+
+TASK [utils : get installedCSV for Subscription: cpd-operator .v6.2.2] *********
+Saturday 22 November 2025  06:09:38 +0000 (0:00:00.138)       0:03:51.632 *****
+ok: [localhost]
+
+TASK [utils : check if installedCSV: cpd-platform-operator.v6.2.2 'Succeeded' for Subscription: cpd-operator] ***
+Saturday 22 November 2025  06:09:40 +0000 (0:00:02.001)       0:03:53.633 *****
+ok: [localhost]
+
+TASK [utils : confirm the Operator Deployment is ready for csv cpd-platform-operator.v6.2.2] ***
+Saturday 22 November 2025  06:09:42 +0000 (0:00:02.339)       0:03:55.972 *****
+ok: [localhost]
+
+TASK [utils : trigger odlm operand request,if any] *****************************
+Saturday 22 November 2025  06:10:08 +0000 (0:00:25.627)       0:04:21.599 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=zen)
+skipping: [localhost]
+
+TASK [utils : scale up the ODLM deployment when upgrade] ***********************
+Saturday 22 November 2025  06:10:08 +0000 (0:00:00.317)       0:04:21.917 *****
+skipping: [localhost]
+
+TASK [utils : verify odlm operand request,if any] ******************************
+Saturday 22 November 2025  06:10:08 +0000 (0:00:00.033)       0:04:21.951 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=zen)
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  06:10:08 +0000 (0:00:00.225)       0:04:22.176 *****
+included: utils for localhost
+
+TASK [utils : get release metadata] ********************************************
+Saturday 22 November 2025  06:10:09 +0000 (0:00:00.128)       0:04:22.305 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:10:09 +0000 (0:00:00.151)       0:04:22.456 *****
+skipping: [localhost]
+
+TASK [utils : print preview ConfigMap] *****************************************
+Saturday 22 November 2025  06:10:09 +0000 (0:00:00.043)       0:04:22.499 *****
+skipping: [localhost]
+
+TASK [utils : create a configmap olm-utils-cm to save components versions] *****
+Saturday 22 November 2025  06:10:09 +0000 (0:00:00.060)       0:04:22.560 *****
+changed: [localhost]
+
+TASK [Apply cpd-platform CR in] ************************************************
+Saturday 22 November 2025  06:10:12 +0000 (0:00:03.546)       0:04:26.106 *****
+included: utils for localhost
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:10:12 +0000 (0:00:00.063)       0:04:26.170 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:10:12 +0000 (0:00:00.028)       0:04:26.199 *****
+skipping: [localhost]
+
+TASK [utils : fetch the Ibmcpd CR if it exists] ********************************
+Saturday 22 November 2025  06:10:13 +0000 (0:00:00.119)       0:04:26.318 *****
+skipping: [localhost]
+
+TASK [utils : Use default cr-name for component 'cpd_platform' and append default cr-name to all_crs_same_group] ***
+Saturday 22 November 2025  06:10:13 +0000 (0:00:00.035)       0:04:26.353 *****
+ok: [localhost]
+
+TASK [utils : display cr_name] *************************************************
+Saturday 22 November 2025  06:10:13 +0000 (0:00:00.381)       0:04:26.734 *****
+ok: [localhost] => {
+    "list_of_cr_name": [
+        "ibmcpd-cr"
+    ]
+}
+
+TASK [utils : trigger pre apply-cr patching] ***********************************
+Saturday 22 November 2025  06:10:13 +0000 (0:00:00.030)       0:04:26.765 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  06:10:13 +0000 (0:00:00.038)       0:04:26.804 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  06:10:13 +0000 (0:00:00.034)       0:04:26.839 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  06:10:13 +0000 (0:00:00.035)       0:04:26.875 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  06:10:13 +0000 (0:00:00.027)       0:04:26.902 *****
+skipping: [localhost]
+
+TASK [utils : pre- apply-cr release patching (if any) for cpd_platform] ********
+Saturday 22 November 2025  06:10:13 +0000 (0:00:00.034)       0:04:26.936 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  06:10:14 +0000 (0:00:00.363)       0:04:27.300 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  06:10:14 +0000 (0:00:00.037)       0:04:27.338 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:10:14 +0000 (0:00:00.040)       0:04:27.378 *****
+skipping: [localhost]
+
+TASK [utils : Reconcile storage_vendor selection] ******************************
+Saturday 22 November 2025  06:10:14 +0000 (0:00:00.027)       0:04:27.406 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/handle_storage_vendor.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:10:14 +0000 (0:00:00.090)       0:04:27.496 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:10:14 +0000 (0:00:00.120)       0:04:27.617 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:10:14 +0000 (0:00:00.193)       0:04:27.810 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:10:14 +0000 (0:00:00.112)       0:04:27.923 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:10:14 +0000 (0:00:00.126)       0:04:28.050 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:10:14 +0000 (0:00:00.119)       0:04:28.169 *****
+skipping: [localhost]
+
+TASK [utils : applying multiple CRs] *******************************************
+Saturday 22 November 2025  06:10:14 +0000 (0:00:00.033)       0:04:28.203 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_cr.yml for localhost => (item=ibmcpd-cr)
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:10:15 +0000 (0:00:00.122)       0:04:28.325 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:10:15 +0000 (0:00:00.034)       0:04:28.360 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:10:15 +0000 (0:00:00.055)       0:04:28.416 *****
+skipping: [localhost]
+
+TASK [utils : print preview CR] ************************************************
+Saturday 22 November 2025  06:10:15 +0000 (0:00:00.052)       0:04:28.468 *****
+skipping: [localhost]
+
+TASK [utils : Reset has_digest_hotfix and has_tag_hotfix] **********************
+Saturday 22 November 2025  06:10:15 +0000 (0:00:00.061)       0:04:28.529 *****
+ok: [localhost]
+
+TASK [utils : Fetch current CR ibmcpd-cr] **************************************
+Saturday 22 November 2025  06:10:15 +0000 (0:00:00.183)       0:04:28.712 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:10:17 +0000 (0:00:02.401)       0:04:31.114 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:10:17 +0000 (0:00:00.149)       0:04:31.263 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:10:18 +0000 (0:00:00.127)       0:04:31.391 *****
+ok: [localhost] => {
+    "msg": "has_digest_hotfix is False; has_tag_hotfix is False"
+}
+
+TASK [utils : applying CR ibmcpd-cr for Cloud Pak for Data Control Plane in the cpd-services namespace] ***
+Saturday 22 November 2025  06:10:18 +0000 (0:00:00.245)       0:04:31.637 *****
+changed: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Saturday 22 November 2025  06:10:22 +0000 (0:00:04.187)       0:04:35.824 *****
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [utils : Append "cpd_platform" to the cr_applied_comps list] **************
+Saturday 22 November 2025  06:10:23 +0000 (0:00:01.141)       0:04:36.966 *****
+ok: [localhost]
+
+TASK [Wait for status of 'cpd_platform' CR 'ibmcpd' in namespace cpd-services to become 'Completed'] ***
+Saturday 22 November 2025  06:10:23 +0000 (0:00:00.122)       0:04:37.089 *****
+included: utils for localhost
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:10:23 +0000 (0:00:00.110)       0:04:37.200 *****
+ok: [localhost]
+
+TASK [utils : check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay] ***
+Saturday 22 November 2025  06:10:24 +0000 (0:00:00.281)       0:04:37.482 *****
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (125 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (124 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (123 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (122 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (121 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (120 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (119 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (118 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (117 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (116 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (115 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (114 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (113 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (112 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (111 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (110 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (109 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (108 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (107 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (106 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (105 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (104 Retries left)
+Not ready yet - Retrying: check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay (103 Retries left)
+ok: [localhost]
+
+TASK [utils : trigger post apply-cr patching] **********************************
+Saturday 22 November 2025  06:34:19 +0000 (0:23:55.044)       0:28:32.526 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  06:34:19 +0000 (0:00:00.056)       0:28:32.583 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  06:34:19 +0000 (0:00:00.053)       0:28:32.637 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  06:34:19 +0000 (0:00:00.042)       0:28:32.679 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  06:34:19 +0000 (0:00:00.042)       0:28:32.722 *****
+skipping: [localhost]
+
+TASK [utils : post- apply-cr release patching (if any) for cpd_platform] *******
+Saturday 22 November 2025  06:34:19 +0000 (0:00:00.056)       0:28:32.779 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  06:34:19 +0000 (0:00:00.409)       0:28:33.189 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  06:34:19 +0000 (0:00:00.058)       0:28:33.247 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  06:34:20 +0000 (0:00:00.059)       0:28:33.307 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:34:20 +0000 (0:00:00.028)       0:28:33.335 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  06:34:20 +0000 (0:00:00.181)       0:28:33.517 *****
+[WARNING]: Found variable using reserved name: diff
+ok: [localhost]
+
+TASK [utils : Added into the Duration Lists] ***********************************
+Saturday 22 November 2025  06:34:20 +0000 (0:00:00.184)       0:28:33.702 *****
+ok: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  06:34:20 +0000 (0:00:00.279)       0:28:33.982 *****
+changed: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  06:34:21 +0000 (0:00:00.612)       0:28:34.594 *****
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=95   changed=17   unreachable=0    failed=0    skipped=117  rescued=0    ignored=0
+
+Saturday 22 November 2025  06:34:21 +0000 (0:00:00.031)       0:28:34.626 *****
+===============================================================================
+utils : check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay  1435.04s
+utils : Confirm existence of Catalog Source object "cpd-platform" in namespace "cpd-operators" -- 63.59s
+utils : Confirm the expect channel v6.2 is found in the packagemanifest cpd-platform-operator -- 45.64s
+utils : Confirm the expect channel v6.2 is found in the packagemanifest ibm-zen-operator -- 38.14s
+utils : Pause for sub to bind csv -------------------------------------- 30.04s
+utils : confirm the Operator Deployment is ready for csv cpd-platform-operator.v6.2.2 -- 25.63s
+utils : The following command installs or updates the ibm-zen-operator-catalog catalog source. If you run the command manually, wait for the catalog pod to be ready before proceeding. --- 8.64s
+utils : applying CR ibmcpd-cr for Cloud Pak for Data Control Plane in the cpd-services namespace --- 4.19s
+utils : create a configmap olm-utils-cm to save components versions ----- 3.54s
+utils : applying operator subscription cpd-operator with cpd-platform --- 3.34s
+utils : Get common-service CR ------------------------------------------- 2.93s
+utils : try to find existing subscription names by package cpd-platform-operator --- 2.86s
+utils : The following command installs or updates the cpd-platform catalog source. If you run the command manually, wait for the catalog pod to be ready before proceeding. --- 2.75s
+utils : check for an existing subscription for package cpd-platform-operator --- 2.53s
+utils : Fetch current CR ibmcpd-cr -------------------------------------- 2.40s
+utils : check if installedCSV: cpd-platform-operator.v6.2.2 'Succeeded' for Subscription: cpd-operator --- 2.34s
+utils : get cluster arch ------------------------------------------------ 2.27s
+utils : Check Readiness of Catalog Source "cpd-platform" before creating the subscription --- 2.22s
+utils : Confirm existence of Catalog Source object "ibm-zen-operator-catalog" in namespace "cpd-operators" --- 2.06s
+utils : get installedCSV for Subscription: cpd-operator .v6.2.2 --------- 2.00s
+
+PLAY [localhost] ***************************************************************
+
+TASK [Get current zenservice cr name] ******************************************
+Saturday 22 November 2025  06:34:22 +0000 (0:00:00.019)       0:00:00.019 *****
+changed: [localhost]
+
+TASK [Get current zenservice cr] ***********************************************
+Saturday 22 November 2025  06:34:25 +0000 (0:00:03.129)       0:00:03.149 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  06:34:28 +0000 (0:00:03.458)       0:00:06.607 *****
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  06:34:28 +0000 (0:00:00.023)       0:00:06.631 *****
+ok: [localhost] => {
+    "msg": "Running service catalog registration playbook"
+}
+
+TASK [include_vars] ************************************************************
+Saturday 22 November 2025  06:34:29 +0000 (0:00:00.038)       0:00:06.670 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  06:34:29 +0000 (0:00:00.093)       0:00:06.764 *****
+ok: [localhost] => {
+    "product_marketplace": {
+        "product_components": [
+            {
+                "components": [
+                    {
+                        "addon_id": "spark",
+                        "component_id": "analyticsengine"
+                    },
+                    {
+                        "addon_id": "lightbend",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "db2oltp",
+                        "component_id": "db2oltp"
+                    },
+                    {
+                        "addon_id": "vdp",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "analytics-zoo",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "data-replication",
+                        "component_id": "replication"
+                    },
+                    {
+                        "addon_id": "wkc-fact-sheet",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "palantir",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "prolifics",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "wkc-full",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "speech-to-text",
+                        "component_id": "watson_speech"
+                    },
+                    {
+                        "addon_id": "portworx",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "text-to-speech",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "hadoop",
+                        "component_id": "hee"
+                    },
+                    {
+                        "addon_id": "memsql",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "unreal-data",
+                        "component_id": "syntheticdata"
+                    },
+                    {
+                        "addon_id": "cognos-analytics-app",
+                        "component_id": "cognos_analytics"
+                    },
+                    {
+                        "addon_id": "datameer",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "dg",
+                        "component_id": "datagate_instance"
+                    },
+                    {
+                        "addon_id": "discovery",
+                        "component_id": "watson_discovery"
+                    },
+                    {
+                        "addon_id": "ikc_standard",
+                        "component_id": "ikc_standard"
+                    },
+                    {
+                        "addon_id": "do",
+                        "component_id": "dods"
+                    },
+                    {
+                        "addon_id": "figure",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "edb",
+                        "component_id": "edb_cp4d"
+                    },
+                    {
+                        "addon_id": "assistant",
+                        "component_id": "watson_assistant"
+                    },
+                    {
+                        "addon_id": "ikc_premium",
+                        "component_id": "ikc_premium"
+                    },
+                    {
+                        "addon_id": "tensorflow",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "rstudio",
+                        "component_id": "rstudio"
+                    },
+                    {
+                        "addon_id": "mongodb",
+                        "component_id": "mongodb"
+                    },
+                    {
+                        "addon_id": "mantaflow",
+                        "component_id": "mantaflow"
+                    },
+                    {
+                        "addon_id": "pytorch",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "watsonx-data",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "dv",
+                        "component_id": "dv"
+                    },
+                    {
+                        "addon_id": "distribution",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "db2wh",
+                        "component_id": "db2wh"
+                    },
+                    {
+                        "addon_id": "productmaster",
+                        "component_id": "productmaster_instance"
+                    },
+                    {
+                        "addon_id": "mdm",
+                        "component_id": "match360"
+                    },
+                    {
+                        "addon_id": "datastage",
+                        "component_id": "datastage_ent"
+                    },
+                    {
+                        "addon_id": "spss-modeler",
+                        "component_id": "spss"
+                    },
+                    {
+                        "addon_id": "cognos-dashboard",
+                        "component_id": "dashboard"
+                    },
+                    {
+                        "addon_id": "wand",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "bigsql",
+                        "component_id": "bigsql"
+                    },
+                    {
+                        "addon_id": "wml",
+                        "component_id": "wml"
+                    },
+                    {
+                        "addon_id": "data-privacy",
+                        "component_id": "dp"
+                    },
+                    {
+                        "addon_id": "senzing",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "pa",
+                        "component_id": "planning_analytics"
+                    },
+                    {
+                        "addon_id": "ws",
+                        "component_id": "ws"
+                    },
+                    {
+                        "addon_id": "netapp",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "cockroach",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "informix",
+                        "component_id": "informix_cp4d"
+                    },
+                    {
+                        "addon_id": "oa4erp",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "rshaper",
+                        "component_id": "datarefinery"
+                    },
+                    {
+                        "addon_id": "dmc",
+                        "component_id": "dmc"
+                    },
+                    {
+                        "addon_id": "orchestrate",
+                        "component_id": "watsonx_orchestrate"
+                    },
+                    {
+                        "addon_id": "aios",
+                        "component_id": "openscale"
+                    }
+                ],
+                "product_id": "icp4data",
+                "type": "perspective"
+            },
+            {
+                "components": [
+                    {
+                        "addon_id": "watsonx_ai",
+                        "component_id": "watsonx_ai"
+                    },
+                    {
+                        "addon_id": "rshaper",
+                        "component_id": "datarefinery"
+                    },
+                    {
+                        "addon_id": "watsonx_governance",
+                        "component_id": "watsonx_governance"
+                    },
+                    {
+                        "addon_id": "ws",
+                        "component_id": "ws"
+                    },
+                    {
+                        "addon_id": "wml",
+                        "component_id": "wml"
+                    },
+                    {
+                        "addon_id": "watsonx_bi_assistant",
+                        "component_id": "watsonx_bi_assistant"
+                    },
+                    {
+                        "addon_id": "spark",
+                        "component_id": "analyticsengine"
+                    },
+                    {
+                        "addon_id": "watsonx_data",
+                        "component_id": "watsonx_data"
+                    },
+                    {
+                        "addon_id": "orchestrate",
+                        "component_id": "watsonx_orchestrate"
+                    },
+                    {
+                        "addon_id": "assistant",
+                        "component_id": "watson_assistant"
+                    }
+                ],
+                "product_id": "watsonx",
+                "type": "perspective"
+            },
+            {
+                "components": [
+                    {
+                        "addon_id": "rshaper",
+                        "component_id": "datarefinery"
+                    },
+                    {
+                        "addon_id": "watsonx_ai",
+                        "component_id": "watsonx_ai"
+                    },
+                    {
+                        "addon_id": "code-assistant-ansible",
+                        "component_id": "wca_ansible"
+                    },
+                    {
+                        "addon_id": "ws",
+                        "component_id": "ws"
+                    },
+                    {
+                        "addon_id": "wml",
+                        "component_id": "wml"
+                    },
+                    {
+                        "addon_id": "code-assistant-z",
+                        "component_id": "wca_z"
+                    },
+                    {
+                        "addon_id": "code-assistant",
+                        "component_id": "wca"
+                    }
+                ],
+                "product_id": "wca",
+                "type": "perspective"
+            },
+            {
+                "components": [
+                    {
+                        "addon_id": "dataproduct",
+                        "component_id": "dataproduct"
+                    },
+                    {
+                        "addon_id": "db2oltp",
+                        "component_id": "db2oltp"
+                    },
+                    {
+                        "addon_id": "rshaper",
+                        "component_id": "datarefinery"
+                    },
+                    {
+                        "addon_id": "spark",
+                        "component_id": "analyticsengine"
+                    },
+                    {
+                        "addon_id": "ikc_premium",
+                        "component_id": "ikc_premium"
+                    }
+                ],
+                "product_id": "dph",
+                "type": "perspective"
+            },
+            {
+                "components": [
+                    {
+                        "addon_id": "datastage",
+                        "component_id": "datastage_ent"
+                    },
+                    {
+                        "addon_id": "datastage",
+                        "component_id": "datastage_ent_plus"
+                    }
+                ],
+                "product_id": "data_integration",
+                "type": "bundle"
+            }
+        ],
+        "products": [
+            {
+                "name": "Cloud Pak for data",
+                "product_id": "icp4data"
+            },
+            {
+                "name": "watsonx",
+                "product_id": "watsonx"
+            },
+            {
+                "name": "watsonx Code Assistant",
+                "product_id": "wca"
+            },
+            {
+                "name": "Data Product Hub",
+                "product_id": "dph"
+            },
+            {
+                "name": "Data integration",
+                "product_id": "data_integration"
+            }
+        ]
+    }
+}
+
+TASK [set_fact] ****************************************************************
+Saturday 22 November 2025  06:34:29 +0000 (0:00:00.044)       0:00:06.809 *****
+ok: [localhost]
+
+TASK [set_fact] ****************************************************************
+Saturday 22 November 2025  06:34:29 +0000 (0:00:00.044)       0:00:06.853 *****
+ok: [localhost]
+
+TASK [Apply cpd-service-catalog-filter-metadata configmap] *********************
+Saturday 22 November 2025  06:34:29 +0000 (0:00:00.630)       0:00:07.484 *****
+changed: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  06:34:34 +0000 (0:00:04.424)       0:00:11.908 *****
+ok: [localhost] => {
+    "msg": "cpd-service-catalog-filter-metadata configmap is created"
+}
+
+TASK [Get zen broker token] ****************************************************
+Saturday 22 November 2025  06:34:34 +0000 (0:00:00.044)       0:00:11.953 *****
+ok: [localhost]
+
+TASK [fail] ********************************************************************
+Saturday 22 November 2025  06:34:36 +0000 (0:00:02.045)       0:00:13.999 *****
+skipping: [localhost]
+
+TASK [set_fact] ****************************************************************
+Saturday 22 November 2025  06:34:36 +0000 (0:00:00.038)       0:00:14.037 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  06:34:36 +0000 (0:00:00.591)       0:00:14.629 *****
+ok: [localhost] => {
+    "msg": "zen broker token retrieved"
+}
+
+TASK [Get cpd route] ***********************************************************
+Saturday 22 November 2025  06:34:37 +0000 (0:00:00.040)       0:00:14.670 *****
+ok: [localhost]
+
+TASK [fail] ********************************************************************
+Saturday 22 November 2025  06:34:39 +0000 (0:00:02.209)       0:00:16.879 *****
+skipping: [localhost]
+
+TASK [set_fact] ****************************************************************
+Saturday 22 November 2025  06:34:39 +0000 (0:00:00.036)       0:00:16.915 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  06:34:39 +0000 (0:00:00.036)       0:00:16.952 *****
+ok: [localhost] => {
+    "msg": "CPD route retrieved"
+}
+
+TASK [Get zen jwt] *************************************************************
+Saturday 22 November 2025  06:34:39 +0000 (0:00:00.079)       0:00:17.032 *****
+ok: [localhost]
+
+TASK [Check zen token response] ************************************************
+Saturday 22 November 2025  06:34:40 +0000 (0:00:01.565)       0:00:18.597 *****
+skipping: [localhost]
+
+TASK [set_fact] ****************************************************************
+Saturday 22 November 2025  06:34:40 +0000 (0:00:00.034)       0:00:18.631 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  06:34:41 +0000 (0:00:00.035)       0:00:18.667 *****
+ok: [localhost] => {
+    "msg": "zen jwt retrieved"
+}
+
+TASK [Call service catalogs product api] ***************************************
+Saturday 22 November 2025  06:34:41 +0000 (0:00:00.035)       0:00:18.703 *****
+ok: [localhost]
+
+TASK [fail] ********************************************************************
+Saturday 22 November 2025  06:34:43 +0000 (0:00:02.735)       0:00:21.439 *****
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  06:34:43 +0000 (0:00:00.038)       0:00:21.478 *****
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  06:34:43 +0000 (0:00:00.037)       0:00:21.515 *****
+ok: [localhost] => {
+    "msg": "Service catalog products registered successfully"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=20   changed=2    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0
+
+Saturday 22 November 2025  06:34:43 +0000 (0:00:00.037)       0:00:21.552 *****
+===============================================================================
+Apply cpd-service-catalog-filter-metadata configmap --------------------- 4.43s
+Get current zenservice cr ----------------------------------------------- 3.46s
+Get current zenservice cr name ------------------------------------------ 3.13s
+Call service catalogs product api --------------------------------------- 2.74s
+Get cpd route ----------------------------------------------------------- 2.21s
+Get zen broker token ---------------------------------------------------- 2.05s
+Get zen jwt ------------------------------------------------------------- 1.57s
+set_fact ---------------------------------------------------------------- 0.63s
+set_fact ---------------------------------------------------------------- 0.59s
+include_vars ------------------------------------------------------------ 0.09s
+debug ------------------------------------------------------------------- 0.08s
+debug ------------------------------------------------------------------- 0.04s
+set_fact ---------------------------------------------------------------- 0.04s
+debug ------------------------------------------------------------------- 0.04s
+debug ------------------------------------------------------------------- 0.04s
+fail -------------------------------------------------------------------- 0.04s
+debug ------------------------------------------------------------------- 0.04s
+fail -------------------------------------------------------------------- 0.04s
+debug ------------------------------------------------------------------- 0.04s
+debug ------------------------------------------------------------------- 0.04s
+running pre-validation routines (if any) for apply_cpd_mgmt_server..
+Sat Nov 22 06:34:44 UTC 2025
+
+[INFO] Starting a CPD management server in the cpd-services project
+serviceaccount/cpd-mgmt-sa created
+role.rbac.authorization.k8s.io/cpd-mgmt-role created
+rolebinding.rbac.authorization.k8s.io/cpd-mgmt-rb created
+deployment.apps/cpd-mgmt-server created
+service/cpd-mgmt created
+
+[INFO] Waiting for the cpd-mgmt-server deployment to be available.
+deployment.apps/cpd-mgmt-server condition met
+
+[✔] [SUCCESS] The cpd management server was successfully created in the cpd-services project
+[SUCCESS] The duration of components was saved to '/mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work/comp_durations.csv'.
+
+[SUCCESS] 2025-11-22T13:35:52.137079Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T13:35:52.137952Z The setup-instance command ran successfully.

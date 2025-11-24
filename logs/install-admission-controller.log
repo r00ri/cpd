@@ -1,0 +1,300 @@
+[INFO] 2025-11-22T14:16:37.424299Z Checking architecture: amd64
+[INFO] 2025-11-22T14:16:37.424456Z Checking podman or docker
+[INFO] 2025-11-22T14:16:37.701238Z Dockerexe: docker
+[INFO] 2025-11-22T14:16:37.701322Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T14:16:37.797686Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T14:16:37.827787Z Processing subcommand install-cpd-config-ac
+[INFO] 2025-11-22T14:16:37.828068Z Run command: docker exec -it olm-utils-play-v3 install-cpd-config-ac --cpd_instance_ns=cpd-services
+
+PLAY [localhost] ***************************************************************
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  07:16:44 +0000 (0:00:00.080)       0:00:00.080 *****
+included: utils for localhost
+
+TASK [utils : Get default variables defined in global.yml] *********************
+Saturday 22 November 2025  07:16:44 +0000 (0:00:00.136)       0:00:00.216 *****
+ok: [localhost]
+
+TASK [utils : Get component metadata defined in install-cpd-config-ac-07:16:38.yaml] ***
+Saturday 22 November 2025  07:16:44 +0000 (0:00:00.145)       0:00:00.362 *****
+ok: [localhost]
+
+TASK [utils : show parsed components list, it should not include cpfs, scheduler, ibm-cert-manager, ibm-licensing, ibm_events_operator, ibm_swhcc] ***
+Saturday 22 November 2025  07:16:44 +0000 (0:00:00.399)       0:00:00.761 *****
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  07:16:44 +0000 (0:00:00.145)       0:00:00.907 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:16:44 +0000 (0:00:00.072)       0:00:00.980 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:16:45 +0000 (0:00:00.033)       0:00:01.014 *****
+skipping: [localhost]
+
+TASK [utils : check openshift cluster status] **********************************
+Saturday 22 November 2025  07:16:45 +0000 (0:00:00.036)       0:00:01.050 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_cluster_healthy.yml for localhost
+
+TASK [utils : checking ocp cluster connection status] **************************
+Saturday 22 November 2025  07:16:45 +0000 (0:00:00.037)       0:00:01.087 *****
+changed: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  07:16:47 +0000 (0:00:02.212)       0:00:03.300 *****
+skipping: [localhost]
+
+TASK [utils : get cluster arch] ************************************************
+Saturday 22 November 2025  07:16:48 +0000 (0:00:00.709)       0:00:04.010 *****
+[WARNING]: conditional statements should not include jinja2 templating
+delimiters such as {{ }} or {% %}. Found: {{ (kube_arch.stdout |
+from_json)['serverVersion'] is defined }}
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:16:50 +0000 (0:00:02.464)       0:00:06.474 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:16:50 +0000 (0:00:00.036)       0:00:06.510 *****
+ok: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Saturday 22 November 2025  07:16:50 +0000 (0:00:00.042)       0:00:06.553 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  07:16:50 +0000 (0:00:00.046)       0:00:06.599 *****
+skipping: [localhost]
+
+TASK [utils : Print trace information] *****************************************
+Saturday 22 November 2025  07:16:50 +0000 (0:00:00.033)       0:00:06.633 *****
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview sh script] *****************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:01.515)       0:00:08.148 *****
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview yaml file] *****************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.047)       0:00:08.196 *****
+skipping: [localhost]
+
+TASK [utils : Check status of namespace] ***************************************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.082)       0:00:08.279 *****
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.047)       0:00:08.326 *****
+skipping: [localhost]
+
+TASK [utils : Create cpd operator namespace if not present] ********************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.137)       0:00:08.464 *****
+skipping: [localhost]
+
+TASK [utils : Create operator group for  namespace] ****************************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.058)       0:00:08.523 *****
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.040)       0:00:08.564 *****
+included: utils for localhost
+
+TASK [utils : Set cpd config admission controller install namespace] ***********
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.085)       0:00:08.649 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/cpd_ac_install_namespace.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.017)       0:00:08.667 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.020)       0:00:08.688 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.021)       0:00:08.710 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.029)       0:00:08.740 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.019)       0:00:08.759 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.022)       0:00:08.782 *****
+skipping: [localhost]
+
+TASK [utils : Check/Create namespace cpd-services] *****************************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.025)       0:00:08.807 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_and_create_namespace.yml for localhost
+
+TASK [utils : Check existence of namespace cpd-services] ***********************
+Saturday 22 November 2025  07:16:52 +0000 (0:00:00.065)       0:00:08.872 *****
+ok: [localhost]
+
+TASK [utils : Create admission controller install namespace if not present cpd-services] ***
+Saturday 22 November 2025  07:16:54 +0000 (0:00:02.130)       0:00:11.003 *****
+skipping: [localhost]
+
+TASK [utils : Get rsi-webhook-deployment deployment] ***************************
+Saturday 22 November 2025  07:16:55 +0000 (0:00:00.567)       0:00:11.571 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:17:21 +0000 (0:00:25.646)       0:00:37.217 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.035)       0:00:37.253 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.062)       0:00:37.316 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.034)       0:00:37.351 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.035)       0:00:37.386 *****
+skipping: [localhost]
+
+TASK [utils : Retrieve cpd pull secret] ****************************************
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.016)       0:00:37.403 *****
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.017)       0:00:37.421 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.024)       0:00:37.445 *****
+skipping: [localhost]
+
+TASK [utils : print preview of applying cpd config admission controller cm] ****
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.031)       0:00:37.476 *****
+skipping: [localhost]
+
+TASK [utils : print preview of applying cpd config admission controller sa] ****
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.022)       0:00:37.498 *****
+skipping: [localhost]
+
+TASK [utils : print preview of applying cpd config admission controller webhook service] ***
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.019)       0:00:37.518 *****
+skipping: [localhost]
+
+TASK [utils : print preview of creating cpd config admission controller webhook deployment] ***
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.023)       0:00:37.541 *****
+skipping: [localhost]
+
+TASK [utils : print preview of applying cpd config admission controller webhook configuration] ***
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.018)       0:00:37.560 *****
+skipping: [localhost]
+
+TASK [utils : print preview of applying cpd config admission controller webhook configuration] ***
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.019)       0:00:37.579 *****
+skipping: [localhost]
+
+TASK [utils : Create cpd config admission controller configmap] ****************
+Saturday 22 November 2025  07:17:21 +0000 (0:00:00.018)       0:00:37.598 *****
+changed: [localhost]
+
+TASK [utils : Look for the cpd config admission controller webhook if it exists] ***
+Saturday 22 November 2025  07:17:24 +0000 (0:00:02.704)       0:00:40.302 *****
+ok: [localhost]
+
+TASK [utils : Look for the cpd-config-ac-webhook-svc-certs secret] *************
+Saturday 22 November 2025  07:17:49 +0000 (0:00:25.334)       0:01:05.636 *****
+ok: [localhost]
+
+TASK [utils : Delete cpd-config-ac-webhook-svc] ********************************
+Saturday 22 November 2025  07:17:53 +0000 (0:00:03.774)       0:01:09.411 *****
+skipping: [localhost]
+
+TASK [utils : Delete secret cpd-config-ac-webhook-svc-certs] *******************
+Saturday 22 November 2025  07:17:53 +0000 (0:00:00.403)       0:01:09.814 *****
+skipping: [localhost]
+
+TASK [utils : Delete cpd config admission controller webhook deployment] *******
+Saturday 22 November 2025  07:17:54 +0000 (0:00:00.303)       0:01:10.118 *****
+skipping: [localhost]
+
+TASK [utils : Apply cpd config admission controller service account] ***********
+Saturday 22 November 2025  07:17:54 +0000 (0:00:00.294)       0:01:10.412 *****
+changed: [localhost]
+
+TASK [utils : Apply cpd config admission controller webhook service] ***********
+Saturday 22 November 2025  07:17:56 +0000 (0:00:02.511)       0:01:12.924 *****
+changed: [localhost]
+
+TASK [utils : Create cpd config admission controller webhook deployment] *******
+Saturday 22 November 2025  07:17:59 +0000 (0:00:02.540)       0:01:15.465 *****
+changed: [localhost]
+
+TASK [utils : Wait until cpd config admission controller webhook deployment is up and running] ***
+Saturday 22 November 2025  07:18:02 +0000 (0:00:02.746)       0:01:18.211 *****
+ok: [localhost]
+
+TASK [utils : Get cpd-config-ac-webhook-svc-certs secret] **********************
+Saturday 22 November 2025  07:18:27 +0000 (0:00:25.441)       0:01:43.653 *****
+ok: [localhost]
+
+TASK [utils : Set Validating webhook CA bundle] ********************************
+Saturday 22 November 2025  07:18:29 +0000 (0:00:02.184)       0:01:45.837 *****
+ok: [localhost]
+
+TASK [utils : Apply cpd config admission controller webhook configuration] *****
+Saturday 22 November 2025  07:18:30 +0000 (0:00:00.384)       0:01:46.221 *****
+changed: [localhost]
+
+TASK [utils : Re-apply cpd config admission controller webhook deployment with cpd config admission controller RBAC with the latest image] ***
+Saturday 22 November 2025  07:18:33 +0000 (0:00:02.827)       0:01:49.049 *****
+skipping: [localhost]
+
+TASK [utils : Wait until cpd config admission controller webhook deployment is up and running] ***
+Saturday 22 November 2025  07:18:33 +0000 (0:00:00.504)       0:01:49.554 *****
+skipping: [localhost]
+
+TASK [utils : Create cronjob cpd-config-ac-cronjob] ****************************
+Saturday 22 November 2025  07:18:33 +0000 (0:00:00.321)       0:01:49.876 *****
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  07:18:33 +0000 (0:00:00.024)       0:01:49.901 *****
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=26   changed=7    unreachable=0    failed=0    skipped=39   rescued=0    ignored=0
+
+Saturday 22 November 2025  07:18:33 +0000 (0:00:00.016)       0:01:49.917 *****
+===============================================================================
+utils : Get rsi-webhook-deployment deployment -------------------------- 25.65s
+utils : Wait until cpd config admission controller webhook deployment is up and running -- 25.44s
+utils : Look for the cpd config admission controller webhook if it exists -- 25.33s
+utils : Look for the cpd-config-ac-webhook-svc-certs secret ------------- 3.77s
+utils : Apply cpd config admission controller webhook configuration ----- 2.83s
+utils : Create cpd config admission controller webhook deployment ------- 2.75s
+utils : Create cpd config admission controller configmap ---------------- 2.70s
+utils : Apply cpd config admission controller webhook service ----------- 2.54s
+utils : Apply cpd config admission controller service account ----------- 2.51s
+utils : get cluster arch ------------------------------------------------ 2.46s
+utils : checking ocp cluster connection status -------------------------- 2.21s
+utils : Get cpd-config-ac-webhook-svc-certs secret ---------------------- 2.18s
+utils : Check existence of namespace cpd-services ----------------------- 2.13s
+utils : Print trace information ----------------------------------------- 1.52s
+utils : fail ------------------------------------------------------------ 0.71s
+utils : Create admission controller install namespace if not present cpd-services --- 0.57s
+utils : Re-apply cpd config admission controller webhook deployment with cpd config admission controller RBAC with the latest image --- 0.50s
+utils : Delete cpd-config-ac-webhook-svc -------------------------------- 0.40s
+utils : Get component metadata defined in install-cpd-config-ac-07:16:38.yaml --- 0.40s
+utils : Set Validating webhook CA bundle -------------------------------- 0.38s
+[SUCCESS] 2025-11-22T14:18:34.002838Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T14:18:34.002917Z The install-cpd-config-ac command ran successfully

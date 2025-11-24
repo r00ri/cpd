@@ -1,0 +1,45 @@
+INFO[0000] health                                        event=Information info="Creating directory /mnt/cpd/cpd-cli-workspace/Health/Cluster/csv" trace=9c49f241-da01-4c27-a02e-32dc73756b46
+[INFO] 2025-11-22T04:03:32.629640Z Creating directory /mnt/cpd/cpd-cli-workspace/Health/Cluster/csv
+
+
+############################################################################
+
+                             CLUSTER RESOURCES
+
+############################################################################
+
+
+Health Check Report
+
+
+Cluster Version Healthcheck
+Checks if the Red Hat OpenShift version is supported by Cloud Pak for Data
+[SUCCESS...]
+
+
+Image Registry Connectivity Test Healthcheck
+Checks if a connection can be established to https://icr.io,
+https://github.com/IBM, and https://mirror.openshift.com/pub
+[SUCCESS...]
+
+
+Machine Config Pools Healthcheck
+Checks if machine config pools are not degraded or updating
+[SUCCESS...]
+
+
+Certificate Signing Request Healthcheck
+Checks if there are no certificate signing requests that are pending
+[SKIP...]
+
+
+Cluster Operator Healthcheck
+Checks if cluster operators are available and not degraded
+[SUCCESS...]
+
+
+ETCD Healthcheck
+Checks if the Kubernetes ETCD cluster members are healthy
+[SUCCESS...]
+
+Cluster healthcheck info gathered successfully!

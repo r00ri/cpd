@@ -1,0 +1,8 @@
+################################################################################
+# IBM Knowledge Catalog parameters
+################################################################################
+custom_spec:
+  wkc:
+    enableDataQuality: True
+    enableKnowledgeGraph: True
+    useFDB: False

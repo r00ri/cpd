@@ -1,0 +1,679 @@
+[INFO] 2025-11-22T02:58:28.595767Z Checking architecture: amd64
+[INFO] 2025-11-22T02:58:28.595790Z Checking podman or docker
+[INFO] 2025-11-22T02:58:28.620693Z Dockerexe: docker
+[INFO] 2025-11-22T02:58:28.620730Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T02:58:28.648924Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T02:58:28.663314Z Processing subcommand apply-cluster-components
+[INFO] 2025-11-22T02:58:28.663363Z Run command: docker exec -it olm-utils-play-v3 apply-cluster-components --release=5.2.2 --license_acceptance=true --licensing_ns=ibm-licensing
+
+[INFO] Starting apply-cluster-components command, log appended to /tmp/work/olm-utils-ansible-log/apply-cluster-components-19:58:28.log
+
+Checking if there is third party cert manager installed
+
+[INFO] Run script: /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work/cpfs_scripts/5.2.2/cp3pt0-deployment/setup_singleton.sh     --license-accept --check-cert-manager
+All arguments passed into the setup_singleton.sh: --license-accept --check-cert-manager
+
+[✔] oc command available
+[✔] yq command available
+[✔] oc command logged in as kube:admin
+[✔] Channel v4.2 is valid
+[INFO] No ibm-common-service-operator found on the cluster, skipping delegation check
+
+# Chekcing cert-manager type
+[INFO] Cluster has a third party cert-manager already installed.
+
+The cert manager checking result is: 2
+
+[INFO] The Red Hat OpenShift certificate manager is installed on the cluster. The IBM Certificate Manager (ibm-cert-manager) will not be installed.
+
+PLAY [localhost] ***************************************************************
+
+TASK [include_role : utils] ****************************************************
+Friday 21 November 2025  19:58:59 +0000 (0:00:00.048)       0:00:00.048 *******
+included: utils for localhost
+
+TASK [utils : Get default variables defined in global.yml] *********************
+Friday 21 November 2025  19:58:59 +0000 (0:00:00.027)       0:00:00.075 *******
+ok: [localhost]
+
+TASK [utils : Get component metadata defined in apply-cluster-components-19:58:28.yaml] ***
+Friday 21 November 2025  19:58:59 +0000 (0:00:00.045)       0:00:00.121 *******
+ok: [localhost]
+
+TASK [utils : show parsed components list, it should not include cpfs, scheduler, ibm-cert-manager, ibm-licensing, ibm_events_operator, ibm_swhcc] ***
+Friday 21 November 2025  19:58:59 +0000 (0:00:00.122)       0:00:00.243 *******
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  19:58:59 +0000 (0:00:00.018)       0:00:00.262 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:58:59 +0000 (0:00:00.015)       0:00:00.277 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:58:59 +0000 (0:00:00.013)       0:00:00.291 *******
+skipping: [localhost]
+
+TASK [utils : check openshift cluster status] **********************************
+Friday 21 November 2025  19:58:59 +0000 (0:00:00.014)       0:00:00.306 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_cluster_healthy.yml for localhost
+
+TASK [utils : checking ocp cluster connection status] **************************
+Friday 21 November 2025  19:58:59 +0000 (0:00:00.015)       0:00:00.321 *******
+changed: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  19:59:00 +0000 (0:00:01.277)       0:00:01.598 *******
+skipping: [localhost]
+
+TASK [utils : get cluster arch] ************************************************
+Friday 21 November 2025  19:59:00 +0000 (0:00:00.199)       0:00:01.798 *******
+[WARNING]: conditional statements should not include jinja2 templating
+delimiters such as {{ }} or {% %}. Found: {{ (kube_arch.stdout |
+from_json)['serverVersion'] is defined }}
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:02 +0000 (0:00:01.774)       0:00:03.572 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:02 +0000 (0:00:00.015)       0:00:03.588 *******
+ok: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Friday 21 November 2025  19:59:02 +0000 (0:00:00.016)       0:00:03.605 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  19:59:02 +0000 (0:00:00.014)       0:00:03.620 *******
+skipping: [localhost]
+
+TASK [utils : Print trace information] *****************************************
+Friday 21 November 2025  19:59:02 +0000 (0:00:00.011)       0:00:03.631 *******
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview sh script] *****************
+Friday 21 November 2025  19:59:03 +0000 (0:00:00.551)       0:00:04.183 *******
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview yaml file] *****************
+Friday 21 November 2025  19:59:03 +0000 (0:00:00.012)       0:00:04.196 *******
+skipping: [localhost]
+
+TASK [utils : Check status of namespace ibm-common-services] *******************
+Friday 21 November 2025  19:59:03 +0000 (0:00:00.017)       0:00:04.213 *******
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  19:59:03 +0000 (0:00:00.014)       0:00:04.228 *******
+skipping: [localhost]
+
+TASK [utils : Create cpd operator namespace if not present ibm-common-services] ***
+Friday 21 November 2025  19:59:03 +0000 (0:00:00.017)       0:00:04.245 *******
+skipping: [localhost]
+
+TASK [utils : Create operator group for ibm-common-services namespace] *********
+Friday 21 November 2025  19:59:03 +0000 (0:00:00.016)       0:00:04.261 *******
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Friday 21 November 2025  19:59:03 +0000 (0:00:00.015)       0:00:04.277 *******
+included: utils for localhost
+
+TASK [utils : stat] ************************************************************
+Friday 21 November 2025  19:59:03 +0000 (0:00:00.023)       0:00:04.301 *******
+ok: [localhost]
+
+TASK [utils : copy the files folder from the build time location to cpfs_scripts directory] ***
+Friday 21 November 2025  19:59:03 +0000 (0:00:00.329)       0:00:04.630 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:03 +0000 (0:00:00.011)       0:00:04.642 *******
+ok: [localhost]
+
+TASK [utils : download case for CPFS: ibm-cp-common-services, 4.15.0] **********
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.425)       0:00:05.067 *******
+skipping: [localhost]
+
+TASK [utils : unzip CPFS case package] *****************************************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.010)       0:00:05.078 *******
+skipping: [localhost]
+
+TASK [utils : create CPFS scripts version directory 4.15.0] ********************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.043)       0:00:05.122 *******
+skipping: [localhost]
+
+TASK [utils : relocate CPFS scripts to version directory] **********************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.011)       0:00:05.133 *******
+skipping: [localhost]
+
+TASK [utils : change CPFS script files mode] ***********************************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.010)       0:00:05.144 *******
+skipping: [localhost]
+
+TASK [utils : remove the unzipped CPFS case directory] *************************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.011)       0:00:05.155 *******
+skipping: [localhost]
+
+TASK [utils : unzip CPFS case package 4.15.0] **********************************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.052)       0:00:05.207 *******
+skipping: [localhost]
+
+TASK [utils : create cpfs scripts version directory 4.15.0] ********************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.044)       0:00:05.252 *******
+skipping: [localhost]
+
+TASK [utils : relocate cpfs scripts to version directory] **********************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.013)       0:00:05.266 *******
+skipping: [localhost]
+
+TASK [utils : remove the unzipped cpfs case directory] *************************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.011)       0:00:05.278 *******
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.011)       0:00:05.290 *******
+included: utils for localhost
+
+TASK [utils : debug singletons_to_install] *************************************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.024)       0:00:05.314 *******
+ok: [localhost] => {
+    "singletons_to_install": [
+        "ibm-licensing"
+    ]
+}
+
+TASK [utils : download singleton's case package and install catalog] ***********
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.017)       0:00:05.331 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/download_install_catalog_singleton.yml for localhost => (item=ibm-licensing)
+
+TASK [utils : check status of namespace ibm-licensing] *************************
+Friday 21 November 2025  19:59:04 +0000 (0:00:00.058)       0:00:05.390 *******
+ok: [localhost]
+
+TASK [utils : create singleton namespace ibm-licensing if not present] *********
+Friday 21 November 2025  19:59:06 +0000 (0:00:02.431)       0:00:07.822 *******
+changed: [localhost]
+
+TASK [utils : case download if singleton is not installed] *********************
+Friday 21 November 2025  19:59:08 +0000 (0:00:02.005)       0:00:09.827 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/case_download.yml for localhost
+
+TASK [utils : Create offline directory for ibm-licensing if it does not exist] ***
+Friday 21 November 2025  19:59:08 +0000 (0:00:00.028)       0:00:09.856 *******
+changed: [localhost]
+
+TASK [utils : initialize variables] ********************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.207)       0:00:10.064 *******
+ok: [localhost]
+
+TASK [utils : fail if case_repository_locations is not defined] ****************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.083)       0:00:10.147 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.049)       0:00:10.197 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.049)       0:00:10.246 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.011)       0:00:10.257 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.015)       0:00:10.273 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.011)       0:00:10.285 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.010)       0:00:10.295 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.051)       0:00:10.347 *******
+ok: [localhost]
+
+TASK [utils : check if case package: ibm-licensing 4.2.18 was already downloaded and processed] ***
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.103)       0:00:10.450 *******
+[WARNING]: Skipped '/tmp/work/offline/5.2.2/.ibm-pak/data/cases/ibm-
+licensing/4.2.18' path due to this access issue: '/tmp/work/offline/5.2.2/.ibm-
+pak/data/cases/ibm-licensing/4.2.18' is not a directory
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.227)       0:00:10.678 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.014)       0:00:10.692 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.016)       0:00:10.708 *******
+ok: [localhost]
+
+TASK [utils : Configure case source] *******************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.111)       0:00:10.820 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.021)       0:00:10.841 *******
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.016)       0:00:10.857 *******
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.017)       0:00:10.875 *******
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.018)       0:00:10.893 *******
+skipping: [localhost]
+
+TASK [utils : The following command tells the ibm-pak command which repository to download the CASE packages from. If you run the command manually, wait for command to return one of the following messages before proceeding: * existing repository case_source updated * new repository case_source created] ***
+Friday 21 November 2025  19:59:09 +0000 (0:00:00.018)       0:00:10.911 *******
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  19:59:10 +0000 (0:00:00.300)       0:00:11.212 *******
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  19:59:10 +0000 (0:00:00.017)       0:00:11.229 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  19:59:10 +0000 (0:00:00.016)       0:00:11.246 *******
+skipping: [localhost]
+
+TASK [utils : Download case package if not already present if not preview] *****
+Friday 21 November 2025  19:59:10 +0000 (0:00:00.019)       0:00:11.266 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Friday 21 November 2025  19:59:10 +0000 (0:00:00.022)       0:00:11.288 *******
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Friday 21 November 2025  19:59:10 +0000 (0:00:00.017)       0:00:11.305 *******
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Friday 21 November 2025  19:59:10 +0000 (0:00:00.016)       0:00:11.322 *******
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Friday 21 November 2025  19:59:10 +0000 (0:00:00.017)       0:00:11.340 *******
+skipping: [localhost]
+
+TASK [utils : The following command will download the following CASE package: ibm-licensing 4.2.18. If you download the CASE package manually, wait for the download to complete before proceeding.] ***
+Friday 21 November 2025  19:59:10 +0000 (0:00:00.082)       0:00:11.422 *******
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  19:59:16 +0000 (0:00:06.411)       0:00:17.834 *******
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  19:59:16 +0000 (0:00:00.018)       0:00:17.853 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  19:59:16 +0000 (0:00:00.019)       0:00:17.872 *******
+skipping: [localhost]
+
+TASK [utils : Case download print preview] *************************************
+Friday 21 November 2025  19:59:16 +0000 (0:00:00.020)       0:00:17.892 *******
+skipping: [localhost]
+
+TASK [utils : stat] ************************************************************
+Friday 21 November 2025  19:59:16 +0000 (0:00:00.018)       0:00:17.910 *******
+ok: [localhost]
+
+TASK [utils : Rename the case version folder] **********************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.129)       0:00:18.040 *******
+skipping: [localhost]
+
+TASK [utils : find] ************************************************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.017)       0:00:18.057 *******
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.247)       0:00:18.305 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.013)       0:00:18.318 *******
+ok: [localhost]
+
+TASK [utils : Fix in case package : shell script permissions] ******************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.087)       0:00:18.406 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.026)       0:00:18.432 *******
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.017)       0:00:18.450 *******
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.016)       0:00:18.466 *******
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.015)       0:00:18.482 *******
+skipping: [localhost]
+
+TASK [utils : The following command recursively sets the permissions on the files in the CASE package to 755] ***
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.017)       0:00:18.499 *******
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.242)       0:00:18.742 *******
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.017)       0:00:18.759 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.018)       0:00:18.777 *******
+skipping: [localhost]
+
+TASK [utils : case install catalog for singleton: ibm-licensing, 4.2.18] *******
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.050)       0:00:18.828 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/case_install_catalog.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:17 +0000 (0:00:00.030)       0:00:18.859 *******
+ok: [localhost]
+
+TASK [utils : find] ************************************************************
+Friday 21 November 2025  19:59:18 +0000 (0:00:00.145)       0:00:19.004 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:18 +0000 (0:00:00.251)       0:00:19.255 *******
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  19:59:18 +0000 (0:00:00.083)       0:00:19.339 *******
+skipping: [localhost]
+
+TASK [utils : generate catalog using ibm-pak] **********************************
+Friday 21 November 2025  19:59:18 +0000 (0:00:00.012)       0:00:19.351 *******
+changed: [localhost]
+
+TASK [utils : consolidate catalog sources created by ibm-pak] ******************
+Friday 21 November 2025  19:59:18 +0000 (0:00:00.300)       0:00:19.652 *******
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:18 +0000 (0:00:00.202)       0:00:19.855 *******
+ok: [localhost]
+
+TASK [utils : read in "ibm-licensing/inventory/ibmLicensingOperatorSetup/files/op-olm/catalog_source.yaml"] ***
+Friday 21 November 2025  19:59:18 +0000 (0:00:00.097)       0:00:19.952 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:19 +0000 (0:00:00.055)       0:00:20.007 *******
+skipping: [localhost]
+
+TASK [utils : Yaml for Catalog Source : ibm-licensing-catalog] *****************
+Friday 21 November 2025  19:59:19 +0000 (0:00:00.088)       0:00:20.096 *******
+skipping: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Friday 21 November 2025  19:59:19 +0000 (0:00:00.015)       0:00:20.111 *******
+skipping: [localhost]
+
+TASK [utils : install-catalog action] ******************************************
+Friday 21 November 2025  19:59:19 +0000 (0:00:00.015)       0:00:20.127 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Friday 21 November 2025  19:59:19 +0000 (0:00:00.018)       0:00:20.146 *******
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Friday 21 November 2025  19:59:19 +0000 (0:00:00.017)       0:00:20.163 *******
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Friday 21 November 2025  19:59:19 +0000 (0:00:00.017)       0:00:20.181 *******
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Friday 21 November 2025  19:59:19 +0000 (0:00:00.014)       0:00:20.196 *******
+skipping: [localhost]
+
+TASK [utils : The following command installs or updates the ibm-licensing-catalog catalog source. If you run the command manually, wait for the catalog pod to be ready before proceeding.] ***
+Friday 21 November 2025  19:59:19 +0000 (0:00:00.052)       0:00:20.248 *******
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  19:59:21 +0000 (0:00:02.042)       0:00:22.291 *******
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  19:59:21 +0000 (0:00:00.018)       0:00:22.309 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  19:59:21 +0000 (0:00:00.018)       0:00:22.327 *******
+skipping: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Friday 21 November 2025  19:59:21 +0000 (0:00:00.022)       0:00:22.350 *******
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [utils : catalog source check] ********************************************
+Friday 21 November 2025  19:59:22 +0000 (0:00:01.017)       0:00:23.367 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_for_catalog.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  19:59:22 +0000 (0:00:00.035)       0:00:23.403 *******
+skipping: [localhost]
+
+TASK [utils : print preview check catalog cmd] *********************************
+Friday 21 November 2025  19:59:22 +0000 (0:00:00.016)       0:00:23.420 *******
+skipping: [localhost]
+
+TASK [utils : Confirm existence of Catalog Source object "ibm-licensing-catalog" in namespace "ibm-licensing"] ***
+Friday 21 November 2025  19:59:22 +0000 (0:00:00.083)       0:00:23.503 *******
+Not ready yet - Retrying: Confirm existence of Catalog Source object "ibm-licensing-catalog" in namespace "ibm-licensing" (30 Retries left)
+ok: [localhost]
+
+TASK [utils : Confirm the expect channel v4.2 is found in the packagemanifest ibm-licensing-operator-app] ***
+Friday 21 November 2025  20:00:25 +0000 (0:01:03.395)       0:01:26.899 *******
+[INFO] Looking for channel v4.2 in the ibm-licensing-operator-app package manifest in the ibm-licensing project (namespace).
+[INFO] The following channels are listed in the ibm-licensing-operator-app package manifest:
+- v4.0
+- v4.1
+- v4.2
+[INFO] 12 attempts remaining. The interval between attempts is 10 seconds.
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  20:01:02 +0000 (0:00:36.561)       0:02:03.461 *******
+skipping: [localhost]
+
+TASK [utils : setting custom cat src image for "ibm-licensing" if applicable] ***
+Friday 21 November 2025  20:01:02 +0000 (0:00:00.090)       0:02:03.551 *******
+skipping: [localhost]
+
+TASK [utils : print preview for install singleton command] *********************
+Friday 21 November 2025  20:01:02 +0000 (0:00:00.054)       0:02:03.606 *******
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=50   changed=10   unreachable=0    failed=0    skipped=69   rescued=0    ignored=0
+
+Friday 21 November 2025  20:01:02 +0000 (0:00:00.012)       0:02:03.618 *******
+===============================================================================
+utils : Confirm existence of Catalog Source object "ibm-licensing-catalog" in namespace "ibm-licensing" -- 63.40s
+utils : Confirm the expect channel v4.2 is found in the packagemanifest ibm-licensing-operator-app -- 36.56s
+utils : The following command will download the following CASE package: ibm-licensing 4.2.18. If you download the CASE package manually, wait for the download to complete before proceeding. --- 6.41s
+utils : check status of namespace ibm-licensing ------------------------- 2.43s
+utils : The following command installs or updates the ibm-licensing-catalog catalog source. If you run the command manually, wait for the catalog pod to be ready before proceeding. --- 2.04s
+utils : create singleton namespace ibm-licensing if not present --------- 2.01s
+utils : get cluster arch ------------------------------------------------ 1.77s
+utils : checking ocp cluster connection status -------------------------- 1.28s
+utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state) --- 1.02s
+utils : Print trace information ----------------------------------------- 0.55s
+utils : set_fact -------------------------------------------------------- 0.43s
+utils : stat ------------------------------------------------------------ 0.33s
+utils : The following command tells the ibm-pak command which repository to download the CASE packages from. If you run the command manually, wait for command to return one of the following messages before proceeding: * existing repository case_source updated * new repository case_source created --- 0.30s
+utils : generate catalog using ibm-pak ---------------------------------- 0.30s
+utils : find ------------------------------------------------------------ 0.25s
+utils : find ------------------------------------------------------------ 0.25s
+utils : The following command recursively sets the permissions on the files in the CASE package to 755 --- 0.24s
+utils : check if case package: ibm-licensing 4.2.18 was already downloaded and processed --- 0.23s
+utils : Create offline directory for ibm-licensing if it does not exist --- 0.21s
+utils : consolidate catalog sources created by ibm-pak ------------------ 0.20s
+
+[INFO] Run script: /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work/cpfs_scripts/5.2.2/cp3pt0-deployment/setup_singleton.sh     --enable-private-catalog --license-accept          --enable-licensing --licensing-source ibm-licensing-catalog --licensing-namespace ibm-licensing     --channel v4.2 -v 1
+All arguments passed into the setup_singleton.sh: --enable-private-catalog --license-accept --enable-licensing --licensing-source ibm-licensing-catalog --licensing-namespace ibm-licensing --channel v4.2 -v 1
+
+[✔] oc command available
+[✔] yq command available
+[✔] oc command logged in as kube:admin
+[✔] Channel v4.2 is valid
+[INFO] No ibm-common-service-operator found on the cluster, skipping delegation check
+[✗] Flag --enable-private-catalog is enabled, please make sure the CatalogSource is deployed in the same namespace as operator
+
+# Check migrating LTSR ibm-licensing-operator
+[INFO] No LTSR ibm-licensing-operator to migrate, skipping
+# Check migrating and deactivating LTSR ibm-cert-manager-operator
+[INFO] LTSR ibm-cert-manager-operator already deactivated, skipping
+# Installing cert-manager
+
+[✗] There is a cert-manager Subscription already
+
+[✗] There is a cert-manager-webhook pod Running, so most likely another cert-manager is already installed
+
+[INFO] Continue to upgrade check
+
+[✗] Cluster has a RedHat cert-manager or Helm cert-manager, skipping
+# Validate CatalogSource for operator ibm-licensing-operator-app in ibm-licensing namespace
+[✔] CatalogSource ibm-licensing-catalog from ibm-licensing CatalogSourceNamespace is available for ibm-licensing-operator-app in ibm-licensing namespace
+# Installing licensing
+
+[INFO] There is no ibm-licensing-operator-app Subscription installed
+
+# Checking whether Namespace ibm-licensing exist...
+[✔] Namespace ibm-licensing already exists. Skip creating
+
+# Checking whether OperatorGroup in ibm-licensing exist...
+[INFO] Creating following OperatorGroup:
+
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: ibm-licensing-operator-app
+  namespace: ibm-licensing
+spec:
+  targetNamespaces:
+    - ibm-licensing
+
+operatorgroup.operators.coreos.com/ibm-licensing-operator-app created
+[INFO] Creating following Subscription:
+
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: ibm-licensing-operator-app
+  namespace: ibm-licensing
+spec:
+  channel: v4.2
+  installPlanApproval: Automatic
+  name: ibm-licensing-operator-app
+  source: ibm-licensing-catalog
+  sourceNamespace: ibm-licensing
+
+subscription.operators.coreos.com/ibm-licensing-operator-app created
+[INFO] Waiting for operator ibm-licensing-operator-app CSV in namespace ibm-licensing to be bound to Subscription
+[DEBUG] oc get subscription.operators.coreos.com -l operators.coreos.com/ibm-licensing-operator-app.ibm-licensing='' -n ibm-licensing -o jsonpath='{.items[*].status.conditions}' ->
+[{"lastTransitionTime":"2025-11-21T20:01:59Z","message":"all available catalogsources are healthy","reason":"AllCatalogSourcesHealthy","status":"False","type":"CatalogSourcesUnhealthy"},{"reason":"UnpackingInProgress","status":"True","type":"BundleUnpacking"},{"lastTransitionTime":"2025-11-21T20:02:04Z","reason":"Installing","status":"True","type":"InstallPlanPending"}]
+
+[INFO] RETRYING: Waiting for operator ibm-licensing-operator-app CSV in namespace ibm-licensing to be bound to Subscription (180 left)
+[✔] Operator ibm-licensing-operator-app CSV in namespace ibm-licensing is bound to Subscription
+
+[INFO] Waiting for operator ibm-licensing-operator in namespace ibm-licensing to become available
+[✔] Operator ibm-licensing-operator in namespace ibm-licensing is available
+
+[INFO] Waiting for ibmlicensing instance to be present.
+[INFO] RETRYING: Waiting for ibmlicensing instance to be present. (20 left)
+[✔] ibmlicensing instance present
+
+# Accepting license for ibmlicensing instance in namespace ...
+[✔] License accepted for ibmlicensing instance
+
+[INFO] Checking cert manager readiness.
+[INFO] Waiting for pod cert-manager-webhook to be running ...
+[✔] Pod cert-manager-webhook is running.
+
+#  Smoke test for Cert Manager existence...
+[DEBUG] Creating Issuer test-issuer in namespace cert-manager .
+[INFO] Creating following issuer:
+
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: test-issuer
+  namespace: cert-manager
+spec:
+  selfSigned: {}
+
+issuer.cert-manager.io/test-issuer created
+[DEBUG] Creating Certificate test-certificate in namespace cert-manager .
+[INFO] Creating following certificate:
+
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: test-certificate
+  namespace: cert-manager
+spec:
+  commonName: test-certificate
+  issuerRef:
+    kind: Issuer
+    name: test-issuer
+  secretName: test-certificate-secret
+
+certificate.cert-manager.io/test-certificate created
+[INFO] Waiting for Issuer test-issuer in namespace cert-manager to be Ready
+[✔] Issuer test-issuer in namespace cert-manager is Ready
+
+[INFO] Waiting for Certificate test-certificate in namespace cert-manager to be Ready
+[✔] Certificate test-certificate in namespace cert-manager is Ready
+
+[INFO] Deleting test-issuer Issuer ...
+issuer.cert-manager.io "test-issuer" deleted
+
+[INFO] Deleting test-certificate Certificate ...
+certificate.cert-manager.io "test-certificate" deleted
+
+[INFO] Deleting 943secret_name Secret ...
+secret "test-certificate-secret" deleted
+
+[✔] Cert manager is ready.
+[SUCCESS] 2025-11-22T03:04:07.363887Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T03:04:07.363953Z The apply-cluster-components command ran successfully.

@@ -1,0 +1,49 @@
+[INFO] 2025-11-22T00:36:43.161777Z Checking architecture: amd64
+[INFO] 2025-11-22T00:36:43.162010Z Checking podman or docker
+[INFO] 2025-11-22T00:36:43.477696Z Dockerexe: docker
+[INFO] 2025-11-22T00:36:43.655359Z No running container found.
+[INFO] 2025-11-22T00:36:43.655397Z Removing any existing image icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T00:36:44.295972Z Creating directory /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work
+[INFO] 2025-11-22T00:36:44.296432Z Attempting pull container image icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T00:38:17.223211Z Pulling image output: latest: Pulling from cpopen/cpd/olm-utils-v3
+2920d84eafa0: Pulling fs layer
+cc0e959f1479: Pulling fs layer
+9accd7795294: Pulling fs layer
+a74c654bb8ce: Pulling fs layer
+bc0ea6fb205b: Pulling fs layer
+1ad685038a9a: Pulling fs layer
+a0991a6eaf6f: Pulling fs layer
+524ebf89a808: Pulling fs layer
+169539f50093: Pulling fs layer
+117b598aa681: Pulling fs layer
+ab05eb7d560b: Pulling fs layer
+5766c7dcad30: Pulling fs layer
+a0012e34788b: Pulling fs layer
+ff39a93cfbe8: Pulling fs layer
+33d0166d3059: Pulling fs layer
+61a9c86cb4a1: Pulling fs layer
+1488525e1c44: Pulling fs layer
+902d580e9887: Pulling fs layer
+0b0d0a60339b: Pulling fs layer
+e441d252c358: Pulling fs layer
+5f294c1da9b1: Pulling fs layer
+e6b58ccc88b9: Pulling fs layer
+ac3f10e4472f: Pulling fs layer
+fde224230c2e: Pulling fs layer
+21f32fa951f9: Pulling fs layer
+6dd6fc9e2452: Pulling fs layer
+...
+Digest: sha256:a8211dda6aee8709dddf6a888e993f7027f3180e5d82195e644cc86e19a5f372
+Status: Downloaded newer image for icr.io/cpopen/cpd/olm-utils-v3:latest
+icr.io/cpopen/cpd/olm-utils-v3:latest
+[SUCCESS] 2025-11-22T00:38:17.223310Z Successfully pulled the container image icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T00:38:17.296462Z The container image with digest: icr.io/cpopen/cpd/olm-utils-v3@sha256:a8211dda6aee8709dddf6a888e993f7027f3180e5d82195e644cc86e19a5f372
+[INFO] 2025-11-22T00:38:17.296499Z Delete any existing olm-utils-play-v3 container
+[INFO] 2025-11-22T00:38:17.342598Z Checking SELinux configuration
+[INFO] 2025-11-22T00:38:17.346420Z File /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work/.olm-utils/.kubeconfig does not exist
+[INFO] 2025-11-22T00:38:17.346517Z Start the olm-utils-play-v3 container
+[INFO] 2025-11-22T00:38:18.344262Z Run command: docker create  --name olm-utils-play-v3 --platform linux/amd64 --env OLM_UTILS_IMAGE=icr.io/cpopen/cpd/olm-utils-v3@sha256:a8211dda6aee8709dddf6a888e993f7027f3180e5d82195e644cc86e19a5f372 --env EXTERNAL_WORK_ROOT=/mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work --env CMD_PREFIX="cpd-cli manage"  -v /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work:/tmp/work    icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T00:38:18.945846Z Run command: docker start olm-utils-play-v3
+[INFO] 2025-11-22T00:38:23.950598Z Container is fully ready now
+[SUCCESS] 2025-11-22T00:38:23.950802Z Successfully started the container olm-utils-play-v3
+[SUCCESS] 2025-11-22T00:38:23.950919Z Container olm-utils-play-v3 has been re-created

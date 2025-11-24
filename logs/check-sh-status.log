@@ -1,0 +1,30 @@
+[INFO] 2025-11-22T13:49:21.316469Z Checking architecture: amd64
+[INFO] 2025-11-22T13:49:21.316598Z Checking podman or docker
+[INFO] 2025-11-22T13:49:21.397120Z Dockerexe: docker
+[INFO] 2025-11-22T13:49:21.397161Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T13:49:21.489951Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T13:49:21.523693Z Processing subcommand get-cr-status
+[INFO] 2025-11-22T13:49:21.523772Z Run command: docker exec -it olm-utils-play-v3 get-cr-status --cpd_instance_ns=cpd-services
+Execute script: python3 /opt/ansible/bin/get_cr_status.py --log_file /tmp/work/olm-utils-ansible-log/get-cr-status-06:49:21.log --cpd_instance_ns cpd-services
+
+Running the get_cr_status.py script. Start of the log.
+================================================================
+
+[WARNING] Resource 'Scheduling' with the name 'ibm-cpd-scheduler' in apiVersion 'scheduler.spectrumcomputing.ibm.com/v1' does not found in namespace 'cpd-services'
+
+[INFO] The results of the command in JSON format:
+{"cpd_platform": [{"cr_kind": "Ibmcpd", "cr_name": "ibmcpd-cr", "namespace": "cpd-services", "creation_timestamp": "2025-11-22T06:10:21Z", "expected_version": "5.2.2", "progress": "100%", "progress_message": "The Current Operation Is Complete", "cr_status": "Completed", "reconciled_version": "5.2.2", "operator_info": "cpd-platform operator 6.2.2 build 75"}], "zen": [{"cr_kind": "ZenService", "cr_name": "lite-cr", "namespace": "cpd-services", "creation_timestamp": "2025-11-22T06:12:17Z", "expected_version": "6.2.2", "progress": "100%", "progress_message": "The Current Operation Is Completed", "error_history": "2025-11-22T06:31:01.30251Z The last reconciliation was completed successfully", "cr_status": "Completed", "reconciled_version": "6.2.2", "operator_info": "zen operator 6.2.2 build 45"}]}
+
+[INFO] The results of the command as a chart:
+Components    CR Kind     CR Name    Creation Timestamp    Namespace     Expected Version    Reconciled Version    Operator Information                  Progress    Progress Message                    Reconcile History                                                              Status
+------------  ----------  ---------  --------------------  ------------  ------------------  --------------------  ------------------------------------  ----------  ----------------------------------  -----------------------------------------------------------------------------  ---------
+cpd_platform  Ibmcpd      ibmcpd-cr  2025-11-22T06:10:21Z  cpd-services  5.2.2               5.2.2                 cpd-platform operator 6.2.2 build 75  100%        The Current Operation Is Complete   N/A                                                                            Completed
+zen           ZenService  lite-cr    2025-11-22T06:12:17Z  cpd-services  6.2.2               6.2.2                 zen operator 6.2.2 build 45           100%        The Current Operation Is Completed  2025-11-22T06:31:01.30251Z The last reconciliation was completed successfully  Completed
+
+The get_cr_status.py script ran successfully. End of the log.
+================================================================
+
+[SUCCESS] The status of custom resources was saved to '/mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work/status.csv'.
+
+[SUCCESS] 2025-11-22T13:50:54.091385Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T13:50:54.091541Z The get-cr-status command ran successfully.

@@ -1,0 +1,116 @@
+```bash
+INFO[0000] health                                        event=Information info="Creating directory /mnt/cpd/cpd-cli-workspace/Health/Network-Performance/csv" trace=b53ee509-e3f6-46d0-896d-6c3178159580
+[INFO] 2025-11-22T05:25:28.798780Z Creating directory /mnt/cpd/cpd-cli-workspace/Health/Network-Performance/csv
+
+
+############################################################################
+
+                         NETWORK PERFORMANCE REPORT
+
+############################################################################
+
+[SUCCESS...]  All nodes that will be tested are ready
+
+Namespace ibm-network-performance created
+
+Daemonset ibm-network-performance-ds created successfully in namespace ibm-network-performance
+Daemonset ibm-network-performance-ds started successfully in namespace ibm-network-performance
+[SUCCESS...]  All pods were successfully created and their containers are running
+
+server node: worker-1
+ wait about 1 minute for the iperf server to be up and running...
+ worker-3 client -> server worker-1: 442 MBytes/sec.
+ master-2 client -> server worker-1: 438 MBytes/sec.
+ master-1 client -> server worker-1: 495 MBytes/sec.
+ master-3 client -> server worker-1: 449 MBytes/sec.
+ worker-2 client -> server worker-1: 405 MBytes/sec.
+ worker-4 client -> server worker-1: 463 MBytes/sec.
+
+server node: worker-3
+ wait about 1 minute for the iperf server to be up and running...
+ worker-1 client -> server worker-3: 476 MBytes/sec.
+ master-2 client -> server worker-3: 436 MBytes/sec.
+ master-1 client -> server worker-3: 452 MBytes/sec.
+ master-3 client -> server worker-3: 497 MBytes/sec.
+ worker-2 client -> server worker-3: 497 MBytes/sec.
+ worker-4 client -> server worker-3: 434 MBytes/sec.
+
+server node: master-2
+ wait about 1 minute for the iperf server to be up and running...
+ worker-1 client -> server master-2: 464 MBytes/sec.
+ worker-3 client -> server master-2: 435 MBytes/sec.
+ master-1 client -> server master-2: 477 MBytes/sec.
+ master-3 client -> server master-2: 416 MBytes/sec.
+ worker-2 client -> server master-2: 432 MBytes/sec.
+ worker-4 client -> server master-2: 488 MBytes/sec.
+
+server node: master-1
+ wait about 1 minute for the iperf server to be up and running...
+ worker-1 client -> server master-1: 435 MBytes/sec.
+ worker-3 client -> server master-1: 496 MBytes/sec.
+ master-2 client -> server master-1: 491 MBytes/sec.
+ master-3 client -> server master-1: 422 MBytes/sec.
+ worker-2 client -> server master-1: 439 MBytes/sec.
+ worker-4 client -> server master-1: 452 MBytes/sec.
+
+server node: master-3
+ wait about 1 minute for the iperf server to be up and running...
+ worker-1 client -> server master-3: 409 MBytes/sec.
+ worker-3 client -> server master-3: 447 MBytes/sec.
+ master-2 client -> server master-3: 463 MBytes/sec.
+ master-1 client -> server master-3: 457 MBytes/sec.
+ worker-2 client -> server master-3: 434 MBytes/sec.
+ worker-4 client -> server master-3: 406 MBytes/sec.
+
+server node: worker-2
+ wait about 1 minute for the iperf server to be up and running...
+ worker-1 client -> server worker-2: 478 MBytes/sec.
+ worker-3 client -> server worker-2: 421 MBytes/sec.
+ master-2 client -> server worker-2: 414 MBytes/sec.
+ master-1 client -> server worker-2: 430 MBytes/sec.
+ master-3 client -> server worker-2: 459 MBytes/sec.
+ worker-4 client -> server worker-2: 499 MBytes/sec.
+
+server node: worker-4
+ wait about 1 minute for the iperf server to be up and running...
+ worker-1 client -> server worker-4: 441 MBytes/sec.
+ worker-3 client -> server worker-4: 428 MBytes/sec.
+ master-2 client -> server worker-4: 422 MBytes/sec.
+ master-1 client -> server worker-4: 400 MBytes/sec.
+ master-3 client -> server worker-4: 448 MBytes/sec.
+ worker-2 client -> server worker-4: 461 MBytes/sec.
+
+Deleting Namespace ibm-network-performance ...
+
+################################   Summary   ###############################
+
+[SUCCESS...]  All nodes that will be tested are ready
+[SUCCESS...]  All pods were successfully created and their containers are running
+[SUCCESS...]  All nodes meet the minimum expected network throughput of 350 MBytes/sec
+
+Inter-node communication throughput (MBytes/sec):
+
+                0 (client)      1 (client)      2 (client)      6 (client)      7 (client)      8 (client)      9 (client)
+0 (server)      -               491             422             435             439             496             452
+1 (server)      477             -               416             464             432             435             488
+2 (server)      457             463             -               409             434             447             406
+6 (server)      495             438             449             -               405             442             463
+7 (server)      430             414             459             478             -               421             499
+8 (server)      452             436             497             476             497             -               434
+9 (server)      400             422             448             441             461             428             -
+
+Legend (Node Information):
+
+NodeID  Node Internal IP        Node Name
+0       10.128.0.178            master-1
+1       10.129.0.119            master-2
+2       10.130.0.117            master-3
+6       10.128.4.15             worker-1
+7       10.131.0.36             worker-2
+8       10.128.2.41             worker-3
+9       10.129.4.42             worker-4
+
+Network Performance Check Result: [SUCCESS...]
+
+Network performance info gathered successfully!
+```

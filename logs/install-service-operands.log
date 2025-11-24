@@ -1,0 +1,2579 @@
+[INFO] 2025-11-22T19:51:50.558326Z Checking architecture: amd64
+[INFO] 2025-11-22T19:51:50.558348Z Checking podman or docker
+[INFO] 2025-11-22T19:51:50.569590Z Dockerexe: docker
+[INFO] 2025-11-22T19:51:50.569613Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T19:51:50.594378Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T19:51:50.607858Z Processing subcommand apply-cr
+[INFO] 2025-11-22T19:51:50.607911Z Run command: docker exec -it olm-utils-play-v3 apply-cr --release=5.2.2 --cpd_instance_ns=cpd-services --components=ibm-licensing,scheduler,cpfs,cpd_platform,datastage_ent,dv,wkc,datalineage --block_storage_class=ocs-storagecluster-ceph-rbd --file_storage_class=ocs-storagecluster-cephfs --license_acceptance=true --param-file=/tmp/work/install-options.yml
+running pre-validation routines (if any) for pre_apply_cr..
+Sat Nov 22 12:51:51 UTC 2025
+WatsonSpeech is not installed. Skip speech prevalidate step.
+error: the server doesn't have a resource type "wa"
+error: the server doesn't have a resource type "ikcstandard"
+error: the server doesn't have a resource type "ikcpremium"
+
+[INFO] The ibm-entitlement-key secret was found in the cpd-services project.
+
+Registering perspectives for components ibm-licensing,scheduler,cpfs,cpd_platform,datastage_ent,dv,wkc,datalineage
+Installed Zenservice release version is 6.2.2. CPD release version is 5.2.2. Continuing with registration of perspectives
+The ROUTE variable is set to cpd-cpd-services.apps.69209a8afd27fa57dbe30983.ocp.techzone.ibm.com. Continuing with registering perspectives
+
+2025-11-22 12:52:14.568948 - Running the register_perspectives.py script. Start of the log.
+===========================================================================================
+2025-11-22 12:52:14,570 - INFO: <module>:780 -- Executing the register_perspectives.py script.
+2025-11-22 12:52:14,570 - INFO: <module>:781 -- ==============================================
+2025-11-22 12:52:14,571 - INFO: register_perspectives_using_components_list:526 -- List of components: ['ibm-licensing', 'scheduler', 'cpfs', 'cpd_platform', 'datastage_ent', 'dv', 'wkc', 'datalineage']
+2025-11-22 12:52:15,842 - INFO: register_perspectives_using_components_list:548 -- Returned list of registered perspectives: ['core', 'icp4data']
+2025-11-22 12:52:15,847 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wca
+2025-11-22 12:52:15,849 - INFO: get_perspective_and_exclusive_services_info:175 -- Component ibm-licensing is not in the exclusive services list for perspective wca. Skipping this perspective.
+2025-11-22 12:52:15,849 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wx
+2025-11-22 12:52:15,851 - INFO: get_perspective_and_exclusive_services_info:175 -- Component ibm-licensing is not in the exclusive services list for perspective wx. Skipping this perspective.
+2025-11-22 12:52:15,851 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxbi
+2025-11-22 12:52:15,853 - INFO: get_perspective_and_exclusive_services_info:175 -- Component ibm-licensing is not in the exclusive services list for perspective wxbi. Skipping this perspective.
+2025-11-22 12:52:15,853 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory dph
+2025-11-22 12:52:15,854 - INFO: get_perspective_and_exclusive_services_info:175 -- Component ibm-licensing is not in the exclusive services list for perspective dph. Skipping this perspective.
+2025-11-22 12:52:15,854 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory icp4data
+2025-11-22 12:52:15,857 - INFO: get_perspective_and_exclusive_services_info:175 -- Component ibm-licensing is not in the exclusive services list for perspective icp4data. Skipping this perspective.
+2025-11-22 12:52:15,857 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxd
+2025-11-22 12:52:15,859 - INFO: get_perspective_and_exclusive_services_info:175 -- Component ibm-licensing is not in the exclusive services list for perspective wxd. Skipping this perspective.
+2025-11-22 12:52:15,859 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory df
+2025-11-22 12:52:15,861 - INFO: get_perspective_and_exclusive_services_info:175 -- Component ibm-licensing is not in the exclusive services list for perspective df. Skipping this perspective.
+2025-11-22 12:52:15,861 - INFO: register_perspectives_using_components_list:645 -- Couldn't get perspective_name, exclusive_services_list and other required perspective info for component ibm-licensing. Skipping perspective registration.
+2025-11-22 12:52:15,861 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wca
+2025-11-22 12:52:15,862 - INFO: get_perspective_and_exclusive_services_info:175 -- Component scheduler is not in the exclusive services list for perspective wca. Skipping this perspective.
+2025-11-22 12:52:15,862 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wx
+2025-11-22 12:52:15,864 - INFO: get_perspective_and_exclusive_services_info:175 -- Component scheduler is not in the exclusive services list for perspective wx. Skipping this perspective.
+2025-11-22 12:52:15,864 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxbi
+2025-11-22 12:52:15,865 - INFO: get_perspective_and_exclusive_services_info:175 -- Component scheduler is not in the exclusive services list for perspective wxbi. Skipping this perspective.
+2025-11-22 12:52:15,865 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory dph
+2025-11-22 12:52:15,866 - INFO: get_perspective_and_exclusive_services_info:175 -- Component scheduler is not in the exclusive services list for perspective dph. Skipping this perspective.
+2025-11-22 12:52:15,866 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory icp4data
+2025-11-22 12:52:15,868 - INFO: get_perspective_and_exclusive_services_info:175 -- Component scheduler is not in the exclusive services list for perspective icp4data. Skipping this perspective.
+2025-11-22 12:52:15,868 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxd
+2025-11-22 12:52:15,869 - INFO: get_perspective_and_exclusive_services_info:175 -- Component scheduler is not in the exclusive services list for perspective wxd. Skipping this perspective.
+2025-11-22 12:52:15,869 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory df
+2025-11-22 12:52:15,871 - INFO: get_perspective_and_exclusive_services_info:175 -- Component scheduler is not in the exclusive services list for perspective df. Skipping this perspective.
+2025-11-22 12:52:15,871 - INFO: register_perspectives_using_components_list:645 -- Couldn't get perspective_name, exclusive_services_list and other required perspective info for component scheduler. Skipping perspective registration.
+2025-11-22 12:52:15,871 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wca
+2025-11-22 12:52:15,872 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpfs is not in the exclusive services list for perspective wca. Skipping this perspective.
+2025-11-22 12:52:15,872 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wx
+2025-11-22 12:52:15,873 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpfs is not in the exclusive services list for perspective wx. Skipping this perspective.
+2025-11-22 12:52:15,874 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxbi
+2025-11-22 12:52:15,875 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpfs is not in the exclusive services list for perspective wxbi. Skipping this perspective.
+2025-11-22 12:52:15,875 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory dph
+2025-11-22 12:52:15,876 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpfs is not in the exclusive services list for perspective dph. Skipping this perspective.
+2025-11-22 12:52:15,876 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory icp4data
+2025-11-22 12:52:15,878 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpfs is not in the exclusive services list for perspective icp4data. Skipping this perspective.
+2025-11-22 12:52:15,878 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxd
+2025-11-22 12:52:15,879 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpfs is not in the exclusive services list for perspective wxd. Skipping this perspective.
+2025-11-22 12:52:15,879 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory df
+2025-11-22 12:52:15,880 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpfs is not in the exclusive services list for perspective df. Skipping this perspective.
+2025-11-22 12:52:15,880 - INFO: register_perspectives_using_components_list:645 -- Couldn't get perspective_name, exclusive_services_list and other required perspective info for component cpfs. Skipping perspective registration.
+2025-11-22 12:52:15,880 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wca
+2025-11-22 12:52:15,881 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpd_platform is not in the exclusive services list for perspective wca. Skipping this perspective.
+2025-11-22 12:52:15,881 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wx
+2025-11-22 12:52:15,882 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpd_platform is not in the exclusive services list for perspective wx. Skipping this perspective.
+2025-11-22 12:52:15,882 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxbi
+2025-11-22 12:52:15,883 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpd_platform is not in the exclusive services list for perspective wxbi. Skipping this perspective.
+2025-11-22 12:52:15,883 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory dph
+2025-11-22 12:52:15,884 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpd_platform is not in the exclusive services list for perspective dph. Skipping this perspective.
+2025-11-22 12:52:15,884 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory icp4data
+2025-11-22 12:52:15,886 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpd_platform is not in the exclusive services list for perspective icp4data. Skipping this perspective.
+2025-11-22 12:52:15,886 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxd
+2025-11-22 12:52:15,887 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpd_platform is not in the exclusive services list for perspective wxd. Skipping this perspective.
+2025-11-22 12:52:15,887 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory df
+2025-11-22 12:52:15,888 - INFO: get_perspective_and_exclusive_services_info:175 -- Component cpd_platform is not in the exclusive services list for perspective df. Skipping this perspective.
+2025-11-22 12:52:15,888 - INFO: register_perspectives_using_components_list:645 -- Couldn't get perspective_name, exclusive_services_list and other required perspective info for component cpd_platform. Skipping perspective registration.
+2025-11-22 12:52:15,889 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wca
+2025-11-22 12:52:15,891 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datastage_ent is not in the exclusive services list for perspective wca. Skipping this perspective.
+2025-11-22 12:52:15,891 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wx
+2025-11-22 12:52:15,892 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datastage_ent is not in the exclusive services list for perspective wx. Skipping this perspective.
+2025-11-22 12:52:15,892 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxbi
+2025-11-22 12:52:15,894 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datastage_ent is not in the exclusive services list for perspective wxbi. Skipping this perspective.
+2025-11-22 12:52:15,894 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory dph
+2025-11-22 12:52:15,895 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datastage_ent is not in the exclusive services list for perspective dph. Skipping this perspective.
+2025-11-22 12:52:15,895 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory icp4data
+2025-11-22 12:52:15,897 - INFO: get_perspective_and_exclusive_services_info:178 -- Found component datastage_ent in the exclusive services list for perspective icp4data
+2025-11-22 12:52:15,897 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxd
+2025-11-22 12:52:15,898 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datastage_ent is not in the exclusive services list for perspective wxd. Skipping this perspective.
+2025-11-22 12:52:15,898 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory df
+2025-11-22 12:52:15,899 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datastage_ent is not in the exclusive services list for perspective df. Skipping this perspective.
+2025-11-22 12:52:15,900 - INFO: check_if_perspective_is_registered:266 -- Perspective icp4data for component datastage_ent is registered.
+2025-11-22 12:52:15,900 - INFO: register_perspectives_using_components_list:586 -- Perspective icp4data is registered, skipping registration step
+2025-11-22 12:52:15,900 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wca
+2025-11-22 12:52:15,901 - INFO: get_perspective_and_exclusive_services_info:175 -- Component dv is not in the exclusive services list for perspective wca. Skipping this perspective.
+2025-11-22 12:52:15,901 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wx
+2025-11-22 12:52:15,902 - INFO: get_perspective_and_exclusive_services_info:175 -- Component dv is not in the exclusive services list for perspective wx. Skipping this perspective.
+2025-11-22 12:52:15,902 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxbi
+2025-11-22 12:52:15,903 - INFO: get_perspective_and_exclusive_services_info:175 -- Component dv is not in the exclusive services list for perspective wxbi. Skipping this perspective.
+2025-11-22 12:52:15,903 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory dph
+2025-11-22 12:52:15,904 - INFO: get_perspective_and_exclusive_services_info:175 -- Component dv is not in the exclusive services list for perspective dph. Skipping this perspective.
+2025-11-22 12:52:15,904 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory icp4data
+2025-11-22 12:52:15,906 - INFO: get_perspective_and_exclusive_services_info:178 -- Found component dv in the exclusive services list for perspective icp4data
+2025-11-22 12:52:15,906 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxd
+2025-11-22 12:52:15,907 - INFO: get_perspective_and_exclusive_services_info:175 -- Component dv is not in the exclusive services list for perspective wxd. Skipping this perspective.
+2025-11-22 12:52:15,907 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory df
+2025-11-22 12:52:15,908 - INFO: get_perspective_and_exclusive_services_info:175 -- Component dv is not in the exclusive services list for perspective df. Skipping this perspective.
+2025-11-22 12:52:15,908 - INFO: check_if_perspective_is_registered:266 -- Perspective icp4data for component dv is registered.
+2025-11-22 12:52:15,908 - INFO: register_perspectives_using_components_list:586 -- Perspective icp4data is registered, skipping registration step
+2025-11-22 12:52:15,908 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wca
+2025-11-22 12:52:15,909 - INFO: get_perspective_and_exclusive_services_info:175 -- Component wkc is not in the exclusive services list for perspective wca. Skipping this perspective.
+2025-11-22 12:52:15,909 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wx
+2025-11-22 12:52:15,911 - INFO: get_perspective_and_exclusive_services_info:175 -- Component wkc is not in the exclusive services list for perspective wx. Skipping this perspective.
+2025-11-22 12:52:15,911 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxbi
+2025-11-22 12:52:15,912 - INFO: get_perspective_and_exclusive_services_info:175 -- Component wkc is not in the exclusive services list for perspective wxbi. Skipping this perspective.
+2025-11-22 12:52:15,912 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory dph
+2025-11-22 12:52:15,914 - INFO: get_perspective_and_exclusive_services_info:175 -- Component wkc is not in the exclusive services list for perspective dph. Skipping this perspective.
+2025-11-22 12:52:15,914 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory icp4data
+2025-11-22 12:52:15,915 - INFO: get_perspective_and_exclusive_services_info:178 -- Found component wkc in the exclusive services list for perspective icp4data
+2025-11-22 12:52:15,916 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxd
+2025-11-22 12:52:15,917 - INFO: get_perspective_and_exclusive_services_info:175 -- Component wkc is not in the exclusive services list for perspective wxd. Skipping this perspective.
+2025-11-22 12:52:15,917 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory df
+2025-11-22 12:52:15,918 - INFO: get_perspective_and_exclusive_services_info:175 -- Component wkc is not in the exclusive services list for perspective df. Skipping this perspective.
+2025-11-22 12:52:15,918 - INFO: check_if_perspective_is_registered:266 -- Perspective icp4data for component wkc is registered.
+2025-11-22 12:52:15,918 - INFO: register_perspectives_using_components_list:586 -- Perspective icp4data is registered, skipping registration step
+2025-11-22 12:52:15,918 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wca
+2025-11-22 12:52:15,919 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datalineage is not in the exclusive services list for perspective wca. Skipping this perspective.
+2025-11-22 12:52:15,920 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wx
+2025-11-22 12:52:15,921 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datalineage is not in the exclusive services list for perspective wx. Skipping this perspective.
+2025-11-22 12:52:15,921 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxbi
+2025-11-22 12:52:15,922 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datalineage is not in the exclusive services list for perspective wxbi. Skipping this perspective.
+2025-11-22 12:52:15,922 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory dph
+2025-11-22 12:52:15,923 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datalineage is not in the exclusive services list for perspective dph. Skipping this perspective.
+2025-11-22 12:52:15,923 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory icp4data
+2025-11-22 12:52:15,925 - INFO: get_perspective_and_exclusive_services_info:178 -- Found component datalineage in the exclusive services list for perspective icp4data
+2025-11-22 12:52:15,925 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory wxd
+2025-11-22 12:52:15,926 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datalineage is not in the exclusive services list for perspective wxd. Skipping this perspective.
+2025-11-22 12:52:15,926 - INFO: get_perspective_and_exclusive_services_info:148 -- Processing perspective directory df
+2025-11-22 12:52:15,927 - INFO: get_perspective_and_exclusive_services_info:175 -- Component datalineage is not in the exclusive services list for perspective df. Skipping this perspective.
+2025-11-22 12:52:15,927 - INFO: check_if_perspective_is_registered:266 -- Perspective icp4data for component datalineage is registered.
+2025-11-22 12:52:15,927 - INFO: register_perspectives_using_components_list:586 -- Perspective icp4data is registered, skipping registration step
+2025-11-22 12:52:15,927 - INFO: register_perspectives:678 -- Successfully processed/registered perspectives ['core', 'icp4data'] for a specified list of components ibm-licensing,scheduler,cpfs,cpd_platform,datastage_ent,dv,wkc,datalineage
+2025-11-22 12:52:15,928 - INFO: <module>:809 -- The register_perspectives.py script ran successfully. End of the log.
+2025-11-22 12:52:15,928 - INFO: <module>:810 -- =====================================================================
+Finished registering perspectives for components ibm-licensing,scheduler,cpfs,cpd_platform,datastage_ent,dv,wkc,datalineage
+
+PLAY [localhost] ***************************************************************
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  12:52:16 +0000 (0:00:00.006)       0:00:00.006 *****
+included: utils for localhost
+
+TASK [utils : Get default variables defined in global.yml] *********************
+Saturday 22 November 2025  12:52:16 +0000 (0:00:00.020)       0:00:00.027 *****
+ok: [localhost]
+
+TASK [utils : Get component metadata defined in apply-cr-12:51:50.yaml] ********
+Saturday 22 November 2025  12:52:16 +0000 (0:00:00.049)       0:00:00.076 *****
+ok: [localhost]
+
+TASK [utils : show parsed components list, it should not include cpfs, scheduler, ibm-cert-manager, ibm-licensing, ibm_events_operator, ibm_swhcc] ***
+Saturday 22 November 2025  12:52:16 +0000 (0:00:00.126)       0:00:00.203 *****
+ok: [localhost] => {
+    "components": [
+        "cpd_platform",
+        "datastage_ent",
+        "dv",
+        "wkc",
+        "datalineage"
+    ]
+}
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  12:52:16 +0000 (0:00:00.016)       0:00:00.220 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost] => (item=datastage_ent)
+skipping: [localhost] => (item=dv)
+skipping: [localhost] => (item=wkc)
+skipping: [localhost] => (item=datalineage)
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:16 +0000 (0:00:00.387)       0:00:00.607 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:16 +0000 (0:00:00.015)       0:00:00.622 *****
+skipping: [localhost]
+
+TASK [utils : check openshift cluster status] **********************************
+Saturday 22 November 2025  12:52:16 +0000 (0:00:00.014)       0:00:00.637 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_cluster_healthy.yml for localhost
+
+TASK [utils : checking ocp cluster connection status] **************************
+Saturday 22 November 2025  12:52:16 +0000 (0:00:00.014)       0:00:00.652 *****
+changed: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  12:52:17 +0000 (0:00:01.048)       0:00:01.700 *****
+skipping: [localhost]
+
+TASK [utils : get cluster arch] ************************************************
+Saturday 22 November 2025  12:52:18 +0000 (0:00:00.182)       0:00:01.883 *****
+[WARNING]: conditional statements should not include jinja2 templating
+delimiters such as {{ }} or {% %}. Found: {{ (kube_arch.stdout |
+from_json)['serverVersion'] is defined }}
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:20 +0000 (0:00:01.925)       0:00:03.808 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:20 +0000 (0:00:00.017)       0:00:03.826 *****
+ok: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Saturday 22 November 2025  12:52:20 +0000 (0:00:00.017)       0:00:03.843 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_comp_supported.yml for localhost => (item=cpd_platform)
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_comp_supported.yml for localhost => (item=datastage_ent)
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_comp_supported.yml for localhost => (item=dv)
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_comp_supported.yml for localhost => (item=wkc)
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_comp_supported.yml for localhost => (item=datalineage)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:20 +0000 (0:00:00.037)       0:00:03.880 *****
+ok: [localhost]
+
+TASK [utils : fail if component is not supported on current architecture] ******
+Saturday 22 November 2025  12:52:20 +0000 (0:00:00.240)       0:00:04.121 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:20 +0000 (0:00:00.227)       0:00:04.348 *****
+ok: [localhost]
+
+TASK [utils : fail if component is not supported on current architecture] ******
+Saturday 22 November 2025  12:52:20 +0000 (0:00:00.227)       0:00:04.576 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:21 +0000 (0:00:00.224)       0:00:04.801 *****
+ok: [localhost]
+
+TASK [utils : fail if component is not supported on current architecture] ******
+Saturday 22 November 2025  12:52:21 +0000 (0:00:00.219)       0:00:05.020 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:21 +0000 (0:00:00.224)       0:00:05.244 *****
+ok: [localhost]
+
+TASK [utils : fail if component is not supported on current architecture] ******
+Saturday 22 November 2025  12:52:21 +0000 (0:00:00.221)       0:00:05.466 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:21 +0000 (0:00:00.230)       0:00:05.696 *****
+ok: [localhost]
+
+TASK [utils : fail if component is not supported on current architecture] ******
+Saturday 22 November 2025  12:52:22 +0000 (0:00:00.224)       0:00:05.921 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:22 +0000 (0:00:00.225)       0:00:06.146 *****
+skipping: [localhost]
+
+TASK [utils : Print trace information] *****************************************
+Saturday 22 November 2025  12:52:22 +0000 (0:00:00.010)       0:00:06.157 *****
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview sh script] *****************
+Saturday 22 November 2025  12:52:22 +0000 (0:00:00.567)       0:00:06.724 *****
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview yaml file] *****************
+Saturday 22 November 2025  12:52:22 +0000 (0:00:00.012)       0:00:06.737 *****
+skipping: [localhost]
+
+TASK [utils : Check status of namespace ibm-common-services] *******************
+Saturday 22 November 2025  12:52:22 +0000 (0:00:00.013)       0:00:06.750 *****
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  12:52:22 +0000 (0:00:00.015)       0:00:06.765 *****
+skipping: [localhost]
+
+TASK [utils : Create cpd operator namespace if not present ibm-common-services] ***
+Saturday 22 November 2025  12:52:23 +0000 (0:00:00.018)       0:00:06.783 *****
+skipping: [localhost]
+
+TASK [utils : Create operator group for ibm-common-services namespace] *********
+Saturday 22 November 2025  12:52:23 +0000 (0:00:00.016)       0:00:06.799 *****
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  12:52:23 +0000 (0:00:00.018)       0:00:06.818 *****
+included: utils for localhost
+
+TASK [utils : Check if user have permission to access cpd-services] ************
+Saturday 22 November 2025  12:52:23 +0000 (0:00:00.024)       0:00:06.842 *****
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  12:52:24 +0000 (0:00:01.493)       0:00:08.336 *****
+skipping: [localhost]
+
+TASK [utils : Create cpd instance namespace if not present cpd-services] *******
+Saturday 22 November 2025  12:52:24 +0000 (0:00:00.179)       0:00:08.515 *****
+skipping: [localhost]
+
+TASK [Check storage class when upgrade] ****************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.271)       0:00:08.787 *****
+included: storage-performance for localhost
+
+TASK [storage-performance : When upgrade, get storage class used in existing CR instances] ***
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.028)       0:00:08.816 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.015)       0:00:08.831 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if cannot find CR or the exiting components used multiple storage classes] ***
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.014)       0:00:08.846 *****
+skipping: [localhost]
+
+TASK [storage-performance : check storage vendor] ******************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.016)       0:00:08.862 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if storage vendor is different] **********
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.016)       0:00:08.878 *****
+skipping: [localhost]
+
+TASK [storage-performance : check block storage class] *************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.014)       0:00:08.893 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if block storage class is different] *****
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.014)       0:00:08.908 *****
+skipping: [localhost]
+
+TASK [storage-performance : check file storage class] **************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.015)       0:00:08.924 *****
+skipping: [localhost]
+
+TASK [storage-performance : error out if file storage class is different] ******
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.016)       0:00:08.940 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.015)       0:00:08.955 *****
+skipping: [localhost]
+
+TASK [storage-performance : debug] *********************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.015)       0:00:08.971 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.016)       0:00:08.987 *****
+skipping: [localhost]
+
+TASK [storage-performance : debug] *********************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.016)       0:00:09.003 *****
+skipping: [localhost]
+
+TASK [storage-performance : set_fact] ******************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.014)       0:00:09.018 *****
+skipping: [localhost]
+
+TASK [storage-performance : debug] *********************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.016)       0:00:09.034 *****
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.016)       0:00:09.051 *****
+included: utils for localhost
+
+TASK [utils : get release metadata] ********************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.031)       0:00:09.082 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.271)       0:00:09.354 *****
+skipping: [localhost]
+
+TASK [utils : print preview ConfigMap] *****************************************
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.014)       0:00:09.368 *****
+skipping: [localhost]
+
+TASK [utils : create a configmap olm-utils-cm to save components versions] *****
+Saturday 22 November 2025  12:52:25 +0000 (0:00:00.017)       0:00:09.386 *****
+ok: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:02.435)       0:00:11.821 *****
+included: utils for localhost
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.030)       0:00:11.852 *****
+ok: [localhost] => {
+    "msg": [
+        "installed_components: []",
+        "input_components: ['cpd_platform', 'datastage_ent', 'dv', 'wkc', 'datalineage']"
+    ]
+}
+
+TASK [utils : generate precedence map and dependent map] ***********************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.014)       0:00:11.866 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.259)       0:00:12.126 *****
+ok: [localhost]
+
+TASK [utils : set skip_component to empty for delete-cr] ***********************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.017)       0:00:12.143 *****
+skipping: [localhost]
+
+TASK [utils : get a list of components skip the check for shutdown and restart] ***
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.015)       0:00:12.158 *****
+skipping: [localhost]
+
+TASK [utils : remove the skip components from installed list] ******************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.014)       0:00:12.173 *****
+skipping: [localhost]
+
+TASK [utils : print out the list of required components that skip the check for shutdown or restart] ***
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.014)       0:00:12.188 *****
+skipping: [localhost]
+
+TASK [utils : get a list of components do not support shutdown via olm-utils] ***
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.018)       0:00:12.206 *****
+skipping: [localhost]
+
+TASK [utils : get uninstall order for delete-cr or shutdown cmd] ***************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.016)       0:00:12.223 *****
+skipping: [localhost]
+
+TASK [utils : get restart order for restart cmd] *******************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.015)       0:00:12.239 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.015)       0:00:12.255 *****
+skipping: [localhost]
+
+TASK [utils : print out useful information after apply filter] *****************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.015)       0:00:12.270 *****
+skipping: [localhost]
+
+TASK [utils : print out the parallel number] ***********************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.015)       0:00:12.286 *****
+ok: [localhost] => {
+    "parallel_num": 4
+}
+
+TASK [utils : get apply cr order] **********************************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.018)       0:00:12.304 *****
+The following components are included in the current install level:  0 ['cpfs', 'scheduler', 'cpd_platform', 'zen']
+Based on the list of components that you specified, the following components will be installed in the current install level  0 ['cpd_platform']
+The value that you specified for the --parallel_num option (4) is greater than or equal to the number of components in the current install level. All of the custom resources in the current install level will be updated at the same time
+The following components are included in the current install level:  1 ['opencontent_opensearch']
+The following components are included in the current install level:  2 ['ccs', 'fdb_k8s']
+The following components are included in the current install level:  3 ['analyticsengine', 'datarefinery', 'datastage_ent', 'ibm_neo4j', 'opencontent_fdb']
+Based on the list of components that you specified, the following components will be installed in the current install level  3 ['datastage_ent']
+The value that you specified for the --parallel_num option (4) is greater than or equal to the number of components in the current install level. All of the custom resources in the current install level will be updated at the same time
+The following components are included in the current install level:  4 ['db2u', 'watsonx_ai_ifm', 'wkc', 'ws_runtimes']
+Based on the list of components that you specified, the following components will be installed in the current install level  4 ['wkc']
+The value that you specified for the --parallel_num option (4) is greater than or equal to the number of components in the current install level. All of the custom resources in the current install level will be updated at the same time
+The following components are included in the current install level:  5 ['data_governor', 'datalineage', 'dataproduct', 'db2aaservice', 'ibm_redis_cp', 'ikc_premium', 'opencontent_elasticsearch', 'opencontent_etcd', 'opencontent_rabbitmq', 'postgresql', 'watson_gateway', 'wml', 'ws']
+Based on the list of components that you specified, the following components will be installed in the current install level  5 ['datalineage']
+The value that you specified for the --parallel_num option (4) is greater than or equal to the number of components in the current install level. All of the custom resources in the current install level will be updated at the same time
+The following components are included in the current install level:  6 ['canvasbase', 'datagate', 'dmc', 'factsheet', 'informix', 'mongodb', 'openpages', 'openscale', 'udp', 'watson_assistant', 'watsonx_ai', 'watsonx_data', 'watsonx_dataintelligence', 'wca_base', 'wca_z_ce', 'wca_z_cg']
+The following components are included in the current install level:  7 ['bigsql', 'cognos_analytics', 'dashboard', 'datagate_instance', 'datastage_ent_plus', 'db2oltp', 'db2wh', 'dods', 'dp', 'dv', 'edb_cp4d', 'hee', 'ibm-cert-manager', 'ibm-common-service-operator', 'ibm-iam-operator', 'ibm-licensing', 'ibm-namespace-scope-operator', 'ibm_events_operator', 'ibm_swhcc', 'ikc_standard', 'informix_cp4d', 'mantaflow', 'match360', 'mongodb_cp4d', 'opencontent_auditwebhook', 'opencontent_minio', 'opencontent_redis', 'openpages_instance', 'planning_analytics', 'platform-config', 'productmaster', 'productmaster_instance', 'replication', 'rstudio', 'semantic_automation', 'spss', 'streamsets', 'syntheticdata', 'voice_gateway', 'watson_discovery', 'watson_speech', 'watsonx_bi_assistant', 'watsonx_data_premium', 'watsonx_governance', 'watsonx_orchestrate', 'wca', 'wca_ansible', 'wca_z', 'wca_z_agentic', 'ws_pipelines', 'wxd_query_optimizer']
+Based on the list of components that you specified, the following components will be installed in the current install level  7 ['dv']
+The value that you specified for the --parallel_num option (4) is greater than or equal to the number of components in the current install level. All of the custom resources in the current install level will be updated at the same time
+The custom resources will be updated in the following order:  [[['cpd_platform']], [['datastage_ent']], [['wkc']], [['datalineage']], [['dv']]]
+ok: [localhost]
+
+TASK [utils : print out apply cr order] ****************************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.236)       0:00:12.540 *****
+ok: [localhost] => {
+    "apply_cr_order": [
+        [
+            [
+                "cpd_platform"
+            ]
+        ],
+        [
+            [
+                "datastage_ent"
+            ]
+        ],
+        [
+            [
+                "wkc"
+            ]
+        ],
+        [
+            [
+                "datalineage"
+            ]
+        ],
+        [
+            [
+                "dv"
+            ]
+        ]
+    ]
+}
+
+TASK [utils : initialize skip_components if it is not defined] *****************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.019)       0:00:12.559 *****
+skipping: [localhost]
+
+TASK [utils : print out skip_components] ***************************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.015)       0:00:12.575 *****
+skipping: [localhost]
+
+TASK [utils : get all dependencies and components] *****************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.015)       0:00:12.590 *****
+skipping: [localhost]
+
+TASK [utils : get apply olm order] *********************************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.016)       0:00:12.607 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.015)       0:00:12.622 *****
+skipping: [localhost]
+
+TASK [utils : print out apply olm order] ***************************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.014)       0:00:12.636 *****
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.015)       0:00:12.652 *****
+included: utils for localhost
+
+TASK [utils : Verify if the tethered namespace is available for use in the {{ tethered_instance_ns }} namespace] ***
+Saturday 22 November 2025  12:52:28 +0000 (0:00:00.038)       0:00:12.691 *****
+skipping: [localhost]
+
+TASK [utils : Fail if product-configmap is not existing in the tethered namespace] ***
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.193)       0:00:12.885 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.187)       0:00:13.072 *****
+skipping: [localhost]
+
+TASK [utils : preview support_online_upgrade for components] *******************
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.016)       0:00:13.088 *****
+skipping: [localhost]
+
+TASK [utils : Initialize the list of components whose cr instances are applied already] ***
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.015)       0:00:13.103 *****
+ok: [localhost]
+
+TASK [utils : Loop install levels to apply and wait for multiple CRs in parallel] ***
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.011)       0:00:13.115 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/multi_apply_cr_same_level.yml for localhost => (item=[['cpd_platform']])
+included: /opt/ansible/ansible-play/roles/utils/tasks/multi_apply_cr_same_level.yml for localhost => (item=[['datastage_ent']])
+included: /opt/ansible/ansible-play/roles/utils/tasks/multi_apply_cr_same_level.yml for localhost => (item=[['wkc']])
+included: /opt/ansible/ansible-play/roles/utils/tasks/multi_apply_cr_same_level.yml for localhost => (item=[['datalineage']])
+included: /opt/ansible/ansible-play/roles/utils/tasks/multi_apply_cr_same_level.yml for localhost => (item=[['dv']])
+
+TASK [utils : Display the components groups to apply in current install level] ***
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.033)       0:00:13.148 *****
+ok: [localhost] => {
+    "curr_install_level": [
+        [
+            "cpd_platform"
+        ]
+    ]
+}
+
+TASK [utils : Loop parallel groups to apply and wait for multiple CRs] *********
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.014)       0:00:13.162 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/multi_apply_cr_same_group.yml for localhost => (item=['cpd_platform'])
+
+TASK [utils : Display the components to apply in current group] ****************
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.022)       0:00:13.185 *****
+ok: [localhost] => {
+    "curr_parallel_group": [
+        "cpd_platform"
+    ]
+}
+
+TASK [utils : Initialize all_crs_same_group for the control plane namespace] ***
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.013)       0:00:13.199 *****
+ok: [localhost]
+
+TASK [utils : For control plane namespace, loop components to apply multiple CRs that are in the same parallel group] ***
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.013)       0:00:13.212 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_cr_for_kind.yml for localhost => (item=cpd_platform)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.238)       0:00:13.451 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.013)       0:00:13.464 *****
+skipping: [localhost]
+
+TASK [utils : fetch the Ibmcpd CR if it exists] ********************************
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.202)       0:00:13.667 *****
+skipping: [localhost]
+
+TASK [utils : Use default cr-name for component 'cpd_platform' and append default cr-name to all_crs_same_group] ***
+Saturday 22 November 2025  12:52:29 +0000 (0:00:00.017)       0:00:13.684 *****
+ok: [localhost]
+
+TASK [utils : display cr_name] *************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.150)       0:00:13.834 *****
+ok: [localhost] => {
+    "list_of_cr_name": [
+        "ibmcpd-cr"
+    ]
+}
+
+TASK [utils : trigger pre apply-cr patching] ***********************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.015)       0:00:13.849 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.021)       0:00:13.870 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.017)       0:00:13.888 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.018)       0:00:13.906 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.013)       0:00:13.920 *****
+skipping: [localhost]
+
+TASK [utils : pre- apply-cr release patching (if any) for cpd_platform] ********
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.017)       0:00:13.938 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.142)       0:00:14.080 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.016)       0:00:14.097 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.018)       0:00:14.115 *****
+skipping: [localhost]
+
+TASK [utils : Reconcile storage_vendor selection] ******************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.016)       0:00:14.132 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/handle_storage_vendor.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.101)       0:00:14.233 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.056)       0:00:14.290 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.053)       0:00:14.344 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.059)       0:00:14.403 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.056)       0:00:14.460 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.056)       0:00:14.517 *****
+skipping: [localhost]
+
+TASK [utils : applying multiple CRs] *******************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.017)       0:00:14.534 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_cr.yml for localhost => (item=ibmcpd-cr)
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.039)       0:00:14.574 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.014)       0:00:14.588 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.016)       0:00:14.604 *****
+skipping: [localhost]
+
+TASK [utils : print preview CR] ************************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.016)       0:00:14.621 *****
+skipping: [localhost]
+
+TASK [utils : Reset has_digest_hotfix and has_tag_hotfix] **********************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.016)       0:00:14.637 *****
+ok: [localhost]
+
+TASK [utils : Fetch current CR ibmcpd-cr] **************************************
+Saturday 22 November 2025  12:52:30 +0000 (0:00:00.059)       0:00:14.696 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:32 +0000 (0:00:01.278)       0:00:15.975 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:32 +0000 (0:00:00.056)       0:00:16.032 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:32 +0000 (0:00:00.057)       0:00:16.090 *****
+ok: [localhost] => {
+    "msg": "has_digest_hotfix is False; has_tag_hotfix is False"
+}
+
+TASK [utils : applying CR ibmcpd-cr for Cloud Pak for Data Control Plane in the cpd-services namespace] ***
+Saturday 22 November 2025  12:52:32 +0000 (0:00:00.091)       0:00:16.182 *****
+ok: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Saturday 22 November 2025  12:52:35 +0000 (0:00:02.919)       0:00:19.101 *****
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [utils : Append "cpd_platform" to the cr_applied_comps list] **************
+Saturday 22 November 2025  12:52:36 +0000 (0:00:01.061)       0:00:20.163 *****
+ok: [localhost]
+
+TASK [utils : show all_crs_same_group for the control plane namespace] *********
+Saturday 22 November 2025  12:52:36 +0000 (0:00:00.055)       0:00:20.219 *****
+ok: [localhost] => {
+    "all_crs_same_group": [
+        {
+            "comp_name": "cpd_platform",
+            "cr_kind": "Ibmcpd",
+            "cr_name": "ibmcpd-cr"
+        }
+    ]
+}
+
+TASK [utils : Wait for multiple CR status to be ready in the control plane namespace] ***
+Saturday 22 November 2025  12:52:36 +0000 (0:00:00.016)       0:00:20.235 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/wait_for_cr.yml for localhost => (item={'comp_name': 'cpd_platform', 'cr_name': 'ibmcpd-cr', 'cr_kind': 'Ibmcpd'})
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:36 +0000 (0:00:00.074)       0:00:20.309 *****
+ok: [localhost]
+
+TASK [utils : check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay] ***
+Saturday 22 November 2025  12:52:36 +0000 (0:00:00.095)       0:00:20.404 *****
+ok: [localhost]
+
+TASK [utils : trigger post apply-cr patching] **********************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:01.554)       0:00:21.959 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.016)       0:00:21.976 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.015)       0:00:21.992 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.015)       0:00:22.007 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.014)       0:00:22.022 *****
+skipping: [localhost]
+
+TASK [utils : post- apply-cr release patching (if any) for cpd_platform] *******
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.018)       0:00:22.041 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.142)       0:00:22.183 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.018)       0:00:22.202 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.018)       0:00:22.221 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.016)       0:00:22.237 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.058)       0:00:22.296 *****
+[WARNING]: Found variable using reserved name: diff
+ok: [localhost]
+
+TASK [utils : Added into the Duration Lists] ***********************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.060)       0:00:22.356 *****
+ok: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.055)       0:00:22.412 *****
+changed: [localhost]
+
+TASK [utils : Initialize all_crs_same_group for the tethered namespace] ********
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.202)       0:00:22.614 *****
+skipping: [localhost]
+
+TASK [utils : Applying multiple CRs in the tethered namespace if any] **********
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.015)       0:00:22.630 *****
+skipping: [localhost] => (item=cpd_platform)
+skipping: [localhost]
+
+TASK [utils : show all_crs_same_group for the tethered namespace] **************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.022)       0:00:22.653 *****
+skipping: [localhost]
+
+TASK [utils : Execute wait_for_cr task to wait for multiple CRs to be completed in the tethered namespace if any] ***
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.017)       0:00:22.671 *****
+skipping: [localhost] => (item={'comp_name': 'cpd_platform', 'cr_name': 'ibmcpd-cr', 'cr_kind': 'Ibmcpd'})
+skipping: [localhost]
+
+TASK [utils : Clean up all_crs_same_group] *************************************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.023)       0:00:22.694 *****
+ok: [localhost]
+
+TASK [utils : Display the components groups to apply in current install level] ***
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.013)       0:00:22.708 *****
+ok: [localhost] => {
+    "curr_install_level": [
+        [
+            "datastage_ent"
+        ]
+    ]
+}
+
+TASK [utils : Loop parallel groups to apply and wait for multiple CRs] *********
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.016)       0:00:22.724 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/multi_apply_cr_same_group.yml for localhost => (item=['datastage_ent'])
+
+TASK [utils : Display the components to apply in current group] ****************
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.020)       0:00:22.745 *****
+ok: [localhost] => {
+    "curr_parallel_group": [
+        "datastage_ent"
+    ]
+}
+
+TASK [utils : Initialize all_crs_same_group for the control plane namespace] ***
+Saturday 22 November 2025  12:52:38 +0000 (0:00:00.015)       0:00:22.761 *****
+ok: [localhost]
+
+TASK [utils : For control plane namespace, loop components to apply multiple CRs that are in the same parallel group] ***
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.013)       0:00:22.774 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_cr_for_kind.yml for localhost => (item=datastage_ent)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.067)       0:00:22.842 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.014)       0:00:22.857 *****
+skipping: [localhost]
+
+TASK [utils : fetch the DataStage CR if it exists] *****************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.050)       0:00:22.907 *****
+skipping: [localhost]
+
+TASK [utils : Use default cr-name for component 'datastage_ent' and append default cr-name to all_crs_same_group] ***
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.018)       0:00:22.925 *****
+ok: [localhost]
+
+TASK [utils : display cr_name] *************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.162)       0:00:23.088 *****
+ok: [localhost] => {
+    "list_of_cr_name": [
+        "datastage"
+    ]
+}
+
+TASK [utils : trigger pre apply-cr patching] ***********************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.016)       0:00:23.105 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.019)       0:00:23.124 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.017)       0:00:23.142 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.017)       0:00:23.160 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.013)       0:00:23.174 *****
+skipping: [localhost]
+
+TASK [utils : pre- apply-cr release patching (if any) for datastage_ent] *******
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.019)       0:00:23.193 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.140)       0:00:23.333 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.017)       0:00:23.351 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.019)       0:00:23.370 *****
+skipping: [localhost]
+
+TASK [utils : Reconcile storage_vendor selection] ******************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.016)       0:00:23.386 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/handle_storage_vendor.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.020)       0:00:23.407 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.059)       0:00:23.466 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.058)       0:00:23.525 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.059)       0:00:23.584 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.060)       0:00:23.644 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.058)       0:00:23.703 *****
+skipping: [localhost]
+
+TASK [utils : applying multiple CRs] *******************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.015)       0:00:23.719 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_cr.yml for localhost => (item=datastage)
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.032)       0:00:23.752 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:39 +0000 (0:00:00.014)       0:00:23.767 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:40 +0000 (0:00:00.016)       0:00:23.783 *****
+skipping: [localhost]
+
+TASK [utils : print preview CR] ************************************************
+Saturday 22 November 2025  12:52:40 +0000 (0:00:00.016)       0:00:23.800 *****
+skipping: [localhost]
+
+TASK [utils : Reset has_digest_hotfix and has_tag_hotfix] **********************
+Saturday 22 November 2025  12:52:40 +0000 (0:00:00.017)       0:00:23.818 *****
+ok: [localhost]
+
+TASK [utils : Fetch current CR datastage] **************************************
+Saturday 22 November 2025  12:52:40 +0000 (0:00:00.060)       0:00:23.878 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:41 +0000 (0:00:01.514)       0:00:25.393 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:41 +0000 (0:00:00.058)       0:00:25.451 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:41 +0000 (0:00:00.061)       0:00:25.512 *****
+ok: [localhost] => {
+    "msg": "has_digest_hotfix is False; has_tag_hotfix is False"
+}
+
+TASK [utils : applying CR datastage for DataStage Enterprise in the cpd-services namespace] ***
+Saturday 22 November 2025  12:52:41 +0000 (0:00:00.094)       0:00:25.607 *****
+[WARNING]: unknown field "spec.license.license"
+ok: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Saturday 22 November 2025  12:52:44 +0000 (0:00:02.747)       0:00:28.355 *****
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [utils : Append "datastage_ent" to the cr_applied_comps list] *************
+Saturday 22 November 2025  12:52:45 +0000 (0:00:01.068)       0:00:29.423 *****
+ok: [localhost]
+
+TASK [utils : show all_crs_same_group for the control plane namespace] *********
+Saturday 22 November 2025  12:52:45 +0000 (0:00:00.055)       0:00:29.478 *****
+ok: [localhost] => {
+    "all_crs_same_group": [
+        {
+            "comp_name": "datastage_ent",
+            "cr_kind": "DataStage",
+            "cr_name": "datastage"
+        }
+    ]
+}
+
+TASK [utils : Wait for multiple CR status to be ready in the control plane namespace] ***
+Saturday 22 November 2025  12:52:45 +0000 (0:00:00.016)       0:00:29.494 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/wait_for_cr.yml for localhost => (item={'comp_name': 'datastage_ent', 'cr_name': 'datastage', 'cr_kind': 'DataStage'})
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:45 +0000 (0:00:00.067)       0:00:29.562 *****
+ok: [localhost]
+
+TASK [utils : check if CR status indicates completion for datastage in cpd-services, max retry 100 times 60s delay] ***
+Saturday 22 November 2025  12:52:45 +0000 (0:00:00.095)       0:00:29.657 *****
+ok: [localhost]
+
+TASK [utils : trigger post apply-cr patching] **********************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:01.439)       0:00:31.097 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.016)       0:00:31.113 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.017)       0:00:31.130 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.017)       0:00:31.148 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.014)       0:00:31.162 *****
+skipping: [localhost]
+
+TASK [utils : post- apply-cr release patching (if any) for datastage_ent] ******
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.018)       0:00:31.181 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.137)       0:00:31.318 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.016)       0:00:31.335 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.020)       0:00:31.355 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.016)       0:00:31.372 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.057)       0:00:31.430 *****
+ok: [localhost]
+
+TASK [utils : Added into the Duration Lists] ***********************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.059)       0:00:31.489 *****
+ok: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.057)       0:00:31.547 *****
+changed: [localhost]
+
+TASK [utils : Initialize all_crs_same_group for the tethered namespace] ********
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.202)       0:00:31.749 *****
+skipping: [localhost]
+
+TASK [utils : Applying multiple CRs in the tethered namespace if any] **********
+Saturday 22 November 2025  12:52:47 +0000 (0:00:00.016)       0:00:31.766 *****
+skipping: [localhost] => (item=datastage_ent)
+skipping: [localhost]
+
+TASK [utils : show all_crs_same_group for the tethered namespace] **************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.024)       0:00:31.791 *****
+skipping: [localhost]
+
+TASK [utils : Execute wait_for_cr task to wait for multiple CRs to be completed in the tethered namespace if any] ***
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.102)       0:00:31.893 *****
+skipping: [localhost] => (item={'comp_name': 'datastage_ent', 'cr_name': 'datastage', 'cr_kind': 'DataStage'})
+skipping: [localhost]
+
+TASK [utils : Clean up all_crs_same_group] *************************************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.021)       0:00:31.914 *****
+ok: [localhost]
+
+TASK [utils : Display the components groups to apply in current install level] ***
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.012)       0:00:31.927 *****
+ok: [localhost] => {
+    "curr_install_level": [
+        [
+            "wkc"
+        ]
+    ]
+}
+
+TASK [utils : Loop parallel groups to apply and wait for multiple CRs] *********
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.015)       0:00:31.942 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/multi_apply_cr_same_group.yml for localhost => (item=['wkc'])
+
+TASK [utils : Display the components to apply in current group] ****************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.021)       0:00:31.964 *****
+ok: [localhost] => {
+    "curr_parallel_group": [
+        "wkc"
+    ]
+}
+
+TASK [utils : Initialize all_crs_same_group for the control plane namespace] ***
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.016)       0:00:31.981 *****
+ok: [localhost]
+
+TASK [utils : For control plane namespace, loop components to apply multiple CRs that are in the same parallel group] ***
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.014)       0:00:31.995 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_cr_for_kind.yml for localhost => (item=wkc)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.066)       0:00:32.061 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.013)       0:00:32.075 *****
+skipping: [localhost]
+
+TASK [utils : fetch the WKC CR if it exists] ***********************************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.051)       0:00:32.126 *****
+skipping: [localhost]
+
+TASK [utils : Use default cr-name for component 'wkc' and append default cr-name to all_crs_same_group] ***
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.018)       0:00:32.145 *****
+ok: [localhost]
+
+TASK [utils : display cr_name] *************************************************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.155)       0:00:32.301 *****
+ok: [localhost] => {
+    "list_of_cr_name": [
+        "wkc-cr"
+    ]
+}
+
+TASK [utils : trigger pre apply-cr patching] ***********************************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.016)       0:00:32.318 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.019)       0:00:32.337 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.017)       0:00:32.355 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.018)       0:00:32.374 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.014)       0:00:32.389 *****
+skipping: [localhost]
+
+TASK [utils : pre- apply-cr release patching (if any) for wkc] *****************
+Saturday 22 November 2025  12:52:48 +0000 (0:00:00.020)       0:00:32.409 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:49 +0000 (0:00:01.143)       0:00:33.553 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:49 +0000 (0:00:00.018)       0:00:33.571 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:49 +0000 (0:00:00.019)       0:00:33.590 *****
+skipping: [localhost]
+
+TASK [utils : Reconcile storage_vendor selection] ******************************
+Saturday 22 November 2025  12:52:49 +0000 (0:00:00.017)       0:00:33.608 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/handle_storage_vendor.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:49 +0000 (0:00:00.022)       0:00:33.630 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:49 +0000 (0:00:00.058)       0:00:33.689 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:49 +0000 (0:00:00.059)       0:00:33.748 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:50 +0000 (0:00:00.060)       0:00:33.809 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:50 +0000 (0:00:00.063)       0:00:33.873 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:50 +0000 (0:00:00.061)       0:00:33.934 *****
+skipping: [localhost]
+
+TASK [utils : applying multiple CRs] *******************************************
+Saturday 22 November 2025  12:52:50 +0000 (0:00:00.017)       0:00:33.952 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_cr.yml for localhost => (item=wkc-cr)
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:50 +0000 (0:00:00.034)       0:00:33.987 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:50 +0000 (0:00:00.015)       0:00:34.002 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:50 +0000 (0:00:00.017)       0:00:34.020 *****
+skipping: [localhost]
+
+TASK [utils : print preview CR] ************************************************
+Saturday 22 November 2025  12:52:50 +0000 (0:00:00.018)       0:00:34.038 *****
+skipping: [localhost]
+
+TASK [utils : Reset has_digest_hotfix and has_tag_hotfix] **********************
+Saturday 22 November 2025  12:52:50 +0000 (0:00:00.017)       0:00:34.056 *****
+ok: [localhost]
+
+TASK [utils : Fetch current CR wkc-cr] *****************************************
+Saturday 22 November 2025  12:52:50 +0000 (0:00:00.062)       0:00:34.118 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:52 +0000 (0:00:01.976)       0:00:36.095 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:52 +0000 (0:00:00.060)       0:00:36.155 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:52 +0000 (0:00:00.058)       0:00:36.213 *****
+ok: [localhost] => {
+    "msg": "has_digest_hotfix is False; has_tag_hotfix is False"
+}
+
+TASK [utils : applying CR wkc-cr for Watson Knowledge Catalog add-on in the cpd-services namespace] ***
+Saturday 22 November 2025  12:52:52 +0000 (0:00:00.094)       0:00:36.308 *****
+ok: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Saturday 22 November 2025  12:52:55 +0000 (0:00:02.871)       0:00:39.179 *****
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [utils : Append "wkc" to the cr_applied_comps list] ***********************
+Saturday 22 November 2025  12:52:56 +0000 (0:00:01.058)       0:00:40.238 *****
+ok: [localhost]
+
+TASK [utils : show all_crs_same_group for the control plane namespace] *********
+Saturday 22 November 2025  12:52:56 +0000 (0:00:00.057)       0:00:40.296 *****
+ok: [localhost] => {
+    "all_crs_same_group": [
+        {
+            "comp_name": "wkc",
+            "cr_kind": "WKC",
+            "cr_name": "wkc-cr"
+        }
+    ]
+}
+
+TASK [utils : Wait for multiple CR status to be ready in the control plane namespace] ***
+Saturday 22 November 2025  12:52:56 +0000 (0:00:00.015)       0:00:40.311 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/wait_for_cr.yml for localhost => (item={'comp_name': 'wkc', 'cr_name': 'wkc-cr', 'cr_kind': 'WKC'})
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:56 +0000 (0:00:00.066)       0:00:40.378 *****
+ok: [localhost]
+
+TASK [utils : check if CR status indicates completion for wkc-cr in cpd-services, max retry 300 times 60s delay] ***
+Saturday 22 November 2025  12:52:56 +0000 (0:00:00.098)       0:00:40.476 *****
+ok: [localhost]
+
+TASK [utils : trigger post apply-cr patching] **********************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:01.632)       0:00:42.109 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.018)       0:00:42.127 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.017)       0:00:42.145 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.018)       0:00:42.163 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.015)       0:00:42.178 *****
+skipping: [localhost]
+
+TASK [utils : post- apply-cr release patching (if any) for wkc] ****************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.019)       0:00:42.197 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.133)       0:00:42.331 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.018)       0:00:42.350 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.018)       0:00:42.368 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.015)       0:00:42.383 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.059)       0:00:42.442 *****
+ok: [localhost]
+
+TASK [utils : Added into the Duration Lists] ***********************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.059)       0:00:42.502 *****
+ok: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.056)       0:00:42.559 *****
+changed: [localhost]
+
+TASK [utils : Initialize all_crs_same_group for the tethered namespace] ********
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.162)       0:00:42.721 *****
+skipping: [localhost]
+
+TASK [utils : Applying multiple CRs in the tethered namespace if any] **********
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.017)       0:00:42.739 *****
+skipping: [localhost] => (item=wkc)
+skipping: [localhost]
+
+TASK [utils : show all_crs_same_group for the tethered namespace] **************
+Saturday 22 November 2025  12:52:58 +0000 (0:00:00.020)       0:00:42.760 *****
+skipping: [localhost]
+
+TASK [utils : Execute wait_for_cr task to wait for multiple CRs to be completed in the tethered namespace if any] ***
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.018)       0:00:42.778 *****
+skipping: [localhost] => (item={'comp_name': 'wkc', 'cr_name': 'wkc-cr', 'cr_kind': 'WKC'})
+skipping: [localhost]
+
+TASK [utils : Clean up all_crs_same_group] *************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.025)       0:00:42.804 *****
+ok: [localhost]
+
+TASK [utils : Display the components groups to apply in current install level] ***
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.012)       0:00:42.817 *****
+ok: [localhost] => {
+    "curr_install_level": [
+        [
+            "datalineage"
+        ]
+    ]
+}
+
+TASK [utils : Loop parallel groups to apply and wait for multiple CRs] *********
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.015)       0:00:42.832 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/multi_apply_cr_same_group.yml for localhost => (item=['datalineage'])
+
+TASK [utils : Display the components to apply in current group] ****************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.022)       0:00:42.854 *****
+ok: [localhost] => {
+    "curr_parallel_group": [
+        "datalineage"
+    ]
+}
+
+TASK [utils : Initialize all_crs_same_group for the control plane namespace] ***
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.016)       0:00:42.871 *****
+ok: [localhost]
+
+TASK [utils : For control plane namespace, loop components to apply multiple CRs that are in the same parallel group] ***
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.014)       0:00:42.885 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_cr_for_kind.yml for localhost => (item=datalineage)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.068)       0:00:42.953 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.013)       0:00:42.967 *****
+skipping: [localhost]
+
+TASK [utils : fetch the DataLineage CR if it exists] ***************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.050)       0:00:43.017 *****
+skipping: [localhost]
+
+TASK [utils : Use default cr-name for component 'datalineage' and append default cr-name to all_crs_same_group] ***
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.018)       0:00:43.035 *****
+ok: [localhost]
+
+TASK [utils : display cr_name] *************************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.166)       0:00:43.202 *****
+ok: [localhost] => {
+    "list_of_cr_name": [
+        "datalineage-cr"
+    ]
+}
+
+TASK [utils : trigger pre apply-cr patching] ***********************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.016)       0:00:43.218 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.020)       0:00:43.239 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.017)       0:00:43.256 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.016)       0:00:43.273 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.016)       0:00:43.290 *****
+skipping: [localhost]
+
+TASK [utils : pre- apply-cr release patching (if any) for datalineage] *********
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.018)       0:00:43.309 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.143)       0:00:43.453 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.019)       0:00:43.472 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.018)       0:00:43.491 *****
+skipping: [localhost]
+
+TASK [utils : Reconcile storage_vendor selection] ******************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.017)       0:00:43.508 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/handle_storage_vendor.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.020)       0:00:43.528 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.061)       0:00:43.590 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.064)       0:00:43.655 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:52:59 +0000 (0:00:00.064)       0:00:43.719 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:53:00 +0000 (0:00:00.067)       0:00:43.787 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:53:00 +0000 (0:00:00.070)       0:00:43.857 *****
+skipping: [localhost]
+
+TASK [utils : applying multiple CRs] *******************************************
+Saturday 22 November 2025  12:53:00 +0000 (0:00:00.019)       0:00:43.877 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_cr.yml for localhost => (item=datalineage-cr)
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:53:00 +0000 (0:00:00.040)       0:00:43.917 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:53:00 +0000 (0:00:00.018)       0:00:43.935 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:53:00 +0000 (0:00:00.020)       0:00:43.956 *****
+skipping: [localhost]
+
+TASK [utils : print preview CR] ************************************************
+Saturday 22 November 2025  12:53:00 +0000 (0:00:00.019)       0:00:43.976 *****
+skipping: [localhost]
+
+TASK [utils : Reset has_digest_hotfix and has_tag_hotfix] **********************
+Saturday 22 November 2025  12:53:00 +0000 (0:00:00.020)       0:00:43.996 *****
+ok: [localhost]
+
+TASK [utils : Fetch current CR datalineage-cr] *********************************
+Saturday 22 November 2025  12:53:00 +0000 (0:00:00.070)       0:00:44.066 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:53:02 +0000 (0:00:01.746)       0:00:45.812 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:53:02 +0000 (0:00:00.060)       0:00:45.873 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:53:02 +0000 (0:00:00.061)       0:00:45.935 *****
+ok: [localhost] => {
+    "msg": "has_digest_hotfix is False; has_tag_hotfix is False"
+}
+
+TASK [utils : applying CR datalineage-cr for IBM Datalineage add-on in the cpd-services namespace] ***
+Saturday 22 November 2025  12:53:02 +0000 (0:00:00.095)       0:00:46.030 *****
+ok: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Saturday 22 November 2025  12:53:05 +0000 (0:00:03.045)       0:00:49.075 *****
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [utils : Append "datalineage" to the cr_applied_comps list] ***************
+Saturday 22 November 2025  12:53:06 +0000 (0:00:01.057)       0:00:50.133 *****
+ok: [localhost]
+
+TASK [utils : show all_crs_same_group for the control plane namespace] *********
+Saturday 22 November 2025  12:53:06 +0000 (0:00:00.058)       0:00:50.191 *****
+ok: [localhost] => {
+    "all_crs_same_group": [
+        {
+            "comp_name": "datalineage",
+            "cr_kind": "DataLineage",
+            "cr_name": "datalineage-cr"
+        }
+    ]
+}
+
+TASK [utils : Wait for multiple CR status to be ready in the control plane namespace] ***
+Saturday 22 November 2025  12:53:06 +0000 (0:00:00.015)       0:00:50.206 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/wait_for_cr.yml for localhost => (item={'comp_name': 'datalineage', 'cr_name': 'datalineage-cr', 'cr_kind': 'DataLineage'})
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:53:06 +0000 (0:00:00.068)       0:00:50.275 *****
+ok: [localhost]
+
+TASK [utils : check if CR status indicates completion for datalineage-cr in cpd-services, max retry 300 times 60s delay] ***
+Saturday 22 November 2025  12:53:06 +0000 (0:00:00.094)       0:00:50.369 *****
+Not ready yet - Retrying: check if CR status indicates completion for datalineage-cr in cpd-services, max retry 300 times 60s delay (300 Retries left)
+ok: [localhost]
+
+TASK [utils : trigger post apply-cr patching] **********************************
+Saturday 22 November 2025  12:54:09 +0000 (0:01:03.333)       0:01:53.702 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  12:54:09 +0000 (0:00:00.018)       0:01:53.721 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  12:54:09 +0000 (0:00:00.016)       0:01:53.737 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  12:54:09 +0000 (0:00:00.017)       0:01:53.754 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  12:54:09 +0000 (0:00:00.011)       0:01:53.766 *****
+skipping: [localhost]
+
+TASK [utils : post- apply-cr release patching (if any) for datalineage] ********
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.019)       0:01:53.786 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.145)       0:01:53.932 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.018)       0:01:53.950 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.019)       0:01:53.969 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.016)       0:01:53.986 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.059)       0:01:54.045 *****
+ok: [localhost]
+
+TASK [utils : Added into the Duration Lists] ***********************************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.060)       0:01:54.105 *****
+ok: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.055)       0:01:54.161 *****
+changed: [localhost]
+
+TASK [utils : Initialize all_crs_same_group for the tethered namespace] ********
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.166)       0:01:54.327 *****
+skipping: [localhost]
+
+TASK [utils : Applying multiple CRs in the tethered namespace if any] **********
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.016)       0:01:54.344 *****
+skipping: [localhost] => (item=datalineage)
+skipping: [localhost]
+
+TASK [utils : show all_crs_same_group for the tethered namespace] **************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.019)       0:01:54.364 *****
+skipping: [localhost]
+
+TASK [utils : Execute wait_for_cr task to wait for multiple CRs to be completed in the tethered namespace if any] ***
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.015)       0:01:54.379 *****
+skipping: [localhost] => (item={'comp_name': 'datalineage', 'cr_name': 'datalineage-cr', 'cr_kind': 'DataLineage'})
+skipping: [localhost]
+
+TASK [utils : Clean up all_crs_same_group] *************************************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.022)       0:01:54.401 *****
+ok: [localhost]
+
+TASK [utils : Display the components groups to apply in current install level] ***
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.012)       0:01:54.414 *****
+ok: [localhost] => {
+    "curr_install_level": [
+        [
+            "dv"
+        ]
+    ]
+}
+
+TASK [utils : Loop parallel groups to apply and wait for multiple CRs] *********
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.015)       0:01:54.430 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/multi_apply_cr_same_group.yml for localhost => (item=['dv'])
+
+TASK [utils : Display the components to apply in current group] ****************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.020)       0:01:54.450 *****
+ok: [localhost] => {
+    "curr_parallel_group": [
+        "dv"
+    ]
+}
+
+TASK [utils : Initialize all_crs_same_group for the control plane namespace] ***
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.016)       0:01:54.466 *****
+ok: [localhost]
+
+TASK [utils : For control plane namespace, loop components to apply multiple CRs that are in the same parallel group] ***
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.015)       0:01:54.482 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_cr_for_kind.yml for localhost => (item=dv)
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.070)       0:01:54.552 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.015)       0:01:54.567 *****
+skipping: [localhost]
+
+TASK [utils : fetch the DvService CR if it exists] *****************************
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.050)       0:01:54.618 *****
+skipping: [localhost]
+
+TASK [utils : Use default cr-name for component 'dv' and append default cr-name to all_crs_same_group] ***
+Saturday 22 November 2025  12:54:10 +0000 (0:00:00.019)       0:01:54.637 *****
+ok: [localhost]
+
+TASK [utils : display cr_name] *************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.164)       0:01:54.802 *****
+ok: [localhost] => {
+    "list_of_cr_name": [
+        "dv-service"
+    ]
+}
+
+TASK [utils : trigger pre apply-cr patching] ***********************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.015)       0:01:54.817 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.017)       0:01:54.835 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.019)       0:01:54.855 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.018)       0:01:54.874 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.014)       0:01:54.888 *****
+skipping: [localhost]
+
+TASK [utils : pre- apply-cr release patching (if any) for dv] ******************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.018)       0:01:54.907 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.145)       0:01:55.053 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.018)       0:01:55.071 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.018)       0:01:55.090 *****
+skipping: [localhost]
+
+TASK [utils : Reconcile storage_vendor selection] ******************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.016)       0:01:55.106 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/handle_storage_vendor.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.019)       0:01:55.125 *****
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.060)       0:01:55.185 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.060)       0:01:55.246 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.060)       0:01:55.306 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.061)       0:01:55.368 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.062)       0:01:55.430 *****
+skipping: [localhost]
+
+TASK [utils : applying multiple CRs] *******************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.016)       0:01:55.446 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/apply_cr.yml for localhost => (item=dv-service)
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.034)       0:01:55.481 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.014)       0:01:55.495 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.016)       0:01:55.512 *****
+skipping: [localhost]
+
+TASK [utils : print preview CR] ************************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.017)       0:01:55.529 *****
+skipping: [localhost]
+
+TASK [utils : Reset has_digest_hotfix and has_tag_hotfix] **********************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.017)       0:01:55.546 *****
+ok: [localhost]
+
+TASK [utils : Fetch current CR dv-service] *************************************
+Saturday 22 November 2025  12:54:11 +0000 (0:00:00.057)       0:01:55.604 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:13 +0000 (0:00:01.543)       0:01:57.148 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:13 +0000 (0:00:00.059)       0:01:57.208 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:54:13 +0000 (0:00:00.060)       0:01:57.268 *****
+ok: [localhost] => {
+    "msg": "has_digest_hotfix is False; has_tag_hotfix is False"
+}
+
+TASK [utils : applying CR dv-service for Data Virtualization in the cpd-services namespace] ***
+Saturday 22 November 2025  12:54:13 +0000 (0:00:00.092)       0:01:57.360 *****
+ok: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Saturday 22 November 2025  12:54:16 +0000 (0:00:02.851)       0:02:00.212 *****
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [utils : Append "dv" to the cr_applied_comps list] ************************
+Saturday 22 November 2025  12:54:17 +0000 (0:00:01.059)       0:02:01.272 *****
+ok: [localhost]
+
+TASK [utils : show all_crs_same_group for the control plane namespace] *********
+Saturday 22 November 2025  12:54:17 +0000 (0:00:00.057)       0:02:01.330 *****
+ok: [localhost] => {
+    "all_crs_same_group": [
+        {
+            "comp_name": "dv",
+            "cr_kind": "DvService",
+            "cr_name": "dv-service"
+        }
+    ]
+}
+
+TASK [utils : Wait for multiple CR status to be ready in the control plane namespace] ***
+Saturday 22 November 2025  12:54:17 +0000 (0:00:00.015)       0:02:01.346 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/wait_for_cr.yml for localhost => (item={'comp_name': 'dv', 'cr_name': 'dv-service', 'cr_kind': 'DvService'})
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:17 +0000 (0:00:00.068)       0:02:01.414 *****
+ok: [localhost]
+
+TASK [utils : check if CR status indicates completion for dv-service in cpd-services, max retry 125 times 60s delay] ***
+Saturday 22 November 2025  12:54:17 +0000 (0:00:00.095)       0:02:01.510 *****
+ok: [localhost]
+
+TASK [utils : trigger post apply-cr patching] **********************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:01.610)       0:02:03.120 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.015)       0:02:03.136 *****
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.017)       0:02:03.153 *****
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.017)       0:02:03.171 *****
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.012)       0:02:03.183 *****
+skipping: [localhost]
+
+TASK [utils : post- apply-cr release patching (if any) for dv] *****************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.017)       0:02:03.201 *****
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.142)       0:02:03.343 *****
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.018)       0:02:03.362 *****
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.018)       0:02:03.380 *****
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.016)       0:02:03.397 *****
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.062)       0:02:03.459 *****
+ok: [localhost]
+
+TASK [utils : Added into the Duration Lists] ***********************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.057)       0:02:03.517 *****
+ok: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.057)       0:02:03.575 *****
+changed: [localhost]
+
+TASK [utils : Initialize all_crs_same_group for the tethered namespace] ********
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.163)       0:02:03.738 *****
+skipping: [localhost]
+
+TASK [utils : Applying multiple CRs in the tethered namespace if any] **********
+Saturday 22 November 2025  12:54:19 +0000 (0:00:00.018)       0:02:03.757 *****
+skipping: [localhost] => (item=dv)
+skipping: [localhost]
+
+TASK [utils : show all_crs_same_group for the tethered namespace] **************
+Saturday 22 November 2025  12:54:20 +0000 (0:00:00.020)       0:02:03.777 *****
+skipping: [localhost]
+
+TASK [utils : Execute wait_for_cr task to wait for multiple CRs to be completed in the tethered namespace if any] ***
+Saturday 22 November 2025  12:54:20 +0000 (0:00:00.017)       0:02:03.795 *****
+skipping: [localhost] => (item={'comp_name': 'dv', 'cr_name': 'dv-service', 'cr_kind': 'DvService'})
+skipping: [localhost]
+
+TASK [utils : Clean up all_crs_same_group] *************************************
+Saturday 22 November 2025  12:54:20 +0000 (0:00:00.023)       0:02:03.819 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  12:54:20 +0000 (0:00:00.014)       0:02:03.833 *****
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=199  changed=17   unreachable=0    failed=0    skipped=201  rescued=0    ignored=0
+
+Saturday 22 November 2025  12:54:20 +0000 (0:00:00.012)       0:02:03.846 *****
+===============================================================================
+utils : check if CR status indicates completion for datalineage-cr in cpd-services, max retry 300 times 60s delay -- 63.33s
+utils : applying CR datalineage-cr for IBM Datalineage add-on in the cpd-services namespace --- 3.04s
+utils : applying CR ibmcpd-cr for Cloud Pak for Data Control Plane in the cpd-services namespace --- 2.92s
+utils : applying CR wkc-cr for Watson Knowledge Catalog add-on in the cpd-services namespace --- 2.87s
+utils : applying CR dv-service for Data Virtualization in the cpd-services namespace --- 2.85s
+utils : applying CR datastage for DataStage Enterprise in the cpd-services namespace --- 2.75s
+utils : create a configmap olm-utils-cm to save components versions ----- 2.44s
+utils : Fetch current CR wkc-cr ----------------------------------------- 1.98s
+utils : get cluster arch ------------------------------------------------ 1.93s
+utils : Fetch current CR datalineage-cr --------------------------------- 1.75s
+utils : check if CR status indicates completion for wkc-cr in cpd-services, max retry 300 times 60s delay --- 1.63s
+utils : check if CR status indicates completion for dv-service in cpd-services, max retry 125 times 60s delay --- 1.61s
+utils : check if CR status indicates completion for ibmcpd-cr in cpd-services, max retry 125 times 60s delay --- 1.55s
+utils : Fetch current CR dv-service ------------------------------------- 1.54s
+utils : Fetch current CR datastage -------------------------------------- 1.51s
+utils : Check if user have permission to access cpd-services ------------ 1.49s
+utils : check if CR status indicates completion for datastage in cpd-services, max retry 100 times 60s delay --- 1.44s
+utils : Fetch current CR ibmcpd-cr -------------------------------------- 1.28s
+utils : pre- apply-cr release patching (if any) for wkc ----------------- 1.14s
+utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state) --- 1.07s
+running pre-validation routines (if any) for post_apply_cr..
+Sat Nov 22 12:54:20 UTC 2025
+===== Running: post apply cr steps =====
+
+[INFO] Starting a CPD management server in the cpd-services project
+serviceaccount/cpd-mgmt-sa unchanged
+role.rbac.authorization.k8s.io/cpd-mgmt-role unchanged
+rolebinding.rbac.authorization.k8s.io/cpd-mgmt-rb unchanged
+deployment.apps/cpd-mgmt-server configured
+service/cpd-mgmt unchanged
+
+[INFO] Waiting for the cpd-mgmt-server deployment to be available.
+deployment.apps/cpd-mgmt-server condition met
+
+[✔] [SUCCESS] The cpd management server was successfully created in the cpd-services project
+Remove dpraservice CR..
+===== Completed: post apply cr steps =====
+Component List: ['ibm-licensing', 'scheduler', 'cpfs', 'cpd_platform', 'opencontent_opensearch', 'ccs', 'datastage_ent', 'db2u', 'ibm_redis_cp', 'dmc', 'dv', 'analyticsengine', 'opencontent_fdb', 'fdb_k8s', 'ibm_neo4j', 'datarefinery', 'wkc', 'datalineage', 'zen']
+Generate patcher role and rolebinding for component scheduler in namespace cpd-services.
+Role patcher-role-scheduler was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-scheduler was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-scheduler was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component cpfs in namespace cpd-services.
+Role patcher-role-cpfs was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-cpfs was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-cpfs was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component cpd_platform in namespace cpd-services.
+Role patcher-role-cpd_platform was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-cpd_platform was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-cpd_platform was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component opencontent_opensearch in namespace cpd-services.
+Role patcher-role-opencontent_opensearch was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-opencontent_opensearch was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-opencontent_opensearch was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component ccs in namespace cpd-services.
+Role patcher-role-ccs was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-ccs was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-ccs was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component datastage_ent in namespace cpd-services.
+Role patcher-role-datastage_ent was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-datastage_ent was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-datastage_ent was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component db2u in namespace cpd-services.
+Role patcher-role-db2u was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-db2u was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-db2u was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component ibm_redis_cp in namespace cpd-services.
+Role patcher-role-ibm_redis_cp was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-ibm_redis_cp was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-ibm_redis_cp was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component dmc in namespace cpd-services.
+Role patcher-role-dmc was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-dmc was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-dmc was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component dv in namespace cpd-services.
+Role patcher-role-dv was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-dv was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-dv was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component analyticsengine in namespace cpd-services.
+Role patcher-role-analyticsengine was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-analyticsengine was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-analyticsengine was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component opencontent_fdb in namespace cpd-services.
+Role patcher-role-opencontent_fdb was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-opencontent_fdb was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-opencontent_fdb was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component ibm_neo4j in namespace cpd-services.
+Role patcher-role-ibm_neo4j was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-ibm_neo4j was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-ibm_neo4j was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component datarefinery in namespace cpd-services.
+Role patcher-role-datarefinery was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-datarefinery was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-datarefinery was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component wkc in namespace cpd-services.
+Role patcher-role-wkc was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-wkc was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-wkc was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component datalineage in namespace cpd-services.
+Role patcher-role-datalineage was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-datalineage was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-datalineage was not found in cpd-services, creating...
+Generate patcher role and rolebinding for component zen in namespace cpd-services.
+Role patcher-role-zen was not found in namespace cpd-services, creating...
+Role binding zen-editor-patcher-rb-zen was not found in cpd-services, creating...
+Role binding zen-admin-patcher-rb-zen was not found in cpd-services, creating...
+[SUCCESS] gen_patcher_role script finished successfully.
+[SUCCESS] The duration of components was saved to '/mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work/comp_durations.csv'.
+
+
+PLAY [localhost] ***************************************************************
+
+TASK [Get current zenservice cr name] ******************************************
+Saturday 22 November 2025  12:55:38 +0000 (0:00:00.006)       0:00:00.006 *****
+changed: [localhost]
+
+TASK [Get current zenservice cr] ***********************************************
+Saturday 22 November 2025  12:55:39 +0000 (0:00:01.368)       0:00:01.375 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  12:55:41 +0000 (0:00:01.464)       0:00:02.839 *****
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  12:55:41 +0000 (0:00:00.009)       0:00:02.849 *****
+ok: [localhost] => {
+    "msg": "Running service catalog registration playbook"
+}
+
+TASK [include_vars] ************************************************************
+Saturday 22 November 2025  12:55:41 +0000 (0:00:00.016)       0:00:02.866 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  12:55:41 +0000 (0:00:00.024)       0:00:02.890 *****
+ok: [localhost] => {
+    "product_marketplace": {
+        "product_components": [
+            {
+                "components": [
+                    {
+                        "addon_id": "spark",
+                        "component_id": "analyticsengine"
+                    },
+                    {
+                        "addon_id": "lightbend",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "db2oltp",
+                        "component_id": "db2oltp"
+                    },
+                    {
+                        "addon_id": "vdp",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "analytics-zoo",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "data-replication",
+                        "component_id": "replication"
+                    },
+                    {
+                        "addon_id": "wkc-fact-sheet",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "palantir",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "prolifics",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "wkc-full",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "speech-to-text",
+                        "component_id": "watson_speech"
+                    },
+                    {
+                        "addon_id": "portworx",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "text-to-speech",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "hadoop",
+                        "component_id": "hee"
+                    },
+                    {
+                        "addon_id": "memsql",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "unreal-data",
+                        "component_id": "syntheticdata"
+                    },
+                    {
+                        "addon_id": "cognos-analytics-app",
+                        "component_id": "cognos_analytics"
+                    },
+                    {
+                        "addon_id": "datameer",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "dg",
+                        "component_id": "datagate_instance"
+                    },
+                    {
+                        "addon_id": "discovery",
+                        "component_id": "watson_discovery"
+                    },
+                    {
+                        "addon_id": "ikc_standard",
+                        "component_id": "ikc_standard"
+                    },
+                    {
+                        "addon_id": "do",
+                        "component_id": "dods"
+                    },
+                    {
+                        "addon_id": "figure",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "edb",
+                        "component_id": "edb_cp4d"
+                    },
+                    {
+                        "addon_id": "assistant",
+                        "component_id": "watson_assistant"
+                    },
+                    {
+                        "addon_id": "ikc_premium",
+                        "component_id": "ikc_premium"
+                    },
+                    {
+                        "addon_id": "tensorflow",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "rstudio",
+                        "component_id": "rstudio"
+                    },
+                    {
+                        "addon_id": "mongodb",
+                        "component_id": "mongodb"
+                    },
+                    {
+                        "addon_id": "mantaflow",
+                        "component_id": "mantaflow"
+                    },
+                    {
+                        "addon_id": "pytorch",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "watsonx-data",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "dv",
+                        "component_id": "dv"
+                    },
+                    {
+                        "addon_id": "distribution",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "db2wh",
+                        "component_id": "db2wh"
+                    },
+                    {
+                        "addon_id": "productmaster",
+                        "component_id": "productmaster_instance"
+                    },
+                    {
+                        "addon_id": "mdm",
+                        "component_id": "match360"
+                    },
+                    {
+                        "addon_id": "datastage",
+                        "component_id": "datastage_ent"
+                    },
+                    {
+                        "addon_id": "spss-modeler",
+                        "component_id": "spss"
+                    },
+                    {
+                        "addon_id": "cognos-dashboard",
+                        "component_id": "dashboard"
+                    },
+                    {
+                        "addon_id": "wand",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "bigsql",
+                        "component_id": "bigsql"
+                    },
+                    {
+                        "addon_id": "wml",
+                        "component_id": "wml"
+                    },
+                    {
+                        "addon_id": "data-privacy",
+                        "component_id": "dp"
+                    },
+                    {
+                        "addon_id": "senzing",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "pa",
+                        "component_id": "planning_analytics"
+                    },
+                    {
+                        "addon_id": "ws",
+                        "component_id": "ws"
+                    },
+                    {
+                        "addon_id": "netapp",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "cockroach",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "informix",
+                        "component_id": "informix_cp4d"
+                    },
+                    {
+                        "addon_id": "oa4erp",
+                        "component_id": null
+                    },
+                    {
+                        "addon_id": "rshaper",
+                        "component_id": "datarefinery"
+                    },
+                    {
+                        "addon_id": "dmc",
+                        "component_id": "dmc"
+                    },
+                    {
+                        "addon_id": "orchestrate",
+                        "component_id": "watsonx_orchestrate"
+                    },
+                    {
+                        "addon_id": "aios",
+                        "component_id": "openscale"
+                    }
+                ],
+                "product_id": "icp4data",
+                "type": "perspective"
+            },
+            {
+                "components": [
+                    {
+                        "addon_id": "watsonx_ai",
+                        "component_id": "watsonx_ai"
+                    },
+                    {
+                        "addon_id": "rshaper",
+                        "component_id": "datarefinery"
+                    },
+                    {
+                        "addon_id": "watsonx_governance",
+                        "component_id": "watsonx_governance"
+                    },
+                    {
+                        "addon_id": "ws",
+                        "component_id": "ws"
+                    },
+                    {
+                        "addon_id": "wml",
+                        "component_id": "wml"
+                    },
+                    {
+                        "addon_id": "watsonx_bi_assistant",
+                        "component_id": "watsonx_bi_assistant"
+                    },
+                    {
+                        "addon_id": "spark",
+                        "component_id": "analyticsengine"
+                    },
+                    {
+                        "addon_id": "watsonx_data",
+                        "component_id": "watsonx_data"
+                    },
+                    {
+                        "addon_id": "orchestrate",
+                        "component_id": "watsonx_orchestrate"
+                    },
+                    {
+                        "addon_id": "assistant",
+                        "component_id": "watson_assistant"
+                    }
+                ],
+                "product_id": "watsonx",
+                "type": "perspective"
+            },
+            {
+                "components": [
+                    {
+                        "addon_id": "rshaper",
+                        "component_id": "datarefinery"
+                    },
+                    {
+                        "addon_id": "watsonx_ai",
+                        "component_id": "watsonx_ai"
+                    },
+                    {
+                        "addon_id": "code-assistant-ansible",
+                        "component_id": "wca_ansible"
+                    },
+                    {
+                        "addon_id": "ws",
+                        "component_id": "ws"
+                    },
+                    {
+                        "addon_id": "wml",
+                        "component_id": "wml"
+                    },
+                    {
+                        "addon_id": "code-assistant-z",
+                        "component_id": "wca_z"
+                    },
+                    {
+                        "addon_id": "code-assistant",
+                        "component_id": "wca"
+                    }
+                ],
+                "product_id": "wca",
+                "type": "perspective"
+            },
+            {
+                "components": [
+                    {
+                        "addon_id": "dataproduct",
+                        "component_id": "dataproduct"
+                    },
+                    {
+                        "addon_id": "db2oltp",
+                        "component_id": "db2oltp"
+                    },
+                    {
+                        "addon_id": "rshaper",
+                        "component_id": "datarefinery"
+                    },
+                    {
+                        "addon_id": "spark",
+                        "component_id": "analyticsengine"
+                    },
+                    {
+                        "addon_id": "ikc_premium",
+                        "component_id": "ikc_premium"
+                    }
+                ],
+                "product_id": "dph",
+                "type": "perspective"
+            },
+            {
+                "components": [
+                    {
+                        "addon_id": "datastage",
+                        "component_id": "datastage_ent"
+                    },
+                    {
+                        "addon_id": "datastage",
+                        "component_id": "datastage_ent_plus"
+                    }
+                ],
+                "product_id": "data_integration",
+                "type": "bundle"
+            }
+        ],
+        "products": [
+            {
+                "name": "Cloud Pak for data",
+                "product_id": "icp4data"
+            },
+            {
+                "name": "watsonx",
+                "product_id": "watsonx"
+            },
+            {
+                "name": "watsonx Code Assistant",
+                "product_id": "wca"
+            },
+            {
+                "name": "Data Product Hub",
+                "product_id": "dph"
+            },
+            {
+                "name": "Data integration",
+                "product_id": "data_integration"
+            }
+        ]
+    }
+}
+
+TASK [set_fact] ****************************************************************
+Saturday 22 November 2025  12:55:41 +0000 (0:00:00.022)       0:00:02.913 *****
+ok: [localhost]
+
+TASK [set_fact] ****************************************************************
+Saturday 22 November 2025  12:55:41 +0000 (0:00:00.020)       0:00:02.933 *****
+ok: [localhost]
+
+TASK [Apply cpd-service-catalog-filter-metadata configmap] *********************
+Saturday 22 November 2025  12:55:41 +0000 (0:00:00.215)       0:00:03.149 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  12:55:43 +0000 (0:00:01.909)       0:00:05.058 *****
+ok: [localhost] => {
+    "msg": "cpd-service-catalog-filter-metadata configmap is created"
+}
+
+TASK [Get zen broker token] ****************************************************
+Saturday 22 November 2025  12:55:43 +0000 (0:00:00.019)       0:00:05.077 *****
+ok: [localhost]
+
+TASK [fail] ********************************************************************
+Saturday 22 November 2025  12:55:44 +0000 (0:00:01.402)       0:00:06.480 *****
+skipping: [localhost]
+
+TASK [set_fact] ****************************************************************
+Saturday 22 November 2025  12:55:44 +0000 (0:00:00.016)       0:00:06.496 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  12:55:44 +0000 (0:00:00.211)       0:00:06.708 *****
+ok: [localhost] => {
+    "msg": "zen broker token retrieved"
+}
+
+TASK [Get cpd route] ***********************************************************
+Saturday 22 November 2025  12:55:44 +0000 (0:00:00.016)       0:00:06.724 *****
+ok: [localhost]
+
+TASK [fail] ********************************************************************
+Saturday 22 November 2025  12:55:46 +0000 (0:00:01.422)       0:00:08.147 *****
+skipping: [localhost]
+
+TASK [set_fact] ****************************************************************
+Saturday 22 November 2025  12:55:46 +0000 (0:00:00.015)       0:00:08.163 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  12:55:46 +0000 (0:00:00.017)       0:00:08.180 *****
+ok: [localhost] => {
+    "msg": "CPD route retrieved"
+}
+
+TASK [Get zen jwt] *************************************************************
+Saturday 22 November 2025  12:55:46 +0000 (0:00:00.021)       0:00:08.202 *****
+ok: [localhost]
+
+TASK [Check zen token response] ************************************************
+Saturday 22 November 2025  12:55:47 +0000 (0:00:01.404)       0:00:09.606 *****
+skipping: [localhost]
+
+TASK [set_fact] ****************************************************************
+Saturday 22 November 2025  12:55:47 +0000 (0:00:00.016)       0:00:09.622 *****
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  12:55:47 +0000 (0:00:00.016)       0:00:09.639 *****
+ok: [localhost] => {
+    "msg": "zen jwt retrieved"
+}
+
+TASK [Call service catalogs product api] ***************************************
+Saturday 22 November 2025  12:55:47 +0000 (0:00:00.016)       0:00:09.655 *****
+ok: [localhost]
+
+TASK [fail] ********************************************************************
+Saturday 22 November 2025  12:55:49 +0000 (0:00:01.854)       0:00:11.510 *****
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  12:55:49 +0000 (0:00:00.018)       0:00:11.529 *****
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  12:55:49 +0000 (0:00:00.017)       0:00:11.546 *****
+ok: [localhost] => {
+    "msg": "Service catalog products registered successfully"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=20   changed=1    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0
+
+Saturday 22 November 2025  12:55:49 +0000 (0:00:00.018)       0:00:11.565 *****
+===============================================================================
+Apply cpd-service-catalog-filter-metadata configmap --------------------- 1.91s
+Call service catalogs product api --------------------------------------- 1.85s
+Get current zenservice cr ----------------------------------------------- 1.46s
+Get cpd route ----------------------------------------------------------- 1.42s
+Get zen jwt ------------------------------------------------------------- 1.40s
+Get zen broker token ---------------------------------------------------- 1.40s
+Get current zenservice cr name ------------------------------------------ 1.37s
+set_fact ---------------------------------------------------------------- 0.22s
+set_fact ---------------------------------------------------------------- 0.21s
+include_vars ------------------------------------------------------------ 0.02s
+debug ------------------------------------------------------------------- 0.02s
+debug ------------------------------------------------------------------- 0.02s
+set_fact ---------------------------------------------------------------- 0.02s
+debug ------------------------------------------------------------------- 0.02s
+debug ------------------------------------------------------------------- 0.02s
+fail -------------------------------------------------------------------- 0.02s
+debug ------------------------------------------------------------------- 0.02s
+set_fact ---------------------------------------------------------------- 0.02s
+debug ------------------------------------------------------------------- 0.02s
+debug ------------------------------------------------------------------- 0.02s
+[SUCCESS] 2025-11-22T19:55:49.831613Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T19:55:49.831644Z The apply-cr command ran successfully.

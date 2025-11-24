@@ -1,0 +1,24 @@
+INFO[0000] health                                        event=Information info="Creating directory /mnt/cpd/cpd-cli-workspace/Health/Nodes/csv" trace=e47a2559-2a7b-4832-a3f9-4234de7668ec
+[INFO] 2025-11-22T04:09:24.546313Z Creating directory /mnt/cpd/cpd-cli-workspace/Health/Nodes/csv
+
+
+############################################################################
+
+                               NODE RESOURCES
+
+############################################################################
+
+
+Health Check Report
+
+
+Node Healthcheck
+Checks if nodes are ready and not under pressure
+[SUCCESS...]
+
+
+Node Resources Healthcheck
+Checks if node resource usage is within thresholds
+[SUCCESS...]
+
+Nodes healthcheck info gathered successfully!

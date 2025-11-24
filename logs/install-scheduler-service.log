@@ -1,0 +1,795 @@
+[INFO] 2025-11-22T03:14:14.625333Z Checking architecture: amd64
+[INFO] 2025-11-22T03:14:14.625356Z Checking podman or docker
+[INFO] 2025-11-22T03:14:14.719444Z Dockerexe: docker
+[INFO] 2025-11-22T03:14:14.719468Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T03:14:14.754264Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T03:14:14.768092Z Processing subcommand apply-scheduler
+[INFO] 2025-11-22T03:14:14.768118Z Run command: docker exec -it olm-utils-play-v3 apply-scheduler --release=5.2.2 --license_acceptance=true --scheduler_ns=ibm-cpd-scheduler
+[INFO] The scheduling service will be installed in the ibm-cpd-scheduler project.
+
+[WARNING]: While constructing a mapping from /opt/ansible/ansible-
+play/scheduler-playbook.yml, line 43, column 13, found a duplicate dict key
+(case_resource_yml). Using last defined value only.
+[WARNING]: While constructing a mapping from /opt/ansible/ansible-
+play/scheduler-playbook.yml, line 43, column 13, found a duplicate dict key
+(case_resource_image). Using last defined value only.
+
+PLAY [localhost] ***************************************************************
+
+TASK [include_role : utils] ****************************************************
+Friday 21 November 2025  20:14:17 +0000 (0:00:00.008)       0:00:00.008 *******
+included: utils for localhost
+
+TASK [utils : Get default variables defined in global.yml] *********************
+Friday 21 November 2025  20:14:17 +0000 (0:00:00.021)       0:00:00.030 *******
+ok: [localhost]
+
+TASK [utils : Get component metadata defined in apply-scheduler-20:14:14.yaml] ***
+Friday 21 November 2025  20:14:17 +0000 (0:00:00.050)       0:00:00.081 *******
+ok: [localhost]
+
+TASK [utils : show parsed components list, it should not include cpfs, scheduler, ibm-cert-manager, ibm-licensing, ibm_events_operator, ibm_swhcc] ***
+Friday 21 November 2025  20:14:18 +0000 (0:00:00.120)       0:00:00.201 *******
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  20:14:18 +0000 (0:00:00.017)       0:00:00.218 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:18 +0000 (0:00:00.016)       0:00:00.235 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:18 +0000 (0:00:00.014)       0:00:00.249 *******
+skipping: [localhost]
+
+TASK [utils : check openshift cluster status] **********************************
+Friday 21 November 2025  20:14:18 +0000 (0:00:00.016)       0:00:00.265 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_cluster_healthy.yml for localhost
+
+TASK [utils : checking ocp cluster connection status] **************************
+Friday 21 November 2025  20:14:18 +0000 (0:00:00.015)       0:00:00.281 *******
+changed: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  20:14:19 +0000 (0:00:01.321)       0:00:01.602 *******
+skipping: [localhost]
+
+TASK [utils : get cluster arch] ************************************************
+Friday 21 November 2025  20:14:19 +0000 (0:00:00.195)       0:00:01.798 *******
+[WARNING]: conditional statements should not include jinja2 templating
+delimiters such as {{ }} or {% %}. Found: {{ (kube_arch.stdout |
+from_json)['serverVersion'] is defined }}
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:21 +0000 (0:00:01.822)       0:00:03.621 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:21 +0000 (0:00:00.016)       0:00:03.637 *******
+ok: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Friday 21 November 2025  20:14:21 +0000 (0:00:00.016)       0:00:03.654 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:14:21 +0000 (0:00:00.015)       0:00:03.669 *******
+skipping: [localhost]
+
+TASK [utils : Print trace information] *****************************************
+Friday 21 November 2025  20:14:21 +0000 (0:00:00.010)       0:00:03.680 *******
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview sh script] *****************
+Friday 21 November 2025  20:14:22 +0000 (0:00:00.592)       0:00:04.272 *******
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview yaml file] *****************
+Friday 21 November 2025  20:14:22 +0000 (0:00:00.012)       0:00:04.284 *******
+skipping: [localhost]
+
+TASK [utils : Check status of namespace ibm-cpd-scheduler] *********************
+Friday 21 November 2025  20:14:22 +0000 (0:00:00.017)       0:00:04.302 *******
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  20:14:23 +0000 (0:00:01.490)       0:00:05.792 *******
+skipping: [localhost]
+
+TASK [utils : Create cpd operator namespace if not present ibm-cpd-scheduler] ***
+Friday 21 November 2025  20:14:23 +0000 (0:00:00.191)       0:00:05.983 *******
+changed: [localhost]
+
+TASK [utils : Create operator group for ibm-cpd-scheduler namespace] ***********
+Friday 21 November 2025  20:14:26 +0000 (0:00:02.196)       0:00:08.179 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/ensure_og.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:26 +0000 (0:00:00.240)       0:00:08.420 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:26 +0000 (0:00:00.224)       0:00:08.644 *******
+skipping: [localhost]
+
+TASK [utils : check existing operator group in ibm-cpd-scheduler namespace] ****
+Friday 21 November 2025  20:14:26 +0000 (0:00:00.255)       0:00:08.900 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:46 +0000 (0:00:19.967)       0:00:28.867 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:46 +0000 (0:00:00.216)       0:00:29.084 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:47 +0000 (0:00:00.235)       0:00:29.320 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:47 +0000 (0:00:00.234)       0:00:29.554 *******
+skipping: [localhost]
+
+TASK [utils : print preview operator group] ************************************
+Friday 21 November 2025  20:14:47 +0000 (0:00:00.204)       0:00:29.759 *******
+skipping: [localhost]
+
+TASK [utils : create operator group for CPFS namespace if not present ibm-cpd-scheduler] ***
+Friday 21 November 2025  20:14:47 +0000 (0:00:00.206)       0:00:29.965 *******
+changed: [localhost]
+
+TASK [remove any existing generated preview sh script] *************************
+Friday 21 November 2025  20:14:50 +0000 (0:00:02.376)       0:00:32.341 *******
+skipping: [localhost]
+
+TASK [Check for license acceptance] ********************************************
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.010)       0:00:32.352 *******
+skipping: [localhost]
+
+TASK [download case for 'scheduler: ibm-cpd-scheduling, 1.53.0] ****************
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.215)       0:00:32.568 *******
+included: utils for localhost
+
+TASK [utils : Create offline directory for scheduler if it does not exist] *****
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.038)       0:00:32.606 *******
+ok: [localhost]
+
+TASK [utils : initialize variables] ********************************************
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.175)       0:00:32.782 *******
+ok: [localhost]
+
+TASK [utils : fail if case_repository_locations is not defined] ****************
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.086)       0:00:32.868 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.014)       0:00:32.883 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.015)       0:00:32.898 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.011)       0:00:32.909 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.011)       0:00:32.921 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.011)       0:00:32.933 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.012)       0:00:32.946 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.056)       0:00:33.002 *******
+ok: [localhost]
+
+TASK [utils : check if case package: ibm-cpd-scheduling 1.53.0 was already downloaded and processed] ***
+Friday 21 November 2025  20:14:50 +0000 (0:00:00.088)       0:00:33.090 *******
+[WARNING]: Skipped '/tmp/work/offline/5.2.2/.ibm-pak/data/cases/ibm-cpd-
+scheduling/1.53.0' path due to this access issue:
+'/tmp/work/offline/5.2.2/.ibm-pak/data/cases/ibm-cpd-scheduling/1.53.0' is not
+a directory
+ok: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.232)       0:00:33.322 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.015)       0:00:33.338 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.016)       0:00:33.354 *******
+ok: [localhost]
+
+TASK [utils : Configure case source] *******************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.114)       0:00:33.468 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.021)       0:00:33.490 *******
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.017)       0:00:33.507 *******
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.017)       0:00:33.524 *******
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.019)       0:00:33.544 *******
+skipping: [localhost]
+
+TASK [utils : The following command tells the ibm-pak command which repository to download the CASE packages from. If you run the command manually, wait for command to return one of the following messages before proceeding: * existing repository case_source updated * new repository case_source created] ***
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.017)       0:00:33.562 *******
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.291)       0:00:33.854 *******
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.017)       0:00:33.871 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.017)       0:00:33.889 *******
+skipping: [localhost]
+
+TASK [utils : Download case package if not already present if not preview] *****
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.019)       0:00:33.908 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.020)       0:00:33.929 *******
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.016)       0:00:33.946 *******
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.017)       0:00:33.964 *******
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.018)       0:00:33.982 *******
+skipping: [localhost]
+
+TASK [utils : The following command will download the following CASE package: ibm-cpd-scheduling 1.53.0. If you download the CASE package manually, wait for the download to complete before proceeding.] ***
+Friday 21 November 2025  20:14:51 +0000 (0:00:00.084)       0:00:34.066 *******
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  20:14:55 +0000 (0:00:03.959)       0:00:38.025 *******
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  20:14:55 +0000 (0:00:00.059)       0:00:38.085 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:14:55 +0000 (0:00:00.084)       0:00:38.169 *******
+skipping: [localhost]
+
+TASK [utils : Case download print preview] *************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.020)       0:00:38.190 *******
+skipping: [localhost]
+
+TASK [utils : stat] ************************************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.018)       0:00:38.208 *******
+ok: [localhost]
+
+TASK [utils : Rename the case version folder] **********************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.166)       0:00:38.375 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.023)       0:00:38.398 *******
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.020)       0:00:38.419 *******
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.018)       0:00:38.438 *******
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.018)       0:00:38.456 *******
+skipping: [localhost]
+
+TASK [utils : The following command will move the CASE package to the appropriate directory on the client workstation.] ***
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.018)       0:00:38.475 *******
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.202)       0:00:38.677 *******
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.017)       0:00:38.695 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.018)       0:00:38.713 *******
+skipping: [localhost]
+
+TASK [utils : find] ************************************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.019)       0:00:38.733 *******
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.255)       0:00:38.989 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.011)       0:00:39.000 *******
+ok: [localhost]
+
+TASK [utils : Fix in case package : shell script permissions] ******************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.087)       0:00:39.088 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.021)       0:00:39.110 *******
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.015)       0:00:39.125 *******
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.015)       0:00:39.141 *******
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.011)       0:00:39.152 *******
+skipping: [localhost]
+
+TASK [utils : The following command recursively sets the permissions on the files in the CASE package to 755] ***
+Friday 21 November 2025  20:14:56 +0000 (0:00:00.016)       0:00:39.169 *******
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.202)       0:00:39.372 *******
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.016)       0:00:39.388 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.016)       0:00:39.404 *******
+skipping: [localhost]
+
+TASK [Initialize variables in this scope] **************************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.015)       0:00:39.419 *******
+skipping: [localhost]
+
+TASK [Extract CASE] ************************************************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.009)       0:00:39.429 *******
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.011)       0:00:39.440 *******
+skipping: [localhost]
+
+TASK [Patch yaml files with desired namespace] *********************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.011)       0:00:39.452 *******
+skipping: [localhost] => (item=clusterrolebinding1.yaml)
+skipping: [localhost]
+
+TASK [Patch license file to indicate acceptance] *******************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.014)       0:00:39.467 *******
+skipping: [localhost]
+
+TASK [Create the Scheduling CRD, clusterroles and clusterrolebindings] *********
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.011)       0:00:39.478 *******
+skipping: [localhost] => (item=crds/scheduling.spectrumcomputing.ibm.com_scheduler_crd.yaml)
+skipping: [localhost] => (item=clusterrole.yaml)
+skipping: [localhost] => (item=clusterrolebinding1.yaml)
+skipping: [localhost] => (item=crds/scheduler.spectrumcomputing.ibm.com_mcschedulings.yaml)
+skipping: [localhost]
+
+TASK [Create the Scheduling CRD, clusterroles and clusterrolebindings] *********
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.017)       0:00:39.496 *******
+skipping: [localhost] => (item=crds/scheduling.spectrumcomputing.ibm.com_scheduler_crd.yaml)
+skipping: [localhost] => (item=clusterrole.yaml)
+skipping: [localhost] => (item=clusterrolebinding1.yaml)
+skipping: [localhost] => (item=crds/physicallocations.cluster.ibm-cpd-mcscheduler.ibm.com_physicallocations_crd.yaml)
+skipping: [localhost]
+
+TASK [Create the Scheduling other objects in the namespace] ********************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.018)       0:00:39.515 *******
+skipping: [localhost] => (item=service_account.yaml)
+skipping: [localhost] => (item=role.yaml)
+skipping: [localhost] => (item=role_binding.yaml)
+skipping: [localhost] => (item=operator.yaml)
+skipping: [localhost] => (item=scheduling.spectrumcomputing.ibm.com_v1_scheduler_cr.yaml)
+skipping: [localhost]
+
+TASK [Create the Scheduling other objects in the namespace] ********************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.019)       0:00:39.534 *******
+skipping: [localhost] => (item=ibm-cpd-scheduling-operator-cm.yaml)
+skipping: [localhost]
+
+TASK [preview apply of scheduler deployment in ibm-cpd-scheduler] **************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.014)       0:00:39.549 *******
+skipping: [localhost]
+
+TASK [Remove system-kube-scheduler crb] ****************************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.012)       0:00:39.562 *******
+skipping: [localhost]
+
+TASK [preview apply of scheduler operator configmap in ibm-cpd-scheduler] ******
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.012)       0:00:39.574 *******
+skipping: [localhost]
+
+TASK [Case install catalog for 'scheduler: ibm-cpd-scheduling, 1.53.0] *********
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.048)       0:00:39.623 *******
+included: utils for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.029)       0:00:39.653 *******
+ok: [localhost]
+
+TASK [utils : find] ************************************************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.159)       0:00:39.812 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.252)       0:00:40.065 *******
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.088)       0:00:40.154 *******
+skipping: [localhost]
+
+TASK [utils : generate catalog using ibm-pak] **********************************
+Friday 21 November 2025  20:14:57 +0000 (0:00:00.016)       0:00:40.171 *******
+changed: [localhost]
+
+TASK [utils : consolidate catalog sources created by ibm-pak] ******************
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.323)       0:00:40.494 *******
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.171)       0:00:40.665 *******
+ok: [localhost]
+
+TASK [utils : read in "ibm-cpd-scheduling/inventory/schedulerSetup/files/op-olm/catalog_source.yaml"] ***
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.098)       0:00:40.764 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.064)       0:00:40.828 *******
+skipping: [localhost]
+
+TASK [utils : Yaml for Catalog Source : ibm-cpd-scheduling-catalog] ************
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.092)       0:00:40.921 *******
+skipping: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.018)       0:00:40.939 *******
+skipping: [localhost]
+
+TASK [utils : install-catalog action] ******************************************
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.016)       0:00:40.956 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/exe_run.yml for localhost
+
+TASK [utils : checking if preview] *********************************************
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.019)       0:00:40.976 *******
+skipping: [localhost]
+
+TASK [utils : checking if yaml dry run case] ***********************************
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.018)       0:00:40.994 *******
+skipping: [localhost]
+
+TASK [utils :  check if must run ..] *******************************************
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.018)       0:00:41.012 *******
+ok: [localhost]
+
+TASK [utils :  if not to run..] ************************************************
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.020)       0:00:41.032 *******
+skipping: [localhost]
+
+TASK [utils : The following command installs or updates the ibm-cpd-scheduling-catalog catalog source. If you run the command manually, wait for the catalog pod to be ready before proceeding.] ***
+Friday 21 November 2025  20:14:58 +0000 (0:00:00.052)       0:00:41.084 *******
+changed: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  20:15:01 +0000 (0:00:02.151)       0:00:43.236 *******
+skipping: [localhost]
+
+TASK [utils : lineinfile] ******************************************************
+Friday 21 November 2025  20:15:01 +0000 (0:00:00.019)       0:00:43.255 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:15:01 +0000 (0:00:00.018)       0:00:43.273 *******
+skipping: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Friday 21 November 2025  20:15:01 +0000 (0:00:00.027)       0:00:43.301 *******
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [multiple catalog source check] *******************************************
+Friday 21 November 2025  20:15:02 +0000 (0:00:01.021)       0:00:44.322 *******
+included: utils for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:15:02 +0000 (0:00:00.031)       0:00:44.353 *******
+skipping: [localhost]
+
+TASK [utils : print preview check catalog cmd] *********************************
+Friday 21 November 2025  20:15:02 +0000 (0:00:00.017)       0:00:44.370 *******
+skipping: [localhost]
+
+TASK [utils : Confirm existence of Catalog Source object "ibm-cpd-scheduling-catalog" in namespace "ibm-cpd-scheduler"] ***
+Friday 21 November 2025  20:15:02 +0000 (0:00:00.056)       0:00:44.427 *******
+Not ready yet - Retrying: Confirm existence of Catalog Source object "ibm-cpd-scheduling-catalog" in namespace "ibm-cpd-scheduler" (30 Retries left)
+ok: [localhost]
+
+TASK [utils : Confirm the expect channel v1.53 is found in the packagemanifest ibm-cpd-scheduling-operator] ***
+Friday 21 November 2025  20:16:05 +0000 (0:01:03.351)       0:01:47.778 *******
+[INFO] Looking for channel v1.53 in the ibm-cpd-scheduling-operator package manifest in the ibm-cpd-scheduler project (namespace).
+[INFO] The following channels are listed in the ibm-cpd-scheduling-operator package manifest:
+- v1.53
+[INFO] 12 attempts remaining. The interval between attempts is 10 seconds.
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  20:16:41 +0000 (0:00:35.552)       0:02:23.331 *******
+skipping: [localhost]
+
+TASK [utils : setting custom cat src image for "ibm-cpd-scheduling" if applicable] ***
+Friday 21 November 2025  20:16:41 +0000 (0:00:00.092)       0:02:23.423 *******
+skipping: [localhost]
+
+TASK [cleanup top-level components: delete known existing subscriptions and CSVs if they exist] ***
+Friday 21 November 2025  20:16:41 +0000 (0:00:00.057)       0:02:23.481 *******
+included: utils for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:16:41 +0000 (0:00:00.023)       0:02:23.504 *******
+ok: [localhost]
+
+TASK [utils : find the csv prefix for ibm-cpd-scheduling-operator] *************
+Friday 21 November 2025  20:16:41 +0000 (0:00:00.094)       0:02:23.598 *******
+changed: [localhost]
+
+TASK [utils : try to find existing CSV names for package ibm-cpd-scheduling-operator with csv prefix ibm-cpd-scheduling-operator] ***
+Friday 21 November 2025  20:16:43 +0000 (0:00:01.589)       0:02:25.187 *******
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:16:45 +0000 (0:00:02.144)       0:02:27.332 *******
+ok: [localhost]
+
+TASK [utils : try to find existing subscription names by package ibm-cpd-scheduling-operator] ***
+Friday 21 November 2025  20:16:45 +0000 (0:00:00.094)       0:02:27.427 *******
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:16:47 +0000 (0:00:02.004)       0:02:29.431 *******
+ok: [localhost]
+
+TASK [utils : get the list of subs and csvs that does not have healthy status] ***
+Friday 21 November 2025  20:16:47 +0000 (0:00:00.059)       0:02:29.490 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:16:47 +0000 (0:00:00.055)       0:02:29.546 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:16:47 +0000 (0:00:00.059)       0:02:29.605 *******
+ok: [localhost] => {
+    "msg": "CSVs to delete are: []"
+}
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:16:47 +0000 (0:00:00.055)       0:02:29.660 *******
+ok: [localhost] => {
+    "msg": "Subscriptions to delete are: []"
+}
+
+TASK [utils : delete installedCSV] *********************************************
+Friday 21 November 2025  20:16:47 +0000 (0:00:00.056)       0:02:29.716 *******
+skipping: [localhost]
+
+TASK [utils : delete subscription] *********************************************
+Friday 21 November 2025  20:16:47 +0000 (0:00:00.017)       0:02:29.734 *******
+skipping: [localhost]
+
+TASK [Apply subscription for scheduler] ****************************************
+Friday 21 November 2025  20:16:47 +0000 (0:00:00.012)       0:02:29.747 *******
+included: utils for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:16:47 +0000 (0:00:00.028)       0:02:29.776 *******
+ok: [localhost]
+
+TASK [utils : check for an existing subscription for package ibm-cpd-scheduling-operator] ***
+Friday 21 November 2025  20:16:47 +0000 (0:00:00.091)       0:02:29.867 *******
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:16:49 +0000 (0:00:01.977)       0:02:31.844 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:16:49 +0000 (0:00:00.060)       0:02:31.905 *******
+skipping: [localhost]
+
+TASK [utils : print preview sub catalog cmd] ***********************************
+Friday 21 November 2025  20:16:49 +0000 (0:00:00.017)       0:02:31.923 *******
+skipping: [localhost]
+
+TASK [utils : Check Readiness of Catalog Source "ibm-cpd-scheduling-catalog" before creating the subscription] ***
+Friday 21 November 2025  20:16:49 +0000 (0:00:00.053)       0:02:31.976 *******
+ok: [localhost]
+
+TASK [utils : applying operator subscription ibm-cpd-scheduling-catalog-subscription with ibm-cpd-scheduling-catalog] ***
+Friday 21 November 2025  20:16:51 +0000 (0:00:01.436)       0:02:33.412 *******
+changed: [localhost]
+
+TASK [utils : Pause for sub to bind csv] ***************************************
+Friday 21 November 2025  20:16:53 +0000 (0:00:02.109)       0:02:35.521 *******
+Pausing for 30 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [utils : clear the var "curr_sub_name"] ***********************************
+Friday 21 November 2025  20:17:23 +0000 (0:00:30.022)       0:03:05.544 *******
+ok: [localhost]
+
+TASK [waiting for multiple CSVs to be ready] ***********************************
+Friday 21 November 2025  20:17:23 +0000 (0:00:00.018)       0:03:05.563 *******
+included: utils for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:17:23 +0000 (0:00:00.033)       0:03:05.597 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:17:23 +0000 (0:00:00.016)       0:03:05.613 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:17:23 +0000 (0:00:00.082)       0:03:05.696 *******
+ok: [localhost]
+
+TASK [utils : try to find existing subscription names by package ibm-cpd-scheduling-operator] ***
+Friday 21 November 2025  20:17:23 +0000 (0:00:00.089)       0:03:05.785 *******
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:17:26 +0000 (0:00:02.407)       0:03:08.193 *******
+ok: [localhost]
+
+TASK [utils : get installedCSV for Subscription: ibm-cpd-scheduling-catalog-subscription .v1.53.0] ***
+Friday 21 November 2025  20:17:26 +0000 (0:00:00.060)       0:03:08.253 *******
+ok: [localhost]
+
+TASK [utils : check if installedCSV: ibm-cpd-scheduling-operator.v1.53.0 'Succeeded' for Subscription: ibm-cpd-scheduling-catalog-subscription] ***
+Friday 21 November 2025  20:17:27 +0000 (0:00:01.431)       0:03:09.685 *******
+Not ready yet - Retrying: check if installedCSV: ibm-cpd-scheduling-operator.v1.53.0 'Succeeded' for Subscription: ibm-cpd-scheduling-catalog-subscription (80 Retries left)
+ok: [localhost]
+
+TASK [utils : confirm the Operator Deployment is ready for csv ibm-cpd-scheduling-operator.v1.53.0] ***
+Friday 21 November 2025  20:18:01 +0000 (0:00:33.682)       0:03:43.367 *******
+ok: [localhost]
+
+TASK [Apply Scheduling Service CR] *********************************************
+Friday 21 November 2025  20:18:21 +0000 (0:00:20.320)       0:04:03.688 *******
+included: utils for localhost
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:18:21 +0000 (0:00:00.022)       0:04:03.711 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:18:21 +0000 (0:00:00.014)       0:04:03.725 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:18:21 +0000 (0:00:00.019)       0:04:03.744 *******
+skipping: [localhost]
+
+TASK [utils : print preview CR] ************************************************
+Friday 21 November 2025  20:18:21 +0000 (0:00:00.016)       0:04:03.760 *******
+skipping: [localhost]
+
+TASK [utils : Reset has_digest_hotfix and has_tag_hotfix] **********************
+Friday 21 November 2025  20:18:21 +0000 (0:00:00.016)       0:04:03.776 *******
+ok: [localhost]
+
+TASK [utils : Fetch current CR ibm-cpd-scheduler] ******************************
+Friday 21 November 2025  20:18:21 +0000 (0:00:00.096)       0:04:03.872 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:18:23 +0000 (0:00:01.901)       0:04:05.774 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  20:18:23 +0000 (0:00:00.054)       0:04:05.828 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  20:18:23 +0000 (0:00:00.058)       0:04:05.886 *******
+ok: [localhost] => {
+    "msg": "has_digest_hotfix is False; has_tag_hotfix is False"
+}
+
+TASK [utils : applying CR ibm-cpd-scheduler for Scheduling Service in the ibm-cpd-scheduler namespace] ***
+Friday 21 November 2025  20:18:23 +0000 (0:00:00.118)       0:04:06.005 *******
+[WARNING]: unknown field "spec.registry"
+changed: [localhost]
+
+TASK [utils : Pause for "1" seconds to let OLM trigger changes (to avoid getting confused by existing state)] ***
+Friday 21 November 2025  20:18:26 +0000 (0:00:02.301)       0:04:08.307 *******
+Pausing for 1 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [utils : Append "scheduler" to the cr_applied_comps list] *****************
+Friday 21 November 2025  20:18:27 +0000 (0:00:01.058)       0:04:09.365 *******
+ok: [localhost]
+
+TASK [check if CR status indicates completion for ibm-cpd-scheduler in ibm-cpd-scheduler, max retry 75 times 60s delay] ***
+Friday 21 November 2025  20:18:27 +0000 (0:00:00.088)       0:04:09.453 *******
+Not ready yet - Retrying: check if CR status indicates completion for ibm-cpd-scheduler in ibm-cpd-scheduler, max retry 75 times 60s delay (75 Retries left)
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+Friday 21 November 2025  20:19:30 +0000 (0:01:03.347)       0:05:12.801 *******
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=86   changed=18   unreachable=0    failed=0    skipped=91   rescued=0    ignored=0
+
+Friday 21 November 2025  20:19:30 +0000 (0:00:00.010)       0:05:12.811 *******
+===============================================================================
+utils : Confirm existence of Catalog Source object "ibm-cpd-scheduling-catalog" in namespace "ibm-cpd-scheduler" -- 63.35s
+check if CR status indicates completion for ibm-cpd-scheduler in ibm-cpd-scheduler, max retry 75 times 60s delay -- 63.35s
+utils : Confirm the expect channel v1.53 is found in the packagemanifest ibm-cpd-scheduling-operator -- 35.55s
+utils : check if installedCSV: ibm-cpd-scheduling-operator.v1.53.0 'Succeeded' for Subscription: ibm-cpd-scheduling-catalog-subscription -- 33.68s
+utils : Pause for sub to bind csv -------------------------------------- 30.02s
+utils : confirm the Operator Deployment is ready for csv ibm-cpd-scheduling-operator.v1.53.0 -- 20.32s
+utils : check existing operator group in ibm-cpd-scheduler namespace --- 19.97s
+utils : The following command will download the following CASE package: ibm-cpd-scheduling 1.53.0. If you download the CASE package manually, wait for the download to complete before proceeding. --- 3.96s
+utils : try to find existing subscription names by package ibm-cpd-scheduling-operator --- 2.41s
+utils : create operator group for CPFS namespace if not present ibm-cpd-scheduler --- 2.38s
+utils : applying CR ibm-cpd-scheduler for Scheduling Service in the ibm-cpd-scheduler namespace --- 2.30s
+utils : Create cpd operator namespace if not present ibm-cpd-scheduler --- 2.20s
+utils : The following command installs or updates the ibm-cpd-scheduling-catalog catalog source. If you run the command manually, wait for the catalog pod to be ready before proceeding. --- 2.15s
+utils : try to find existing CSV names for package ibm-cpd-scheduling-operator with csv prefix ibm-cpd-scheduling-operator --- 2.14s
+utils : applying operator subscription ibm-cpd-scheduling-catalog-subscription with ibm-cpd-scheduling-catalog --- 2.11s
+utils : try to find existing subscription names by package ibm-cpd-scheduling-operator --- 2.00s
+utils : check for an existing subscription for package ibm-cpd-scheduling-operator --- 1.98s
+utils : Fetch current CR ibm-cpd-scheduler ------------------------------ 1.90s
+utils : get cluster arch ------------------------------------------------ 1.82s
+utils : find the csv prefix for ibm-cpd-scheduling-operator ------------- 1.59s
+[SUCCESS] 2025-11-22T03:19:30.758814Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T03:19:30.758876Z The apply-scheduler command ran successfully.

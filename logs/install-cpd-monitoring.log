@@ -1,0 +1,66 @@
+[INFO] 2025-11-22T14:10:35.512376Z Checking architecture: amd64
+[INFO] 2025-11-22T14:10:35.512483Z Checking podman or docker
+[INFO] 2025-11-22T14:10:35.563156Z Dockerexe: docker
+[INFO] 2025-11-22T14:10:35.563240Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T14:10:35.617769Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T14:10:35.650957Z Processing subcommand apply-privileged-monitoring-service
+[INFO] 2025-11-22T14:10:35.651048Z Run command: docker exec -it olm-utils-play-v3 apply-privileged-monitoring-service --privileged_service_ns=cpd-monitoring --cluster_components_ns=ibm-cpd-scheduler --cpd_operator_ns=cpd-operators --cpd_instance_ns=cpd-services
+--------------------------------------------------
+Privileged monitor service namespace: cpd-monitoring
+CPD Operators Namespace: cpd-operators
+CPD Control Plane Namespace: cpd-services
+Cluster Components Namespace: ibm-cpd-scheduler
+Extracted zen-watchdog image name: icr.io/cpopen/cpfs/zen-watchdog@sha256:64b24837884cf1da06bdeb9a0e88ae9dba3e2fcc966a5076c9e5588a728cf405
+Extracted zen-core image name: icr.io/cpopen/cpfs/zen-core@sha256:743aab8fc2b9aca6b21f98421cd1321819245d4b8e8651f348b48ab49f9214f8
+Processing ./singleton/00-certs/01-zen-watchdog-ops-service-ca-certificate.yaml
+Processing ./singleton/00-certs/00-zen-watchdog-ops-service-ss-issuer.yaml
+Processing ./singleton/00-certs/02-zen-watchdog-ops-service-tls-issuer.yaml
+Processing ./singleton/00-certs/03-zen-watchdog-ops-service-internal-tls-certificate.yaml
+Processing ./singleton/01-rbac/00-zen-watchdog-ops-service-sa.yaml
+Processing ./singleton/01-rbac/04-zen-watchdog-ops-service-role.yaml
+Processing ./singleton/01-rbac/01-zen-watchdog-ops-service-clusterrole.yaml
+Processing ./singleton/01-rbac/03-zen-watchdog-ops-service-crb.yaml
+Processing ./singleton/01-rbac/02-zen-watchdog-ops-service-view-clusterrole.yaml
+Processing ./singleton/01-rbac/05-zen-watchdog-ops-service-rb.yaml
+Processing ./singleton/02-deployment/01-zen-watchdog-ops-service-deploy.yaml
+Processing ./singleton/02-deployment/02-zen-watchdog-ops-service-svc.yaml
+Processing ./singleton/02-deployment/00-zen-watchdog-ops-service-ds.yaml
+Processing ./instances/01-rbac/00-zen-watchdog-ops-service-cpdinstance-rb.yaml
+Processing ./instances/01-rbac/02-zen-watchdog-ops-service-cpdops-exec-role.yaml
+Processing ./instances/01-rbac/01-zen-watchdog-ops-service-cpdops-rb.yaml
+Processing ./instances/01-rbac/03-zen-watchdog-ops-service-cpdops-exec-rb.yaml
+Processing ./instances/01-rbac/05-zen-watchdog-ops-service-view-rb-cpd-services.yaml
+Processing ./instances/02-deployment/00-zen-watchdog-ops-service-control-plane-configmap.yaml
+Processing ./instances/02-deployment/01-zen-watchdog-ops-service-control-plane-secret.yaml
+--------------------------------------------------
+Applying resources for the privileged monitor service in namespace=cpd-monitoring, ops namespace=cpd-operators, control plane namespace=cpd-services, tethered namespaces=, operator namespaces=ibm-cpd-scheduler
+rolebinding.rbac.authorization.k8s.io/zen-watchdog-ops-service-cpdinstance-rb unchanged
+rolebinding.rbac.authorization.k8s.io/zen-watchdog-ops-service-cpdops-rb unchanged
+role.rbac.authorization.k8s.io/zen-watchdog-ops-service-cpdops-exec-role unchanged
+rolebinding.rbac.authorization.k8s.io/zen-watchdog-ops-service-cpdops-exec-rb unchanged
+rolebinding.rbac.authorization.k8s.io/zen-watchdog-cluster-component-view-rb-cpd-services unchanged
+configmap/zen-watchdog-ops-service-control-plane-configmap unchanged
+secret/zen-watchdog-ops-service-control-plane-secret configured
+issuer.cert-manager.io/zen-watchdog-ops-service-ss-issuer created
+certificate.cert-manager.io/zen-watchdog-ops-service-ca-certificate created
+issuer.cert-manager.io/zen-watchdog-ops-service-tls-issuer created
+certificate.cert-manager.io/zen-watchdog-ops-internal-tls-certificate created
+serviceaccount/zen-watchdog-ops-service-sa created
+clusterrole.rbac.authorization.k8s.io/zen-watchdog-ops-service-cpd-monitoring-clusterrole unchanged
+clusterrole.rbac.authorization.k8s.io/zen-watchdog-ops-service-cpd-monitoring-view-clusterrole unchanged
+clusterrolebinding.rbac.authorization.k8s.io/zen-watchdog-ops-service-cpd-monitoring-crb unchanged
+role.rbac.authorization.k8s.io/zen-watchdog-ops-service-role created
+rolebinding.rbac.authorization.k8s.io/zen-watchdog-ops-service-rb created
+daemonset.apps/zen-watchdog-ops-service-ds created
+deployment.apps/zen-watchdog-ops-service created
+service/zen-watchdog-ops-service-svc created
+Creating configmap zen-watchdog-ops-service-configmap in namespace cpd-monitoring
+configmap/zen-watchdog-ops-service-configmap created
+configmap/zen-watchdog-ops-service-configmap labeled
+Patching zen-watchdog-ops-service-configmap in namespace=cpd-monitoring with key cpd-services
+configmap/zen-watchdog-ops-service-configmap patched
+Restarting zen-watchdog pod in namespace cpd-services
+pod "zen-watchdog-7c9db4c8b7-mcfgc" deleted
+--------------------------------------------------
+[SUCCESS] 2025-11-22T14:11:17.504973Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T14:11:17.505104Z The apply-privileged-monitoring-service command ran successfully.

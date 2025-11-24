@@ -1,0 +1,100 @@
+[INFO] 2025-11-22T14:41:17.254851Z Checking architecture: amd64
+[INFO] 2025-11-22T14:41:17.255121Z Checking podman or docker
+[INFO] 2025-11-22T14:41:17.457258Z Dockerexe: docker
+[INFO] 2025-11-22T14:41:17.457332Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T14:41:17.634464Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T14:41:17.648584Z Processing subcommand apply-entitlement
+[INFO] 2025-11-22T14:41:17.648645Z Run command: docker exec -it olm-utils-play-v3 apply-entitlement --cpd_instance_ns=cpd-services --entitlement=cpd-enterprise --production=true
+[INFO] Applying the cpd-enterprise entitlement.
+--------------------------------------------------
+CPD Instance Namespace: cpd-services
+Instance Id: a6ef6b2a-77dc-4cb5-bf7a-697a78ebfdf1
+Environment: Production
+Entitlement: cpd-enterprise
+[INFO] Creating or updating the IBMLicensingDefinition custom resource in the cpd-services project.
+ibmlicensingdefinition.operator.ibm.com/addonidaios created
+ibmlicensingdefinition.operator.ibm.com/addonidbigsql created
+ibmlicensingdefinition.operator.ibm.com/addonidcanvasbase created
+ibmlicensingdefinition.operator.ibm.com/addonidccs created
+ibmlicensingdefinition.operator.ibm.com/addonidcognosdashboard created
+ibmlicensingdefinition.operator.ibm.com/addonidcpopen created
+ibmlicensingdefinition.operator.ibm.com/addoniddataprivacy created
+ibmlicensingdefinition.operator.ibm.com/addoniddatabases created
+ibmlicensingdefinition.operator.ibm.com/addoniddb2oltp created
+ibmlicensingdefinition.operator.ibm.com/addoniddb2wh created
+ibmlicensingdefinition.operator.ibm.com/addoniddg created
+ibmlicensingdefinition.operator.ibm.com/addoniddmc created
+ibmlicensingdefinition.operator.ibm.com/addoniddo created
+ibmlicensingdefinition.operator.ibm.com/addoniddv created
+ibmlicensingdefinition.operator.ibm.com/addonidhadoop created
+ibmlicensingdefinition.operator.ibm.com/addonidmantaflow created
+ibmlicensingdefinition.operator.ibm.com/addonidmdm created
+ibmlicensingdefinition.operator.ibm.com/addonidpostgresql created
+ibmlicensingdefinition.operator.ibm.com/addonidrshaper created
+ibmlicensingdefinition.operator.ibm.com/addonidrstudio created
+ibmlicensingdefinition.operator.ibm.com/addonidspark created
+ibmlicensingdefinition.operator.ibm.com/addonidspssmodeler created
+ibmlicensingdefinition.operator.ibm.com/addonidwkc created
+ibmlicensingdefinition.operator.ibm.com/addonidwkcfactsheet created
+ibmlicensingdefinition.operator.ibm.com/addonidwml created
+ibmlicensingdefinition.operator.ibm.com/addonidws created
+ibmlicensingdefinition.operator.ibm.com/addonidwspipelines created
+ibmlicensingdefinition.operator.ibm.com/addonidvolumes created
+--------------------------------------------------
+[INFO] Status of pods running in cpd-services
+Now using project "cpd-services" on server "xxxxxxx".
+addOnId                                 Pod                                                  Node      Status                CreationTimeStamp
+cpd-config-ac-webhook-667679977c-wpdmq  worker-4                                             Running   2025-11-22T07:18:01Z
+cpfs                                    common-service-db-1                                  worker-4  Running               2025-11-22T06:15:19Z
+cpfs                                    common-service-db-2                                  worker-3  Running               2025-11-22T06:16:54Z
+cpfs                                    common-web-ui-6b845477db-kf7cc                       worker-1  Running               2025-11-22T06:14:48Z
+cpfs                                    ibm-im-db-migration-4zfkh                            worker-4  Succeeded             2025-11-22T06:18:39Z
+cpfs                                    oidc-client-registration-jp4gl                       worker-4  Succeeded             2025-11-22T06:28:08Z
+cpfs                                    platform-auth-service-9f4458f89-zk9sg                worker-1  Running               2025-11-22T06:28:03Z
+cpfs                                    platform-identity-management-66dc85878d-gdbl8        worker-3  Running               2025-11-22T06:28:03Z
+cpfs                                    platform-identity-provider-7cd465d958-j9nlw          worker-2  Running               2025-11-22T06:28:03Z
+zen-lite                                cpd-mgmt-server-54885d6cdc-3b0ek                     worker-2  Running               2025-11-22T07:04:31Z
+zen-lite                                create-secrets-job-fl5d4                             worker-4  Succeeded             2025-11-22T06:15:26Z
+zen-lite                                diagnostics-cronjob-29396620-js98k                   worker-4  Succeeded             2025-11-22T07:40:01Z
+zen-lite                                iam-config-job-mtddd                                 worker-3  Succeeded             2025-11-22T06:27:18Z
+zen-lite                                ibm-nginx-7f485fdf8c-59wpb                           worker-2  Running               2025-11-22T06:26:28Z
+zen-lite                                ibm-nginx-7f485fdf8c-hs9mh                           worker-3  Running               2025-11-22T06:26:27Z
+zen-lite                                ibm-nginx-tester-75c6748df-99knq                     worker-1  Running               2025-11-22T06:26:28Z
+zen-lite                                ibm-zen-vault-sdk-jwt-setup-job-869p5                worker-4  Succeeded             2025-11-22T06:21:28Z
+zen-lite                                rsi-webhook-deployment-757d4b48d-f2wr4               worker-2  Running               2025-11-22T06:24:59Z
+zen-lite                                rsi-webhook-deployment-757d4b48d-h6h7m               worker-3  Running               2025-11-22T06:24:59Z
+zen-lite                                usermgmt-7d6c9c9969-f7h8g                            worker-1  Running               2025-11-22T06:27:58Z
+zen-lite                                usermgmt-7d6c9c9969-qnqt7                            worker-2  Running               2025-11-22T06:27:58Z
+zen-lite                                usermgmt-ensure-tables-job-25jsk                     worker-2  Succeeded             2025-11-22T06:19:30Z
+zen-lite                                watchdog-alert-monitoring-cronjob-29396620-4t67m     worker-4  Succeeded             2025-11-22T07:40:02Z
+zen-lite                                watchdog-auditlog-scheduling-cronjob-29396620-mt76t  worker-4  Succeeded             2025-11-22T07:40:01Z
+zen-lite                                zen-audit-bd4bcf78f-nsz8l                            worker-2  Running               2025-11-22T06:22:16Z
+zen-lite                                zen-core-api-78bc5cf7f5-l5nmn                        worker-2  Running               2025-11-22T06:22:15Z
+zen-lite                                zen-core-api-78bc5cf7f5-ldzkb                        worker-1  Running               2025-11-22T06:22:15Z
+zen-lite                                zen-core-create-tables-job-qf2dz                     worker-4  Succeeded             2025-11-22T06:21:24Z
+zen-lite                                zen-core-f7cb5cb8c-25tnl                             worker-2  Running               2025-11-22T06:22:12Z
+zen-lite                                zen-core-f7cb5cb8c-snz4s                             worker-1  Running               2025-11-22T06:22:12Z
+zen-lite                                zen-core-pre-requisite-job-9q9gb                     worker-3  Succeeded             2025-11-22T06:23:54Z
+zen-lite                                zen-metastore-edb-1                                  worker-4  Running               2025-11-22T06:15:48Z
+zen-lite                                zen-metastore-edb-2                                  worker-2  Running               2025-11-22T06:16:52Z
+zen-lite                                zen-minio-0                                          worker-4  Running               2025-11-22T06:15:46Z
+zen-lite                                zen-minio-1                                          worker-2  Running               2025-11-22T06:15:46Z
+zen-lite                                zen-minio-2                                          worker-3  Running               2025-11-22T06:15:46Z
+zen-lite                                zen-minio-create-buckets-job-pv7hk                   worker-2  Succeeded             2025-11-22T06:21:03Z
+zen-lite                                zen-pre-requisite-job-vm8d5                          worker-3  Succeeded             2025-11-22T06:22:09Z
+zen-lite                                zen-remote-svc-inst-status-cron-job-29396610-4qwgl   worker-4  Succeeded             2025-11-22T07:30:00Z
+zen-lite                                zen-remote-svc-inst-status-cron-job-29396616-tghqb   worker-4  Succeeded             2025-11-22T07:36:00Z
+zen-lite                                zen-remote-svc-inst-status-cron-job-29396622-p7k2t   worker-4  Succeeded             2025-11-22T07:42:00Z
+zen-lite                                zen-rsi-evictor-cron-job-29396610-prb5g              worker-4  Succeeded             2025-11-22T07:30:00Z
+zen-lite                                zen-svc-inst-status-cron-job-29396612-72mn4          worker-4  Succeeded             2025-11-22T07:32:00Z
+zen-lite                                zen-svc-inst-status-cron-job-29396616-2jrvm          worker-4  Succeeded             2025-11-22T07:36:00Z
+zen-lite                                zen-svc-inst-status-cron-job-29396620-w5ppc          worker-4  Succeeded             2025-11-22T07:40:01Z
+zen-lite                                zen-watchdog-7c9db4c8b7-sq9n3                        worker-1  Running               2025-11-22T07:35:16Z
+zen-lite                                zen-watchdog-create-tables-job-ghb7r                 worker-3  Succeeded             2025-11-22T06:21:31Z
+zen-lite                                zen-watchdog-post-requisite-job-6mb6s                worker-3  Succeeded             2025-11-22T06:29:43Z
+zen-lite                                zen-watchdog-pre-requisite-job-mvpw5                 worker-3  Succeeded             2025-11-22T06:29:26Z
+zen-lite                                zen-watcher-545f648499-r6zfs                         worker-3  Running               2025-11-22T06:22:16Z
+--------------------------------------------------
+
+[SUCCESS] 2025-11-22T14:43:19.529243Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T14:43:19.529308Z The apply-entitlement command ran successfully

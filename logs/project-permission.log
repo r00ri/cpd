@@ -1,0 +1,365 @@
+`
+INFO[0000] manage(olm-utils)                             event=Information info="Checking podman or docker" trace=1264a476-0952-4654-bd79-c6c2249dbde0
+[INFO] 2025-11-22T06:52:06.003885Z Checking podman or docker
+INFO[0000] health                                        event=Information info="Dockerexe: docker" trace=1264a476-0952-4654-bd79-c6c2249dbde0
+[INFO] 2025-11-22T06:52:06.016232Z Dockerexe: docker
+
+PLAY [localhost] ***************************************************************
+
+TASK [ocp login using creds] ***************************************************
+skipping: [localhost]
+
+TASK [ocp login using token] ***************************************************
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+skipping: [localhost]
+
+TASK [Storage Readiness] *******************************************************
+included: storage-readiness for localhost
+
+TASK [storage-readiness : Create namespace ibm-storage-test if not present] ****
+An exception occurred during task execution. To see the full traceback, use -vvv. The error was: ansible_collections.kubernetes.core.plugins.module_utils.k8s.exceptions.CoreException: Could not create API client: Invalid kube-config file. No configuration found.
+fatal: [localhost]: FAILED! => {"changed": false, "msg": "Could not create API client: Invalid kube-config file. No configuration found."}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=1    changed=0    unreachable=0    failed=1    skipped=4    rescued=0    ignored=0
+
+[root@LNV-WORKSTATION cpd]# oc new-project ${PROJECT_CPD_INST_OPERATORS}
+Now using project "cpd-operators" on server "https://api.69209a8afd27fa57dbe30983.ocp.techzone.ibm.com:6443".
+
+You can add applications to this project with the 'new-app' command. For example, try:
+
+    oc new-app rails-postgresql-example
+
+to build a new example application in Ruby. Or use kubectl to deploy a simple Kubernetes application:
+
+    kubectl create deployment hello-node --image=registry.k8s.io/e2e-test-images/agnhost:2.43 -- /agnhost serve-hostname
+
+[root@LNV-WORKSTATION cpd]# oc new-project ${PROJECT_CPD_INST_OPERANDS}
+Now using project "cpd-services" on server "https://api.69209a8afd27fa57dbe30983.ocp.techzone.ibm.com:6443".
+
+You can add applications to this project with the 'new-app' command. For example, try:
+
+    oc new-app rails-postgresql-example
+
+to build a new example application in Ruby. Or use kubectl to deploy a simple Kubernetes application:
+
+    kubectl create deployment hello-node --image=registry.k8s.io/e2e-test-images/agnhost:2.43 -- /agnhost serve-hostname
+
+[root@LNV-WORKSTATION cpd]# cpd-cli manage authorize-instance-topology \
+--cpd_operator_ns=${PROJECT_CPD_INST_OPERATORS} \
+--cpd_instance_ns=${PROJECT_CPD_INST_OPERANDS}
+[INFO] 2025-11-22T06:59:39.177463Z Checking architecture: amd64
+[INFO] 2025-11-22T06:59:39.177502Z Checking podman or docker
+[INFO] 2025-11-22T06:59:39.193439Z Dockerexe: docker
+[INFO] 2025-11-22T06:59:39.193485Z User-specified workspace: /mnt/cpd
+[INFO] 2025-11-22T06:59:39.221756Z Container olm-utils-play-v3 is running already. Image: icr.io/cpopen/cpd/olm-utils-v3:latest
+[INFO] 2025-11-22T06:59:39.232082Z Processing subcommand authorize-instance-topology
+[INFO] 2025-11-22T06:59:39.232136Z Run command: docker exec -it olm-utils-play-v3 authorize-instance-topology --cpd_operator_ns=cpd-operators --cpd_instance_ns=cpd-services
+
+PLAY [localhost] ***************************************************************
+
+TASK [include_role : utils] ****************************************************
+Friday 21 November 2025  23:59:40 +0000 (0:00:00.009)       0:00:00.009 *******
+included: utils for localhost
+
+TASK [utils : Get default variables defined in global.yml] *********************
+Friday 21 November 2025  23:59:40 +0000 (0:00:00.024)       0:00:00.034 *******
+ok: [localhost]
+
+TASK [utils : Get component metadata defined in authorize-instance-topology-23:59:39.yaml] ***
+Friday 21 November 2025  23:59:40 +0000 (0:00:00.054)       0:00:00.088 *******
+ok: [localhost]
+
+TASK [utils : show parsed components list, it should not include cpfs, scheduler, ibm-cert-manager, ibm-licensing, ibm_events_operator, ibm_swhcc] ***
+Friday 21 November 2025  23:59:41 +0000 (0:00:00.141)       0:00:00.230 *******
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  23:59:41 +0000 (0:00:00.021)       0:00:00.252 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  23:59:41 +0000 (0:00:00.018)       0:00:00.270 *******
+skipping: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  23:59:41 +0000 (0:00:00.014)       0:00:00.285 *******
+skipping: [localhost]
+
+TASK [utils : check openshift cluster status] **********************************
+Friday 21 November 2025  23:59:41 +0000 (0:00:00.015)       0:00:00.300 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_cluster_healthy.yml for localhost
+
+TASK [utils : checking ocp cluster connection status] **************************
+Friday 21 November 2025  23:59:41 +0000 (0:00:00.015)       0:00:00.316 *******
+changed: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  23:59:42 +0000 (0:00:01.502)       0:00:01.818 *******
+skipping: [localhost]
+
+TASK [utils : get cluster arch] ************************************************
+Friday 21 November 2025  23:59:42 +0000 (0:00:00.190)       0:00:02.008 *******
+[WARNING]: conditional statements should not include jinja2 templating
+delimiters such as {{ }} or {% %}. Found: {{ (kube_arch.stdout |
+from_json)['serverVersion'] is defined }}
+changed: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  23:59:44 +0000 (0:00:01.630)       0:00:03.639 *******
+ok: [localhost]
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  23:59:44 +0000 (0:00:00.016)       0:00:03.656 *******
+ok: [localhost]
+
+TASK [utils : include_tasks] ***************************************************
+Friday 21 November 2025  23:59:44 +0000 (0:00:00.018)       0:00:03.674 *******
+skipping: [localhost]
+
+TASK [utils : debug] ***********************************************************
+Friday 21 November 2025  23:59:44 +0000 (0:00:00.015)       0:00:03.690 *******
+skipping: [localhost]
+
+TASK [utils : Print trace information] *****************************************
+Friday 21 November 2025  23:59:44 +0000 (0:00:00.011)       0:00:03.701 *******
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview sh script] *****************
+Friday 21 November 2025  23:59:45 +0000 (0:00:00.548)       0:00:04.250 *******
+skipping: [localhost]
+
+TASK [utils : remove any existing generated preview yaml file] *****************
+Friday 21 November 2025  23:59:45 +0000 (0:00:00.012)       0:00:04.262 *******
+skipping: [localhost]
+
+TASK [utils : Check status of namespace cpd-operators] *************************
+Friday 21 November 2025  23:59:45 +0000 (0:00:00.018)       0:00:04.281 *******
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  23:59:45 +0000 (0:00:00.015)       0:00:04.296 *******
+skipping: [localhost]
+
+TASK [utils : Create cpd operator namespace if not present cpd-operators] ******
+Friday 21 November 2025  23:59:45 +0000 (0:00:00.019)       0:00:04.315 *******
+skipping: [localhost]
+
+TASK [utils : Create operator group for cpd-operators namespace] ***************
+Friday 21 November 2025  23:59:45 +0000 (0:00:00.017)       0:00:04.333 *******
+skipping: [localhost]
+
+TASK [include_role : utils] ****************************************************
+Friday 21 November 2025  23:59:45 +0000 (0:00:00.017)       0:00:04.351 *******
+[WARNING]: Found variable using reserved name: namespace
+included: utils for localhost
+
+TASK [utils : check commonservice cr] ******************************************
+Friday 21 November 2025  23:59:45 +0000 (0:00:00.021)       0:00:04.372 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/check_commonservice_cr.yml for localhost
+
+TASK [utils : get commonservice CR in namespace cpd-operators] *****************
+Friday 21 November 2025  23:59:45 +0000 (0:00:00.017)       0:00:04.390 *******
+ok: [localhost]
+
+TASK [utils : get the operatorNamespace and serviceNamespace variable from commonservice CR] ***
+Friday 21 November 2025  23:59:48 +0000 (0:00:03.671)       0:00:08.061 *******
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  23:59:49 +0000 (0:00:00.175)       0:00:08.237 *******
+skipping: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  23:59:49 +0000 (0:00:00.177)       0:00:08.414 *******
+skipping: [localhost]
+
+TASK [utils : authorize cpd_operator_ns cpd-operators to the primary cpd_operator_ns cpd-operators] ***
+Friday 21 November 2025  23:59:49 +0000 (0:00:00.190)       0:00:08.605 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/authorize_ns.yml for localhost
+
+TASK [utils : create ns] *******************************************************
+Friday 21 November 2025  23:59:49 +0000 (0:00:00.014)       0:00:08.619 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/setup_namespace.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  23:59:49 +0000 (0:00:00.015)       0:00:08.635 *******
+skipping: [localhost]
+
+TASK [utils : print preview of checking access for namespace cpd-operators] ****
+Friday 21 November 2025  23:59:49 +0000 (0:00:00.016)       0:00:08.652 *******
+skipping: [localhost]
+
+TASK [utils : Check status of namespace cpd-operators] *************************
+Friday 21 November 2025  23:59:49 +0000 (0:00:00.017)       0:00:08.669 *******
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  23:59:50 +0000 (0:00:01.415)       0:00:10.085 *******
+skipping: [localhost]
+
+TASK [utils : Create namespace 'cpd-operators' if not present] *****************
+Friday 21 November 2025  23:59:51 +0000 (0:00:00.187)       0:00:10.272 *******
+skipping: [localhost]
+
+TASK [utils : setup role and rolebinding] **************************************
+Friday 21 November 2025  23:59:51 +0000 (0:00:00.175)       0:00:10.448 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/setup_rolebinding.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  23:59:51 +0000 (0:00:00.020)       0:00:10.468 *******
+skipping: [localhost]
+
+TASK [utils : print preview] ***************************************************
+Friday 21 November 2025  23:59:51 +0000 (0:00:00.012)       0:00:10.480 *******
+skipping: [localhost]
+
+TASK [utils : Check status of rolebinding for namespace cpd-operators] *********
+Friday 21 November 2025  23:59:51 +0000 (0:00:00.013)       0:00:10.494 *******
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  23:59:52 +0000 (0:00:01.604)       0:00:12.099 *******
+skipping: [localhost]
+
+TASK [utils : Fail if current rolebinding has different cpd_operator_ns.] ******
+Friday 21 November 2025  23:59:53 +0000 (0:00:00.187)       0:00:12.286 *******
+skipping: [localhost]
+
+TASK [utils : Apply role for namespace cpd-operators] **************************
+Friday 21 November 2025  23:59:53 +0000 (0:00:00.178)       0:00:12.464 *******
+changed: [localhost]
+
+TASK [utils : Apply rolebinding for namespace cpd-operators] *******************
+Friday 21 November 2025  23:59:55 +0000 (0:00:02.270)       0:00:14.734 *******
+changed: [localhost]
+
+TASK [utils : authorize cpd_instance_ns cpd-services to the primary cpd_operator_ns cpd-operators] ***
+Friday 21 November 2025  23:59:57 +0000 (0:00:02.121)       0:00:16.856 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/authorize_ns.yml for localhost
+
+TASK [utils : create ns] *******************************************************
+Friday 21 November 2025  23:59:57 +0000 (0:00:00.014)       0:00:16.870 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/setup_namespace.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  23:59:57 +0000 (0:00:00.013)       0:00:16.884 *******
+skipping: [localhost]
+
+TASK [utils : print preview of checking access for namespace cpd-services] *****
+Friday 21 November 2025  23:59:57 +0000 (0:00:00.015)       0:00:16.900 *******
+skipping: [localhost]
+
+TASK [utils : Check status of namespace cpd-services] **************************
+Friday 21 November 2025  23:59:57 +0000 (0:00:00.018)       0:00:16.918 *******
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Friday 21 November 2025  23:59:58 +0000 (0:00:01.134)       0:00:18.053 *******
+skipping: [localhost]
+
+TASK [utils : Create namespace 'cpd-services' if not present] ******************
+Friday 21 November 2025  23:59:59 +0000 (0:00:00.181)       0:00:18.234 *******
+skipping: [localhost]
+
+TASK [utils : setup role and rolebinding] **************************************
+Friday 21 November 2025  23:59:59 +0000 (0:00:00.173)       0:00:18.408 *******
+included: /opt/ansible/ansible-play/roles/utils/tasks/setup_rolebinding.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Friday 21 November 2025  23:59:59 +0000 (0:00:00.015)       0:00:18.424 *******
+skipping: [localhost]
+
+TASK [utils : print preview] ***************************************************
+Friday 21 November 2025  23:59:59 +0000 (0:00:00.011)       0:00:18.435 *******
+skipping: [localhost]
+
+TASK [utils : Check status of rolebinding for namespace cpd-services] **********
+Friday 21 November 2025  23:59:59 +0000 (0:00:00.011)       0:00:18.447 *******
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  00:00:00 +0000 (0:00:01.336)       0:00:19.784 *****
+skipping: [localhost]
+
+TASK [utils : Fail if current rolebinding has different cpd_operator_ns.] ******
+Saturday 22 November 2025  00:00:00 +0000 (0:00:00.171)       0:00:19.956 *****
+skipping: [localhost]
+
+TASK [utils : Apply role for namespace cpd-services] ***************************
+Saturday 22 November 2025  00:00:00 +0000 (0:00:00.176)       0:00:20.132 *****
+changed: [localhost]
+
+TASK [utils : Apply rolebinding for namespace cpd-services] ********************
+Saturday 22 November 2025  00:00:03 +0000 (0:00:02.231)       0:00:22.364 *****
+changed: [localhost]
+
+TASK [utils : authorize additional namespace tether to the primary cpd_operator_ns cpd-operators] ***
+Saturday 22 November 2025  00:00:05 +0000 (0:00:02.129)       0:00:24.494 *****
+skipping: [localhost]
+
+TASK [utils : create cpd_operator_ns if not exist] *****************************
+Saturday 22 November 2025  00:00:05 +0000 (0:00:00.011)       0:00:24.505 *****
+included: /opt/ansible/ansible-play/roles/utils/tasks/setup_namespace.yml for localhost
+
+TASK [utils : set_fact] ********************************************************
+Saturday 22 November 2025  00:00:05 +0000 (0:00:00.032)       0:00:24.537 *****
+skipping: [localhost]
+
+TASK [utils : print preview of checking access for namespace cpd-operators] ****
+Saturday 22 November 2025  00:00:05 +0000 (0:00:00.016)       0:00:24.554 *****
+skipping: [localhost]
+
+TASK [utils : Check status of namespace cpd-operators] *************************
+Saturday 22 November 2025  00:00:05 +0000 (0:00:00.016)       0:00:24.570 *****
+ok: [localhost]
+
+TASK [utils : fail] ************************************************************
+Saturday 22 November 2025  00:00:06 +0000 (0:00:01.362)       0:00:25.932 *****
+skipping: [localhost]
+
+TASK [utils : Create namespace 'cpd-operators' if not present] *****************
+Saturday 22 November 2025  00:00:06 +0000 (0:00:00.160)       0:00:26.093 *****
+skipping: [localhost]
+
+TASK [debug] *******************************************************************
+Saturday 22 November 2025  00:00:07 +0000 (0:00:00.159)       0:00:26.252 *****
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=27   changed=6    unreachable=0    failed=0    skipped=39   rescued=0    ignored=0
+
+Saturday 22 November 2025  00:00:07 +0000 (0:00:00.009)       0:00:26.262 *****
+===============================================================================
+utils : get commonservice CR in namespace cpd-operators ----------------- 3.67s
+utils : Apply role for namespace cpd-operators -------------------------- 2.27s
+utils : Apply role for namespace cpd-services --------------------------- 2.23s
+utils : Apply rolebinding for namespace cpd-services -------------------- 2.13s
+utils : Apply rolebinding for namespace cpd-operators ------------------- 2.12s
+utils : get cluster arch ------------------------------------------------ 1.63s
+utils : Check status of rolebinding for namespace cpd-operators --------- 1.60s
+utils : checking ocp cluster connection status -------------------------- 1.50s
+utils : Check status of namespace cpd-operators ------------------------- 1.42s
+utils : Check status of namespace cpd-operators ------------------------- 1.36s
+utils : Check status of rolebinding for namespace cpd-services ---------- 1.34s
+utils : Check status of namespace cpd-services -------------------------- 1.13s
+utils : Print trace information ----------------------------------------- 0.55s
+utils : fail ------------------------------------------------------------ 0.19s
+utils : fail ------------------------------------------------------------ 0.19s
+utils : fail ------------------------------------------------------------ 0.19s
+utils : fail ------------------------------------------------------------ 0.19s
+utils : fail ------------------------------------------------------------ 0.18s
+utils : Fail if current rolebinding has different cpd_operator_ns. ------ 0.18s
+utils : fail ------------------------------------------------------------ 0.18s
+[INFO] Updating cpd-mgmt-service-viewer-role...
+role cpd-mgmt-service-viewer-role was not found in namespace cpd-services, creating...
+[INFO] Checking rolebinding for patcher role related service accounts...
+role binding zen-editor-viewer-rb was not found, creating...
+[SUCCESS] cpd-mgmt-service-viewer-role role is updated.
+[SUCCESS] 2025-11-22T07:00:10.435250Z You may find output and logs in the /mnt/cpd/cpd-cli-workspace/olm-utils-workspace/work directory.
+[SUCCESS] 2025-11-22T07:00:10.435304Z The authorize-instance-topology command ran successfully.
